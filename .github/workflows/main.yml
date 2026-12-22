@@ -70,6 +70,12 @@ jobs:
         run: |
           echo "Manage your app at ${{ steps.publish.outputs.url }}" >> $GITHUB_STEP_SUMMARY
 
+      - name: Tag the release
+        run: |
+          tag="v${{ steps.extract_version.outputs.new_version }}"
+          git tag -a "$tag" -m "$tag"
+          git push origin "$tag"
+
       # Runs last, so that a problem here does not stop the release.
       - name: Merge master back into dev
         run: |
