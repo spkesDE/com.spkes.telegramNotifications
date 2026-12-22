@@ -70,6 +70,7 @@ export default class Question {
                     customId: opts?.customId
                 })
             }
+            return response;
         } catch (e) {
             if (app.handleTelegramError(e, userId)) {
                 return;

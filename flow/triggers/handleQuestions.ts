@@ -95,6 +95,9 @@ export default class HandleQuestions {
         chatId: ctx.chat.id,
         id: ctx.callbackQuery.message?.message_id ?? 0,
       };
+      app.pendingAnswers.get(`${token.chatId}:${token.id}`)?.({
+        answer: token.answer, from: token.from, username: token.username, id: token.id, chatId: token.chatId
+      });
       app.debug(`Token: ${JSON.stringify(token)}`);
 
       const state = {

@@ -1,0 +1,138 @@
+{
+  "title": {
+    "en": "Ask a question and wait for the answer",
+    "it": "Fai una domanda e attendi la risposta",
+    "de": "Frage stellen und auf Antwort warten",
+    "nl": "Stel een vraag en wacht op het antwoord"
+  },
+  "titleFormatted": {
+    "en": "Ask [[question]] to [[user]] and wait up to [[seconds]] seconds",
+    "it": "Chiedi [[question]] a [[user]] e attendi fino a [[seconds]] secondi",
+    "de": "Frage [[question]] an [[user]] stellen und bis zu [[seconds]] Sekunden warten",
+    "nl": "Stel [[question]] aan [[user]] en wacht maximaal [[seconds]] seconden"
+  },
+  "hint": {
+    "en": "The card fails if there is no answer in time. For longer waits, use the card 'A question has been answered'.",
+    "it": "La scheda fallisce se non arriva una risposta in tempo. Per attese più lunghe usa la scheda 'Una domanda ha ricevuto risposta'.",
+    "de": "Die Karte schlägt fehl, wenn keine Antwort rechtzeitig kommt. Für längere Wartezeiten gibt es die Karte „Eine Frage wurde beantwortet“.",
+    "nl": "De kaart mislukt als er niet op tijd een antwoord is. Gebruik voor langer wachten de kaart 'Een vraag is beantwoord'."
+  },
+  "args": [
+    {
+      "type": "autocomplete",
+      "name": "question",
+      "title": {
+        "en": "Question",
+        "it": "Domanda",
+        "de": "Frage",
+        "nl": "Vraag"
+      }
+    },
+    {
+      "type": "autocomplete",
+      "name": "user",
+      "title": {
+        "en": "Chat / Topic",
+        "it": "Chat / Argomento",
+        "de": "Chat / Topic",
+        "nl": "Chat / Onderwerp"
+      }
+    },
+    {
+      "type": "number",
+      "name": "seconds",
+      "title": {
+        "en": "Seconds",
+        "it": "Secondi",
+        "de": "Sekunden",
+        "nl": "Seconden"
+      },
+      "min": 5,
+      "max": 50,
+      "step": 1,
+      "value": 45
+    }
+  ],
+  "tokens": [
+    {
+      "name": "answer",
+      "type": "string",
+      "title": {
+        "en": "Answer",
+        "it": "Risposta",
+        "de": "Antwort",
+        "nl": "Antwoord"
+      },
+      "example": {
+        "en": "Yes",
+        "it": "Yes",
+        "de": "Yes",
+        "nl": "Yes"
+      }
+    },
+    {
+      "name": "from",
+      "type": "string",
+      "title": {
+        "en": "First Name",
+        "it": "Nome",
+        "de": "Vorname",
+        "nl": "Voornaam"
+      },
+      "example": {
+        "en": "Julian",
+        "it": "Julian",
+        "de": "Julian",
+        "nl": "Julian"
+      }
+    },
+    {
+      "name": "username",
+      "type": "string",
+      "title": {
+        "en": "Username",
+        "it": "Nome Utente",
+        "de": "Benutzername",
+        "nl": "Gebruikersnaam"
+      },
+      "example": {
+        "en": "spkesDE",
+        "it": "spkesDE",
+        "de": "spkesDE",
+        "nl": "spkesDE"
+      }
+    },
+    {
+      "name": "id",
+      "type": "number",
+      "title": {
+        "en": "ID",
+        "it": "ID",
+        "de": "ID",
+        "nl": "ID"
+      },
+      "example": {
+        "en": "79",
+        "it": "79",
+        "de": "79",
+        "nl": "79"
+      }
+    },
+    {
+      "name": "chatId",
+      "type": "number",
+      "title": {
+        "en": "Chat ID",
+        "it": "Chat ID",
+        "de": "Chat ID",
+        "nl": "Chat ID"
+      },
+      "example": {
+        "en": "-100183616945",
+        "it": "-100183616945",
+        "de": "-100183616945",
+        "nl": "-100183616945"
+      }
+    }
+  ]
+}

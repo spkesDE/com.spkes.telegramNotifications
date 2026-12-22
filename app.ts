@@ -26,6 +26,10 @@ import {defaultQuestions} from './assets/defaultQuestions';
 import {apiThrottler} from '@grammyjs/transformer-throttler';
 import PrivacyCommand from "./privacyCommand";
 import SendMessageById from "./flow/actions/sendMessageById";
+import AskQuestion from './flow/actions/askQuestion';
+import ReceiveCommand from './flow/triggers/receiveCommand';
+import ReceivePhoto from './flow/triggers/receivePhoto';
+import ReceiveLocation from './flow/triggers/receiveLocation';
 import SendMessageWithId from './flow/actions/sendMessageWithId';
 import EditById from './flow/actions/editById';
 import EditByCustomId from './flow/actions/editByCustomId';
@@ -35,6 +39,8 @@ import Utils from './utils';
 
 
 const MAX_CUSTOM_ID_MESSAGES = 200;
+
+export type QuestionAnswer = { answer: string; from: string; username: string; id: number; chatId: number; };
 
 type CustomIdMessage = { message_id: number; chat_id: number; customId: string; };
 
@@ -49,6 +55,8 @@ export class TelegramNotifications extends HomeyApp {
     private startSuccess = true;
     private registerFlowHandler = false;
     customIdMessages: CustomIdMessage[] = [];
+    /** Flow cards that wait for an answer. The key is chatId:messageId. */
+    public readonly pendingAnswers = new Map<string, (answer: QuestionAnswer) => void>();
     markdown: ParseMode | undefined = undefined;
     disableWebPagePreview = false;
     privacyCommand: boolean = false;
@@ -195,6 +203,9 @@ export class TelegramNotifications extends HomeyApp {
       new ReceiveMessage(this, this.homey.flow.getTriggerCard('receiveMessage'));
       new ReceiveMessageFromChat(this, this.homey.flow.getTriggerCard('receive-message-from-chat'));
       new ReceiveMessageFromTopic(this, this.homey.flow.getTriggerCard('receive-message-from-topic'));
+      new ReceiveCommand(this, this.homey.flow.getTriggerCard('receive-command'));
+      new ReceivePhoto(this, this.homey.flow.getTriggerCard('receive-photo'));
+      new ReceiveLocation(this, this.homey.flow.getTriggerCard('receive-location'));
       new HandleQuestions(this);
       new HandleTopics(this);
       new HandleMyChatMember(this);
@@ -210,6 +221,8 @@ export class TelegramNotifications extends HomeyApp {
       new SendQuestion(this, this.homey.flow.getActionCard('send-a-question-with-custom-text'));
       new SendQuestion(this, this.homey.flow.getActionCard('send-a-question-with-custom-id'));
       new SendQuestion(this, this.homey.flow.getActionCard('send-a-question-with-optionals'));
+
+      new AskQuestion(this, this.homey.flow.getActionCard('ask-question'));
 
       new EditById(this, this.homey.flow.getActionCard('edit-message-with-id-and-chatId'));
       new EditByCustomId(this, this.homey.flow.getActionCard('edit-message-with-custom-id'));
@@ -282,6 +295,10 @@ export class TelegramNotifications extends HomeyApp {
     public saveChats() {
         this.debug('Saving chats..');
         this.homey.settings.set('users', this.chats);
+    }
+
+    public isRegisteredChat(chatId: number): boolean {
+        return this.chats.some((c) => c.chatId === chatId);
     }
 
     public registerChat(chat: Chat): boolean {

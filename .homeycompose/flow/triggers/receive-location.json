@@ -1,0 +1,155 @@
+{
+  "title": {
+    "en": "A location is received",
+    "it": "Viene ricevuta una posizione",
+    "de": "Ein Standort wird empfangen",
+    "nl": "Een locatie is ontvangen"
+  },
+  "hint": {
+    "en": "Only registered chats start this Flow. A live location starts it again with each update.",
+    "it": "Solo le chat registrate avviano questo Flow. Una posizione in tempo reale lo riavvia a ogni aggiornamento.",
+    "de": "Nur registrierte Chats starten diesen Flow. Ein Live-Standort startet ihn bei jeder Aktualisierung erneut.",
+    "nl": "Alleen geregistreerde chats starten deze Flow. Een live locatie start deze opnieuw bij elke update."
+  },
+  "tokens": [
+    {
+      "name": "latitude",
+      "type": "number",
+      "title": {
+        "en": "Latitude",
+        "it": "Latitudine",
+        "de": "Breitengrad",
+        "nl": "Breedtegraad"
+      },
+      "example": {
+        "en": "52.52",
+        "it": "52.52",
+        "de": "52.52",
+        "nl": "52.52"
+      }
+    },
+    {
+      "name": "longitude",
+      "type": "number",
+      "title": {
+        "en": "Longitude",
+        "it": "Longitudine",
+        "de": "Längengrad",
+        "nl": "Lengtegraad"
+      },
+      "example": {
+        "en": "13.405",
+        "it": "13.405",
+        "de": "13.405",
+        "nl": "13.405"
+      }
+    },
+    {
+      "name": "live",
+      "type": "boolean",
+      "title": {
+        "en": "Live location",
+        "it": "Posizione in tempo reale",
+        "de": "Live-Standort",
+        "nl": "Live locatie"
+      },
+      "example": false
+    },
+    {
+      "name": "from",
+      "type": "string",
+      "title": {
+        "en": "First Name",
+        "it": "Nome",
+        "de": "Vorname",
+        "nl": "Voornaam"
+      },
+      "example": {
+        "en": "Julian",
+        "it": "Julian",
+        "de": "Julian",
+        "nl": "Julian"
+      }
+    },
+    {
+      "name": "username",
+      "type": "string",
+      "title": {
+        "en": "Username",
+        "it": "Nome Utente",
+        "de": "Benutzername",
+        "nl": "Gebruikersnaam"
+      },
+      "example": {
+        "en": "spkesDE",
+        "it": "spkesDE",
+        "de": "spkesDE",
+        "nl": "spkesDE"
+      }
+    },
+    {
+      "name": "chat",
+      "type": "string",
+      "title": {
+        "en": "Chatname",
+        "it": "Nome Chat",
+        "de": "Chatname",
+        "nl": "Chatnaam"
+      },
+      "example": {
+        "en": "Family Group",
+        "it": "Family Group",
+        "de": "Family Group",
+        "nl": "Family Group"
+      }
+    },
+    {
+      "name": "chatType",
+      "type": "string",
+      "title": {
+        "en": "Type",
+        "it": "Tipo",
+        "de": "Typ",
+        "nl": "Type"
+      },
+      "example": {
+        "en": "private",
+        "it": "private",
+        "de": "private",
+        "nl": "private"
+      }
+    },
+    {
+      "name": "id",
+      "type": "number",
+      "title": {
+        "en": "ID",
+        "it": "ID",
+        "de": "ID",
+        "nl": "ID"
+      },
+      "example": {
+        "en": "79",
+        "it": "79",
+        "de": "79",
+        "nl": "79"
+      }
+    },
+    {
+      "name": "chatId",
+      "type": "number",
+      "title": {
+        "en": "Chat ID",
+        "it": "Chat ID",
+        "de": "Chat ID",
+        "nl": "Chat ID"
+      },
+      "example": {
+        "en": "-100183616945",
+        "it": "-100183616945",
+        "de": "-100183616945",
+        "nl": "-100183616945"
+      }
+    }
+  ]
+}

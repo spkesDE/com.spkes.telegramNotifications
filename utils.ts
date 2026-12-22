@@ -1,5 +1,6 @@
 import {IncomingMessage, request as httpRequest} from "http";
 import {request as httpsRequest} from "https";
+import {Message} from "grammy/types";
 import Chat from "./chat";
 import Question from "./question";
 
@@ -15,6 +16,19 @@ export default class Utils {
             }
         }
         return Array.isArray(parsed) ? parsed as T[] : null;
+    }
+
+    /** Tokens that all triggers for received messages share. */
+    public static messageTokens(message: Message) {
+        const chat = message.chat;
+        return {
+            from: message.from?.first_name ?? "undefined",
+            username: message.from?.username ?? "undefined",
+            chat: (chat.type === "private" ? chat.first_name : chat.title) ?? "undefined",
+            chatType: chat.type,
+            id: message.message_id,
+            chatId: chat.id,
+        };
     }
 
     public static validateURL(link: string): boolean {
