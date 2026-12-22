@@ -25,9 +25,9 @@ enum ResetAction {
 
 const state = reactive({
   status: "",
-  users: "[]",
-  questions: "[]",
-  logs: "[]",
+  users: [] as unknown,
+  questions: [] as unknown,
+  logs: [] as unknown,
   gotData: import.meta.env.DEV,
   usePassword: false,
   disableWebPagePreview: false,
@@ -41,12 +41,12 @@ const state = reactive({
 });
 
 onMounted(async () => {
-  state.logs = (await Homey.get<string>("logs")) ?? "[]";
+  state.logs = (await Homey.get<unknown>("logs")) ?? [];
   state.status = (await Homey.get<boolean>("bot-running"))
     ? Homey.__("settings.status.state.on")
     : Homey.__("settings.status.state.off") ?? Homey.__("settings.status.state.unknown");
-  state.users = (await Homey.get<string>("users")) ?? "[]";
-  state.questions = (await Homey.get<string>("questions")) ?? "[]";
+  state.users = (await Homey.get<unknown>("users")) ?? [];
+  state.questions = (await Homey.get<unknown>("questions")) ?? [];
   state.usePassword = (await Homey.get<boolean>("use-password")) ?? false;
   state.useBLL = (await Homey.get<boolean>("useBll")) ?? false;
   state.privacyCommand = (await Homey.get<boolean>("privacyCommand")) ?? false;
@@ -57,11 +57,11 @@ onMounted(async () => {
   state.gotData = true;
 });
 
-function formatJson(value: string) {
+function formatJson(value: unknown) {
   try {
-    return JSON.stringify(JSON.parse(value), null, 2);
+    return JSON.stringify(typeof value === "string" ? JSON.parse(value) : value, null, 2);
   } catch {
-    return value;
+    return String(value);
   }
 }
 
@@ -78,16 +78,16 @@ async function handleResetAction() {
 
   switch (state.selectedAction) {
     case ResetAction.ResetUsers:
-      await Homey.set("users", "[]");
-      state.users = "[]";
+      await Homey.set("users", []);
+      state.users = [];
       break;
     case ResetAction.ResetQuestions:
-      await Homey.set("questions", "[]");
-      state.questions = "[]";
+      await Homey.set("questions", []);
+      state.questions = [];
       break;
     case ResetAction.ResetLogs:
-      await Homey.set("logs", "[]");
-      state.logs = "[]";
+      await Homey.set("logs", []);
+      state.logs = [];
       break;
     case ResetAction.ResetPassword:
       await Homey.set("password", false);
@@ -96,16 +96,16 @@ async function handleResetAction() {
       state.usePassword = false;
       break;
     case ResetAction.ResetAll:
-      await Homey.set("users", "[]");
-      await Homey.set("questions", "[]");
-      await Homey.set("logs", "[]");
+      await Homey.set("users", []);
+      await Homey.set("questions", []);
+      await Homey.set("logs", []);
       await Homey.set("password", false);
       await Homey.set("use-password", "");
       await Homey.set("markdown", "none");
       await Homey.set("token", "");
-      state.users = "[]";
-      state.questions = "[]";
-      state.logs = "[]";
+      state.users = [];
+      state.questions = [];
+      state.logs = [];
       state.password = "";
       state.usePassword = false;
       state.markdown = "none";

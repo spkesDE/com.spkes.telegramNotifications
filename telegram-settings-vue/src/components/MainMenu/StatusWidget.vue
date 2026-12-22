@@ -4,6 +4,7 @@ import "../../App.css";
 import "./StatusWidget.css";
 import Loading from "../../views/Loading.vue";
 import Homey from "../../Homey";
+import {getJsonSetting} from "../../utils/settings";
 import iconUrl from "../../assets/icon.svg";
 
 type LogEntry = {
@@ -43,10 +44,10 @@ const statusClass = computed(() => {
 });
 
 onMounted(async () => {
-  const logs = JSON.parse((await Homey.get<string>("logs")) ?? "[]") as LogEntry[];
+  const logs = await getJsonSetting<LogEntry[]>("logs", []);
   state.running = await Homey.get<boolean>("bot-running");
-  state.users = String((JSON.parse((await Homey.get<string>("users")) ?? "[]") as unknown[]).length ?? 0);
-  state.questions = String((JSON.parse((await Homey.get<string>("questions")) ?? "[]") as unknown[]).length ?? 0);
+  state.users = String((await getJsonSetting<unknown[]>("users", [])).length);
+  state.questions = String((await getJsonSetting<unknown[]>("questions", [])).length);
   state.logSize = String(logs.length ?? 0);
   state.errors = String(logs.filter((entry) => entry.type === 1).length ?? 0);
   state.privacyCommand = (await Homey.get<boolean>("privacyCommand")) ?? false;

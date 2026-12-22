@@ -33,7 +33,7 @@ export default class HandleTopics {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         new Topic(ctx.message.message_thread_id, (ctx.message.reply_to_message as any).forum_topic_created.name)
       );
-      app.homey.settings.set('users', JSON.stringify(app.chats));
+      app.saveChats();
       await ctx.reply('\u{1F44D}');
       next();
     });
