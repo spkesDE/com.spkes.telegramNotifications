@@ -133,7 +133,10 @@
         "red": "Röd"
       },
       "flowHint": "Du skickar frågorna med ett Flow-kort.",
-      "preview": "Förhandsvisning i Telegram"
+      "preview": "Förhandsvisning i Telegram",
+      "sendTest": "Skicka test",
+      "testSent": "Skickat",
+      "testHint": "Knapparna i testmeddelandet startar inga Flows."
     },
     "status": {
       "chats": "Chattar",
@@ -161,8 +164,8 @@
       "howTo": "Så gör du",
       "notConnected": "Inte ansluten",
       "step1": "Registrera din privata chatt: Skicka /start till din bot.",
-      "step2": "Öppna @BotFather, välj din bot och slå på Secretary Mode.",
-      "step3": "Anslut boten till ditt konto i Telegram-inställningarna."
+      "step2": "Öppna @BotFather, välj din bot och slå på Secretary Mode (Business Mode).",
+      "step3": "Anslut boten till ditt konto i Telegram-inställningarna (Telegram Business > Chatbots)."
     }
   },
   "topics": {

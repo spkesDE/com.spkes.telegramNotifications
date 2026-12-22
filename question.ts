@@ -4,6 +4,9 @@ import {InlineKeyboard, InputFile} from 'grammy';
 type ButtonStyle = 'primary' | 'success' | 'danger';
 
 export default class Question {
+    /** Buttons with this ID do nothing. */
+    static readonly TEST_ID = 'ignore-me';
+
     question = '';
     UUID = '';
     buttons: string[] = [];

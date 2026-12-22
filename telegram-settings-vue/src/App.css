@@ -135,7 +135,8 @@
   overflow-wrap: anywhere;
 }
 
-.row > .fa-chevron-right {
+.row > .fa-chevron-right,
+.row > .fa-chevron-down {
   color: var(--gray);
   font-size: 13px;
 }
@@ -155,8 +156,30 @@
   color: var(--red);
 }
 
-.row.topic {
-  padding-left: 32px;
+.chatDetails {
+  padding-bottom: 6px;
+}
+
+.detail {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 4px 0 58px;
+}
+
+.detail .grow {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.detail.last {
+  padding-right: 14px;
+}
+
+.textButton.danger {
+  color: var(--red);
 }
 
 .row select {
@@ -320,10 +343,13 @@
 
 .preview {
   padding: 16px;
-  background: #cfe0ea;
+  background: #cfe0ea url("./assets/chat-pattern.svg");
 }
 
 .preview > span {
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: #cfe0ea;
   font-size: 14px;
   color: #3b4a53;
 }

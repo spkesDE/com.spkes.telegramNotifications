@@ -133,7 +133,10 @@
         "red": "Rot"
       },
       "flowHint": "Fragen sendest du mit einer Flow-Karte.",
-      "preview": "Vorschau in Telegram"
+      "preview": "Vorschau in Telegram",
+      "sendTest": "Test senden",
+      "testSent": "Gesendet",
+      "testHint": "Die Buttons der Testnachricht starten keine Flows."
     },
     "status": {
       "chats": "Chats",
@@ -161,8 +164,8 @@
       "howTo": "So geht es",
       "notConnected": "Nicht verbunden",
       "step1": "Registriere deinen privaten Chat: Sende /start an deinen Bot.",
-      "step2": "Öffne @BotFather, wähle deinen Bot und schalte den Secretary Mode ein.",
-      "step3": "Verbinde den Bot in den Telegram-Einstellungen mit deinem Konto."
+      "step2": "Öffne @BotFather, wähle deinen Bot und schalte den Secretary Mode (Business Mode) ein.",
+      "step3": "Verbinde den Bot in den Telegram-Einstellungen mit deinem Konto (Telegram Business > Chatbots)."
     }
   },
   "topics": {

@@ -18,7 +18,23 @@ const gotData = ref(import.meta.env.DEV);
 /** The chat to delete, or only its topic if there is one. */
 const toDelete = ref<{ chat: Chat, topic?: Topic }>();
 
-const typeNames = ["user", "group", "supergroup", "channel"];
+const openChatId = ref<number>();
+
+const chatTypes = [
+  {name: "user", icon: "fa-user", color: "#0a74d6"},
+  {name: "group", icon: "fa-users", color: "#7a3fc0"},
+  {name: "supergroup", icon: "fa-users", color: "#7a3fc0"},
+  {name: "channel", icon: "fa-bullhorn", color: "#c96f00"}
+];
+const unknownType = {name: "unknown", icon: "fa-question", color: "#5f6063"};
+
+const getType = (chat: Chat) => chatTypes[chat.type ?? -1] ?? unknownType;
+
+function getSummary(chat: Chat) {
+  const type = Homey.__(`settings.userMenu.${getType(chat).name}`);
+  const topics = chat.topics?.length ?? 0;
+  return topics === 0 ? type : `${type}, ${Homey.__("settings.topicsMenu.topicsMenu")}: ${topics}`;
+}
 
 onMounted(async () => {
   chats.value = await getJsonSetting<Chat[]>("chats", []);
@@ -44,42 +60,63 @@ async function confirmDelete() {
     :title="Homey.__('settings.mainMenu.chats')"
     :on-back="() => changeView(Views.MainMenu)"
   >
-    <MenuItemGroup v-if="chats.length === 0">
-      <div class="row">{{ Homey.__("settings.misc.empty") }}</div>
-    </MenuItemGroup>
-    <MenuItemGroup
-      v-for="chat in chats"
-      :key="chat.chatId"
-    >
-      <div class="row">
-        <span class="grow">
-          {{ chat.chatName }}
-          <span class="sub">{{ Homey.__(`settings.userMenu.${typeNames[chat.type ?? -1] ?? "unknown"}`) }}, {{ chat.chatId }}</span>
-        </span>
-        <button
-          class="iconButton danger hy-nostyle"
-          :aria-label="Homey.__('settings.misc.delete')"
-          @click="toDelete = {chat}"
-        >
-          <i class="fas fa-trash-alt"></i>
-        </button>
+    <MenuItemGroup>
+      <div
+        v-if="chats.length === 0"
+        class="row"
+      >
+        {{ Homey.__("settings.misc.empty") }}
       </div>
       <div
-        v-for="topic in chat.topics"
-        :key="topic.topicId"
-        class="row topic"
+        v-for="chat in chats"
+        :key="chat.chatId"
       >
-        <span class="grow">
-          {{ topic.topicName }}
-          <span class="sub">Topic, {{ topic.topicId }}</span>
-        </span>
         <button
-          class="iconButton danger hy-nostyle"
-          :aria-label="Homey.__('settings.misc.delete')"
-          @click="toDelete = {chat, topic}"
+          class="row hy-nostyle"
+          :aria-expanded="openChatId === chat.chatId"
+          @click="openChatId = openChatId === chat.chatId ? undefined : chat.chatId"
         >
-          <i class="fas fa-trash-alt"></i>
+          <span
+            class="menuIcon"
+            :style="{background: getType(chat).color}"
+          >
+            <i :class="`fas ${getType(chat).icon}`"></i>
+          </span>
+          <span class="grow">
+            {{ chat.chatName }}
+            <span class="sub">{{ getSummary(chat) }}</span>
+          </span>
+          <i :class="`fa fa-chevron-${openChatId === chat.chatId ? 'down' : 'right'}`"></i>
         </button>
+        <div
+          v-if="openChatId === chat.chatId"
+          class="chatDetails"
+        >
+          <div
+            v-for="topic in chat.topics"
+            :key="topic.topicId"
+            class="detail"
+          >
+            <span class="grow"># {{ topic.topicName }}</span>
+            <span class="sub">{{ topic.topicId }}</span>
+            <button
+              class="iconButton hy-nostyle"
+              :aria-label="Homey.__('settings.misc.delete')"
+              @click="toDelete = {chat, topic}"
+            >
+              <i class="fa fa-times"></i>
+            </button>
+          </div>
+          <div class="detail last">
+            <span class="grow sub">Chat ID: {{ chat.chatId }}</span>
+            <button
+              class="textButton danger hy-nostyle"
+              @click="toDelete = {chat}"
+            >
+              {{ Homey.__("settings.misc.delete") }}
+            </button>
+          </div>
+        </div>
       </div>
     </MenuItemGroup>
 

@@ -133,7 +133,10 @@
         "red": "Rød"
       },
       "flowHint": "Du sender spørsmålene med et Flow-kort.",
-      "preview": "Forhåndsvisning i Telegram"
+      "preview": "Forhåndsvisning i Telegram",
+      "sendTest": "Send test",
+      "testSent": "Sendt",
+      "testHint": "Knappene i testmeldingen starter ikke Flows."
     },
     "status": {
       "chats": "Chatter",
@@ -161,8 +164,8 @@
       "howTo": "Slik gjør du",
       "notConnected": "Ikke tilkoblet",
       "step1": "Registrer den private chatten din: Send /start til boten.",
-      "step2": "Åpne @BotFather, velg boten din og slå på Secretary Mode.",
-      "step3": "Koble boten til kontoen din i Telegram-innstillingene."
+      "step2": "Åpne @BotFather, velg boten din og slå på Secretary Mode (Business Mode).",
+      "step3": "Koble boten til kontoen din i Telegram-innstillingene (Telegram Business > Chatbots)."
     }
   },
   "topics": {

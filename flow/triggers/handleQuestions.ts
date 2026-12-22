@@ -68,7 +68,12 @@ export default class HandleQuestions {
     });
 
     app.botHandlers.on('callback_query:data', async (ctx, next) => {
-      if (!ctx.chat || ctx.callbackQuery.data == 'ignore-me' || ctx.callbackQuery.data == 'user-add') {
+      if (ctx.callbackQuery.data.startsWith(Question.TEST_ID)) {
+        // Stops the loading animation of the button.
+        await ctx.answerCallbackQuery().catch(app.handleError);
+        return next();
+      }
+      if (!ctx.chat || ctx.callbackQuery.data == 'user-add') {
         return next();
       }
       const parts = ctx.callbackQuery.data.split('.');
@@ -132,7 +137,7 @@ export default class HandleQuestions {
         }, 5000);
       }
       if (!question.keepButtons) {
-        const keyboardRow = [InlineKeyboard.text(question.buttons[answerId], 'ignore-me')];
+        const keyboardRow = [InlineKeyboard.text(question.buttons[answerId], Question.TEST_ID)];
         await ctx.editMessageReplyMarkup({
           reply_markup: InlineKeyboard.from([keyboardRow]),
         }).catch(app.handleError);

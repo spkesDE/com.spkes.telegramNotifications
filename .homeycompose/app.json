@@ -19,6 +19,12 @@
     "de": "Steuere mühelos dein Smart-Zuhause mit Telegram",
     "nl": "Bedien uw slimme huis gemakkelijk met Telegram"
   },
+  "api": {
+    "sendTestQuestion": {
+      "method": "POST",
+      "path": "/test-question"
+    }
+  },
   "category": [
     "internet"
   ],

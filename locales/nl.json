@@ -133,7 +133,10 @@
         "red": "Rood"
       },
       "flowHint": "Je verstuurt de vragen met een Flow-kaart.",
-      "preview": "Voorbeeld in Telegram"
+      "preview": "Voorbeeld in Telegram",
+      "sendTest": "Test versturen",
+      "testSent": "Verstuurd",
+      "testHint": "De knoppen van het testbericht starten geen Flows."
     },
     "status": {
       "chats": "Chats",
@@ -161,8 +164,8 @@
       "howTo": "Zo werkt het",
       "notConnected": "Niet verbonden",
       "step1": "Registreer je privéchat: stuur /start naar je bot.",
-      "step2": "Open @BotFather, kies je bot en zet Secretary Mode aan.",
-      "step3": "Koppel de bot aan je account in de Telegram-instellingen."
+      "step2": "Open @BotFather, kies je bot en zet Secretary Mode (Business Mode) aan.",
+      "step3": "Koppel de bot aan je account in de Telegram-instellingen (Telegram Business > Chatbots)."
     }
   },
   "topics": {

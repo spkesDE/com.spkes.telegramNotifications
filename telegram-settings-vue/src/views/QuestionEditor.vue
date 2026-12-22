@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import {computed, reactive, ref} from "vue";
+import {computed, onMounted, reactive, ref} from "vue";
 import Homey from "../Homey";
 import {buttonClass, buttonStyles} from "../statics/buttonStyles";
-import type {ButtonStyle, QuestionModel} from "../types/models";
+import type {ButtonStyle, Chat, QuestionModel} from "../types/models";
+import {getJsonSetting} from "../utils/settings";
 import MenuWrapper from "../components/UIComps/MenuWrapper.vue";
 import MenuItemGroup from "../components/UIComps/MenuItemGroup.vue";
 import SwitchRow from "../components/UIComps/SwitchRow.vue";
@@ -36,8 +37,17 @@ const showDeletePopup = ref(false);
 const filledAnswers = computed(() => form.answers.filter(({text}) => text.trim() !== ""));
 const canSave = computed(() => form.question.trim() !== "" && filledAnswers.value.length > 0);
 
-function save() {
-  emit("save", {
+const chats = ref<Chat[]>([]);
+const testChatId = ref<number>();
+const testState = ref<"ready" | "sending" | "sent">("ready");
+
+onMounted(async () => {
+  chats.value = await getJsonSetting<Chat[]>("chats", []);
+  testChatId.value = chats.value[0]?.chatId;
+});
+
+function toQuestion(): QuestionModel {
+  return {
     UUID: props.question.UUID,
     question: form.question,
     buttons: filledAnswers.value.map(({text}) => text),
@@ -46,7 +56,18 @@ function save() {
     checkmark: form.checkmark,
     disable_notification: form.disable_notification,
     columns: form.columns
-  });
+  };
+}
+
+async function sendTest() {
+  testState.value = "sending";
+  try {
+    await Homey.api("POST", "/test-question", {...toQuestion(), chatId: testChatId.value});
+    testState.value = "sent";
+  } catch (error) {
+    testState.value = "ready";
+    await Homey.alert(error instanceof Error ? error.message : String(error));
+  }
 }
 </script>
 
@@ -59,7 +80,7 @@ function save() {
       <button
         class="textButton strong hy-nostyle"
         :disabled="!canSave"
-        @click="save"
+        @click="emit('save', toQuestion())"
       >
         {{ Homey.__("settings.misc.save") }}
       </button>
@@ -79,6 +100,34 @@ function save() {
         >{{ answer.text }}</div>
       </div>
     </section>
+
+    <MenuItemGroup
+      v-if="chats.length > 0"
+      :hint="Homey.__('settings.questionMenu.testHint')"
+    >
+      <div class="row">
+        <select
+          v-model="testChatId"
+          class="grow hy-nostyle"
+          :aria-label="Homey.__('settings.status.chats')"
+          @change="testState = 'ready'"
+        >
+          <option
+            v-for="chat in chats"
+            :key="chat.chatId"
+            :value="chat.chatId"
+          >{{ chat.chatName }}</option>
+        </select>
+        <button
+          class="textButton strong hy-nostyle"
+          :disabled="!canSave || testState === 'sending'"
+          @click="sendTest"
+        >
+          <i :class="`fas ${testState === 'sent' ? 'fa-check' : 'fa-paper-plane'}`"></i>
+          {{ Homey.__(testState === "sent" ? "settings.questionMenu.testSent" : "settings.questionMenu.sendTest") }}
+        </button>
+      </div>
+    </MenuItemGroup>
 
     <MenuItemGroup :title="Homey.__('settings.questionMenu.question')">
       <textarea

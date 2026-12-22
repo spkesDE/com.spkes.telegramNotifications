@@ -8,7 +8,7 @@ export interface HomeyAPI {
   get(key: string, callback?: (value: unknown) => void): Promise<unknown>;
   set(key: string, value: unknown, callback?: (err: unknown) => void): Promise<unknown>;
   unset(key: string, callback?: (value: unknown) => void): Promise<unknown>;
-  api(key: string, path: string, body: unknown, callback?: () => void): Promise<unknown>;
+  api(method: string, path: string, body: unknown, callback: (err: unknown, result?: unknown) => void): void;
 }
 
 export interface HomeyEvent {
@@ -53,9 +53,11 @@ export default class Homey {
     return this.getErrorPromise<T>();
   }
 
-  public static async api(key: string, path: string, body: unknown, callback?: () => void) {
+  public static async api(method: string, path: string, body: unknown) {
     if (window.HomeyReady) {
-      return window.Homey.api(key, path, body, callback);
+      return new Promise<unknown>((resolve, reject) => {
+        window.Homey.api(method, path, body, (err, result) => err ? reject(err) : resolve(result));
+      });
     }
     return this.getErrorPromise();
   }

@@ -133,7 +133,10 @@
         "red": "Красный"
       },
       "flowHint": "Вопросы отправляются карточкой Flow.",
-      "preview": "Предпросмотр в Telegram"
+      "preview": "Предпросмотр в Telegram",
+      "sendTest": "Отправить тест",
+      "testSent": "Отправлено",
+      "testHint": "Кнопки тестового сообщения не запускают Flow."
     },
     "status": {
       "chats": "Чаты",
@@ -161,8 +164,8 @@
       "howTo": "Как это сделать",
       "notConnected": "Не подключено",
       "step1": "Зарегистрируйте личный чат: отправьте боту /start.",
-      "step2": "Откройте @BotFather, выберите бота и включите Secretary Mode.",
-      "step3": "Подключите бота к своему аккаунту в настройках Telegram."
+      "step2": "Откройте @BotFather, выберите бота и включите Secretary Mode (Business Mode).",
+      "step3": "Подключите бота к своему аккаунту в настройках Telegram (Telegram Business > Chatbots)."
     }
   },
   "topics": {

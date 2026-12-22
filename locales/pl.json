@@ -133,7 +133,10 @@
         "red": "Czerwony"
       },
       "flowHint": "Pytania wysyłasz kartą Flow.",
-      "preview": "Podgląd w Telegramie"
+      "preview": "Podgląd w Telegramie",
+      "sendTest": "Wyślij test",
+      "testSent": "Wysłano",
+      "testHint": "Przyciski wiadomości testowej nie uruchamiają Flow."
     },
     "status": {
       "chats": "Czaty",
@@ -161,8 +164,8 @@
       "howTo": "Jak to zrobić",
       "notConnected": "Nie połączono",
       "step1": "Zarejestruj swój czat prywatny: wyślij /start do bota.",
-      "step2": "Otwórz @BotFather, wybierz bota i włącz Secretary Mode.",
-      "step3": "Połącz bota ze swoim kontem w ustawieniach Telegrama."
+      "step2": "Otwórz @BotFather, wybierz bota i włącz Secretary Mode (Business Mode).",
+      "step3": "Połącz bota ze swoim kontem w ustawieniach Telegrama (Telegram Business > Chatbots)."
     }
   },
   "topics": {
