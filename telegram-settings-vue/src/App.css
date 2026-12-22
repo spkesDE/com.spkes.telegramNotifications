@@ -27,17 +27,12 @@
   border-radius: 8px;
 }
 
-/* Text fields fill their row, so the row shows the focus. */
+/* The cursor shows the focus in text fields. */
 #app input:not(.switch):focus,
 #app textarea:focus {
   outline: none;
   box-shadow: none;
-}
-
-.answer:has(input:focus),
-.field:has(input:focus),
-.card:has(textarea:focus) {
-  box-shadow: inset 0 -2px var(--blue);
+  caret-color: var(--blue);
 }
 
 .loading {
