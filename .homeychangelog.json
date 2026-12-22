@@ -322,5 +322,8 @@
   },
   "3.0.0": {
     "en": "New cards: reactions, polls, checklists, commands, photos, locations, edit messages, ask and wait for an answer. Colored buttons and a new settings page. Fixed app start and token change issues. BLL users: please update the Better Logic Library app"
+  },
+  "3.0.1": {
+    "en": "Create polls and checklists in the app settings and send them with new Flow cards. Flow cards now show an error if the bot is not running. Fixed locations with a space after the comma"
   }
 }
