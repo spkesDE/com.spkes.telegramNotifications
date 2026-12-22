@@ -29,6 +29,7 @@ export default class ReceiveMessageFromChat {
         chatType: ctx.chat.type,
         date: ctx.message.date,
         id: ctx.message.message_id,
+        chatId: ctx.chat.id,
       };
       const state = {
         id: ctx.chat.id,

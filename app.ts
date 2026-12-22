@@ -1,5 +1,5 @@
 import {App as HomeyApp} from 'homey';
-import {Bot, Composer} from 'grammy';
+import {Bot, Composer, GrammyError} from 'grammy';
 import Question from './question';
 import Chat from './chat';
 import SendMessage from './flow/actions/sendMessage';
@@ -26,10 +26,17 @@ import {defaultQuestions} from './assets/defaultQuestions';
 import {apiThrottler} from '@grammyjs/transformer-throttler';
 import PrivacyCommand from "./privacyCommand";
 import SendMessageById from "./flow/actions/sendMessageById";
+import SendMessageWithId from './flow/actions/sendMessageWithId';
+import EditById from './flow/actions/editById';
+import EditByCustomId from './flow/actions/editByCustomId';
 import SendVideo from "./flow/actions/sendVideo";
 import SendVideoWithMessage from "./flow/actions/sendVideoWithMessage";
 import Utils from './utils';
 
+
+const MAX_CUSTOM_ID_MESSAGES = 200;
+
+type CustomIdMessage = { message_id: number; chat_id: number; customId: string; };
 
 export class TelegramNotifications extends HomeyApp {
 
@@ -41,7 +48,7 @@ export class TelegramNotifications extends HomeyApp {
     private token: string | null = null;
     private startSuccess = true;
     private registerFlowHandler = false;
-    customIdMessages: { message_id: number; chat_id: number; customId: string; }[] = [];
+    customIdMessages: CustomIdMessage[] = [];
     markdown: ParseMode | undefined = undefined;
     disableWebPagePreview = false;
     privacyCommand: boolean = false;
@@ -64,6 +71,9 @@ export class TelegramNotifications extends HomeyApp {
         }
         if (key === 'users') {
           this.loadUsers();
+        }
+        if (key === 'customIdMessages') {
+          this.loadCustomIdMessages();
         }
         if (key === 'useBll') {
           void this.startBll();
@@ -193,11 +203,16 @@ export class TelegramNotifications extends HomeyApp {
       //Action Cards
       new SendMessage(this, this.homey.flow.getActionCard('sendNotification'));
         new SendMessageById(this, this.homey.flow.getActionCard('send-notification-with-chat-id'));
+      new SendMessageWithId(this, this.homey.flow.getActionCard('send-message-return-id'));
+      new SendMessageWithId(this, this.homey.flow.getActionCard('send-message-with-custom-id'));
       new SendSilentMessage(this, this.homey.flow.getActionCard('send-message-silent'));
       new SendQuestion(this, this.homey.flow.getActionCard('send-a-question'));
       new SendQuestion(this, this.homey.flow.getActionCard('send-a-question-with-custom-text'));
       new SendQuestion(this, this.homey.flow.getActionCard('send-a-question-with-custom-id'));
       new SendQuestion(this, this.homey.flow.getActionCard('send-a-question-with-optionals'));
+
+      new EditById(this, this.homey.flow.getActionCard('edit-message-with-id-and-chatId'));
+      new EditByCustomId(this, this.homey.flow.getActionCard('edit-message-with-custom-id'));
 
       new DeleteById(this, this.homey.flow.getActionCard('delete-message-with-id'));
       new DeleteByIdAndChatId(this, this.homey.flow.getActionCard('delete-message-with-id-and-chatId'));
@@ -351,6 +366,19 @@ export class TelegramNotifications extends HomeyApp {
       this.debug('Loading Data...');
       this.loadUsers();
       this.loadQuestions(true);
+      this.loadCustomIdMessages();
+    }
+
+    private loadCustomIdMessages() {
+      this.customIdMessages = Utils.parseArraySetting<CustomIdMessage>(this.homey.settings.get('customIdMessages')) ?? [];
+    }
+
+    public addCustomIdMessage(message: CustomIdMessage) {
+      this.homey.settings.set('customIdMessages', [...this.customIdMessages, message].slice(-MAX_CUSTOM_ID_MESSAGES));
+    }
+
+    public removeCustomIdMessage(message: CustomIdMessage) {
+      this.homey.settings.set('customIdMessages', this.customIdMessages.filter(m => m.message_id !== message.message_id || m.chat_id !== message.chat_id));
     }
 
     private loadUsers() {
@@ -394,6 +422,27 @@ export class TelegramNotifications extends HomeyApp {
         this.autoAddChats = this.homey.settings.get('autoAddChats') ?? false;
         this.autoAddGroups = this.homey.settings.get('autoAddGroups') ?? false;
         this.autoAddChannels = this.homey.settings.get('autoAddChannels') ?? false;
+    }
+
+    public async editMessage(chatId: number, messageId: number, text: string) {
+      if (this.bot === null) {
+        throw new Error('Bot has failed to initialize');
+      }
+      try {
+        await this.bot.api.editMessageText(chatId, messageId, text, this.createSendOptions({includeTextFormatting: true}));
+      } catch (err) {
+        if (!(err instanceof GrammyError)) {
+          throw err;
+        }
+        if (err.description.includes('message is not modified')) {
+          return;
+        }
+        // Images and videos have a caption instead of a text.
+        if (!err.description.includes('there is no text in the message to edit')) {
+          throw err;
+        }
+        await this.bot.api.editMessageCaption(chatId, messageId, {caption: text, parse_mode: this.markdown});
+      }
     }
 
     public createSendOptions(opts?: {

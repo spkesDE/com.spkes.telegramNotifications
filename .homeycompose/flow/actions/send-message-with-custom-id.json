@@ -1,0 +1,55 @@
+{
+  "title": {
+    "en": "Send a message with custom ID",
+    "it": "Invia un messaggio con ID personalizzato",
+    "de": "Eine Nachricht mit angepasster ID senden",
+    "nl": "Verstuur een bericht met aangepaste ID"
+  },
+  "titleFormatted": {
+    "en": "Send message [[message]] to [[user]] with custom ID [[id]]",
+    "it": "Invia [[message]] a [[user]] con ID personalizzato [[id]]",
+    "de": "Nachricht [[message]] an [[user]] mit angepasster ID [[id]] senden",
+    "nl": "Bericht [[message]] naar [[user]] versturen met aangepaste ID [[id]]"
+  },
+  "args": [
+    {
+      "type": "text",
+      "name": "message",
+      "title": {
+        "en": "Message",
+        "it": "Messaggio",
+        "de": "Nachricht",
+        "nl": "Bericht"
+      },
+      "placeholder": {
+        "en": "Hello from Homey!",
+        "it": "Ciao da Homey!",
+        "de": "Hallo von Homey!",
+        "nl": "Hallo van Homey!"
+      }
+    },
+    {
+      "type": "autocomplete",
+      "name": "user",
+      "title": {
+        "en": "Chat / Topic",
+        "it": "Chat / Argomento",
+        "de": "Chat / Topic",
+        "nl": "Chat / Onderwerp"
+      }
+    },
+    {
+      "type": "text",
+      "name": "id",
+      "title": {
+        "en": "Custom ID",
+        "it": "Custom ID",
+        "de": "Custom ID",
+        "nl": "Custom ID"
+      },
+      "placeholder": {
+        "en": "myCustomID"
+      }
+    }
+  ]
+}

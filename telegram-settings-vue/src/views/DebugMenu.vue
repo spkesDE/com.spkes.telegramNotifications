@@ -99,6 +99,7 @@ async function handleResetAction() {
       await Homey.set("users", []);
       await Homey.set("questions", []);
       await Homey.set("logs", []);
+      await Homey.set("customIdMessages", []);
       await Homey.unset("password");
       await Homey.set("use-password", false);
       await Homey.set("markdown", "none");

@@ -1,0 +1,76 @@
+{
+  "title": {
+    "en": "Send a message and get its ID",
+    "it": "Invia un messaggio e ottieni il suo ID",
+    "de": "Eine Nachricht senden und ID erhalten",
+    "nl": "Verstuur een bericht en ontvang de ID"
+  },
+  "titleFormatted": {
+    "en": "Send message [[message]] to [[user]] and get its ID",
+    "it": "Invia [[message]] a [[user]] e ottieni il suo ID",
+    "de": "Nachricht [[message]] an [[user]] senden und ID erhalten",
+    "nl": "Bericht [[message]] naar [[user]] versturen en ID ontvangen"
+  },
+  "args": [
+    {
+      "type": "text",
+      "name": "message",
+      "title": {
+        "en": "Message",
+        "it": "Messaggio",
+        "de": "Nachricht",
+        "nl": "Bericht"
+      },
+      "placeholder": {
+        "en": "Hello from Homey!",
+        "it": "Ciao da Homey!",
+        "de": "Hallo von Homey!",
+        "nl": "Hallo van Homey!"
+      }
+    },
+    {
+      "type": "autocomplete",
+      "name": "user",
+      "title": {
+        "en": "Chat / Topic",
+        "it": "Chat / Argomento",
+        "de": "Chat / Topic",
+        "nl": "Chat / Onderwerp"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "id",
+      "type": "number",
+      "title": {
+        "en": "ID",
+        "it": "ID",
+        "de": "ID",
+        "nl": "ID"
+      },
+      "example": {
+        "en": "79",
+        "it": "79",
+        "de": "79",
+        "nl": "79"
+      }
+    },
+    {
+      "name": "chatId",
+      "type": "number",
+      "title": {
+        "en": "Chat ID",
+        "it": "Chat ID",
+        "de": "Chat ID",
+        "nl": "Chat ID"
+      },
+      "example": {
+        "en": "-100183616945",
+        "it": "-100183616945",
+        "de": "-100183616945",
+        "nl": "-100183616945"
+      }
+    }
+  ]
+}

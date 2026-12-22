@@ -1,0 +1,65 @@
+{
+  "title": {
+    "en": "Edit message",
+    "it": "Modifica messaggio",
+    "de": "Nachricht bearbeiten",
+    "nl": "Bewerk bericht"
+  },
+  "advanced": true,
+  "titleFormatted": {
+    "en": "Change message with [[id]] in [[chatId]] to [[message]]",
+    "it": "Cambia il messaggio [[id]] in [[chatId]] in [[message]]",
+    "de": "Nachricht mit [[id]] in [[chatId]] ändern zu [[message]]",
+    "nl": "Wijzig bericht met [[id]] in [[chatId]] in [[message]]"
+  },
+  "hint": {
+    "en": "Buttons of a question are removed when it is edited.",
+    "it": "I pulsanti di una domanda vengono rimossi quando viene modificata.",
+    "de": "Die Buttons einer Frage werden beim Bearbeiten entfernt.",
+    "nl": "De knoppen van een vraag worden verwijderd bij het bewerken."
+  },
+  "args": [
+    {
+      "type": "number",
+      "name": "id",
+      "title": {
+        "en": "ID",
+        "it": "ID",
+        "de": "ID",
+        "nl": "ID"
+      },
+      "placeholder": {
+        "en": "123"
+      }
+    },
+    {
+      "type": "number",
+      "name": "chatId",
+      "title": {
+        "en": "Chat ID",
+        "it": "Chat ID",
+        "de": "Chat ID",
+        "nl": "Chat ID"
+      },
+      "placeholder": {
+        "en": "-100183616945"
+      }
+    },
+    {
+      "type": "text",
+      "name": "message",
+      "title": {
+        "en": "Message",
+        "it": "Messaggio",
+        "de": "Nachricht",
+        "nl": "Bericht"
+      },
+      "placeholder": {
+        "en": "Hello from Homey!",
+        "it": "Ciao da Homey!",
+        "de": "Hallo von Homey!",
+        "nl": "Hallo van Homey!"
+      }
+    }
+  ]
+}

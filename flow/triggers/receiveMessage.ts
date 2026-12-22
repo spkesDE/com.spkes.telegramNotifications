@@ -14,7 +14,8 @@ export default class ReceiveMessage {
         chat: ctx.chat.type === 'private' ? ctx.chat.first_name : ctx.chat.title,
         chatType: ctx.chat.type,
         date: ctx.message.date,
-        id: ctx.message.message_id
+        id: ctx.message.message_id,
+        chatId: ctx.chat.id,
       };
       card.trigger(token)
         .catch(app.handleError)

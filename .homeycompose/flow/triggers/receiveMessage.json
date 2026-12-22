@@ -123,6 +123,22 @@
         "de": "79",
         "nl": "79"
       }
+    },
+    {
+      "name": "chatId",
+      "type": "number",
+      "title": {
+        "en": "Chat ID",
+        "it": "Chat ID",
+        "de": "Chat ID",
+        "nl": "Chat ID"
+      },
+      "example": {
+        "en": "-100183616945",
+        "it": "-100183616945",
+        "de": "-100183616945",
+        "nl": "-100183616945"
+      }
     }
   ]
 }

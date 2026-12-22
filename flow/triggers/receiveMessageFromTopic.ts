@@ -40,6 +40,7 @@ export default class ReceiveMessageFromTopic {
         chatType: ctx.chat.type,
         date: ctx.message.date,
         id: ctx.message.message_id,
+        chatId: ctx.chat.id,
         topic: topic !== undefined ? topic.topicName : 'undefined',
       };
       const state = {

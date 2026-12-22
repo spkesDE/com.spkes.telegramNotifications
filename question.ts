@@ -64,7 +64,7 @@ export default class Question {
                 });
 
             if (opts?.customId != undefined && opts?.customId.length < 21) {
-                app.customIdMessages.push({
+                app.addCustomIdMessage({
                     message_id: response.message_id,
                     chat_id: response.chat.id,
                     customId: opts?.customId
