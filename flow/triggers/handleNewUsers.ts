@@ -59,7 +59,7 @@ export default class HandleNewUsers {
         user = new Chat(ctx.chat?.id ?? 0, ctx.chat?.first_name ?? 'Error', 0);
       }
       if (user !== null && user.chatId !== 0) {
-        if (app.registerChat(user)) {
+        if (app.data.registerChat(user)) {
           await ctx.reply('\u{1F44D}');
         } else {
           await ctx.reply('\u{1F44E}');

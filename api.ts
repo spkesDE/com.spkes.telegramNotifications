@@ -9,7 +9,7 @@ module.exports = {
   async sendTestQuestion({homey, body}: { homey: { app: TelegramNotifications }, body: Record<string, unknown> | undefined }) {
     const {chatId, question, buttons, buttonStyles, columns} = body ?? {};
     const app = homey.app;
-    if (typeof chatId !== 'number' || !app.isRegisteredChat(chatId)) {
+    if (typeof chatId !== 'number' || !app.data.isRegisteredChat(chatId)) {
       throw new Error('The chat is not registered');
     }
     if (typeof question !== 'string' || !isStringArray(buttons) || !isStringArray(buttonStyles)

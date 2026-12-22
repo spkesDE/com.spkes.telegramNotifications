@@ -10,7 +10,7 @@ export default class ReceiveLocation {
       const live = message.location.live_period !== undefined;
       // The last edit only marks the end of a live location.
       const hasEnded = ctx.editedMessage !== undefined && !live;
-      if (!hasEnded && app.isRegisteredChat(message.chat.id)) {
+      if (!hasEnded && app.data.isRegisteredChat(message.chat.id)) {
         card.trigger({
           latitude: message.location.latitude,
           longitude: message.location.longitude,

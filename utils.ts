@@ -4,6 +4,8 @@ import {Message} from "grammy/types";
 import Chat from "./chat";
 import Question from "./question";
 
+type AutocompleteItem = { name: string; description?: string; id: number | string; topic?: number; };
+
 export default class Utils {
     /** Accepts a native array or the JSON string written by older versions. Returns null if the value is neither. */
     public static parseArraySetting<T>(value: unknown): T[] | null {
@@ -52,7 +54,7 @@ export default class Utils {
                 return true;
             }
             return url.protocol === "http:" && (isLocalhost || isPrivateIP || isInternalHostname);
-        } catch (e) {
+        } catch {
             return false;
         }
     }
@@ -70,7 +72,7 @@ export default class Utils {
         try {
             const statusCode = await this.getStatusCode(url);
             return statusCode >= 200 && statusCode < 400;
-        } catch (e) {
+        } catch {
             return false;
         }
     }
@@ -108,7 +110,7 @@ export default class Utils {
     public static chatAutocomplete(users: Chat[], query: string, opts?: {
         skipTopics?: boolean,
     }) {
-        const results: any[] = [];
+        const results: AutocompleteItem[] = [];
         users.forEach((chat) => {
             let type = "Unknown";
             if (chat.type != undefined) {
@@ -127,13 +129,13 @@ export default class Utils {
             const topics = this.topicAutocomplete(users, query);
             results.push(...topics);
         }
-        return results.filter((result: any) => {
+        return results.filter((result) => {
             return result.name.toLowerCase().includes(query.toLowerCase());
         });
     }
 
     public static topicAutocomplete(users: Chat[], query: string) {
-        const results: any[] = [];
+        const results: AutocompleteItem[] = [];
         users.forEach((chat) => {
             if (chat.topics && chat.topics.length > 0) {
                 chat.topics.forEach((topic) => {
@@ -146,7 +148,7 @@ export default class Utils {
                 });
             }
         });
-        return results.filter((result: any) => {
+        return results.filter((result) => {
             return result.name.toLowerCase().includes(query.toLowerCase());
         });
     }

@@ -8,7 +8,7 @@ export default class ReceiveChecklistTask {
       const message = ctx.businessMessage;
       const {checklist_message, marked_as_done_task_ids = [], marked_as_not_done_task_ids = []} = message.checklist_tasks_done;
       const checklist = checklist_message?.checklist;
-      if (checklist === undefined || !app.businessConnections.some(c => c.id === message.business_connection_id)) {
+      if (checklist === undefined || !app.data.businessConnections.some(c => c.id === message.business_connection_id)) {
         return next();
       }
       for (const task of checklist.tasks) {

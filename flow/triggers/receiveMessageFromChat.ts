@@ -10,7 +10,7 @@ export default class ReceiveMessageFromChat {
 
     card.registerArgumentAutocompleteListener(
       'chat',
-      async (query) => Utils.chatAutocomplete(app.chats, query, {
+      async (query) => Utils.chatAutocomplete(app.data.chats, query, {
         skipTopics: true
       })
     );

@@ -1,0 +1,82 @@
+import {TelegramNotifications} from '../app';
+import SendMessage from '../flow/actions/sendMessage';
+import ReceiveMessage from '../flow/triggers/receiveMessage';
+import SendQuestion from '../flow/actions/sendQuestion';
+import HandleQuestions from '../flow/triggers/handleQuestions';
+import HandleNewUsers from '../flow/triggers/handleNewUsers';
+import SendLocation from '../flow/actions/sendLocation';
+import ReceiveMessageFromChat from '../flow/triggers/receiveMessageFromChat';
+import DeleteById from '../flow/actions/deleteById';
+import DeleteByIdAndChatId from '../flow/actions/deleteByIdAndChatId';
+import DeleteByCustomId from '../flow/actions/deleteByCustomId';
+import HandleTopics from '../flow/triggers/handleTopics';
+import HandleMyChatMember from '../events/handleMyChatMember';
+import ReceiveMessageFromTopic from '../flow/triggers/receiveMessageFromTopic';
+import PrivacyCommand from '../privacyCommand';
+import SendMessageById from '../flow/actions/sendMessageById';
+import SetReaction from '../flow/actions/setReaction';
+import SendPoll from '../flow/actions/sendPoll';
+import StopPoll from '../flow/actions/stopPoll';
+import SendChecklist from '../flow/actions/sendChecklist';
+import ReceiveReaction from '../flow/triggers/receiveReaction';
+import ReceivePollAnswer from '../flow/triggers/receivePollAnswer';
+import ReceiveChecklistTask from '../flow/triggers/receiveChecklistTask';
+import HandleBusinessConnection from '../events/handleBusinessConnection';
+import AskQuestion from '../flow/actions/askQuestion';
+import ReceiveCommand from '../flow/triggers/receiveCommand';
+import ReceivePhoto from '../flow/triggers/receivePhoto';
+import ReceiveLocation from '../flow/triggers/receiveLocation';
+import SendMessageWithId from '../flow/actions/sendMessageWithId';
+import EditById from '../flow/actions/editById';
+import EditByCustomId from '../flow/actions/editByCustomId';
+import SendMedia from '../flow/actions/sendMedia';
+
+export function registerFlowCards(app: TelegramNotifications) {
+  const {flow} = app.homey;
+
+  // Trigger cards
+  new HandleNewUsers(app, flow.getTriggerCard('newUser'));
+  new ReceiveMessage(app, flow.getTriggerCard('receiveMessage'));
+  new ReceiveMessageFromChat(app, flow.getTriggerCard('receive-message-from-chat'));
+  new ReceiveMessageFromTopic(app, flow.getTriggerCard('receive-message-from-topic'));
+  new ReceiveCommand(app, flow.getTriggerCard('receive-command'));
+  new ReceivePhoto(app, flow.getTriggerCard('receive-photo'));
+  new ReceiveLocation(app, flow.getTriggerCard('receive-location'));
+  new ReceiveReaction(app, flow.getTriggerCard('receive-reaction'));
+  new ReceivePollAnswer(app, flow.getTriggerCard('receive-poll-answer'));
+  new ReceiveChecklistTask(app, flow.getTriggerCard('receive-checklist-task'));
+  new HandleBusinessConnection(app);
+  new HandleQuestions(app);
+  new HandleTopics(app);
+  new HandleMyChatMember(app);
+  new PrivacyCommand(app);
+
+  // Action cards
+  new SendMessage(app, flow.getActionCard('sendNotification'));
+  new SendMessageById(app, flow.getActionCard('send-notification-with-chat-id'));
+  new SendMessageWithId(app, flow.getActionCard('send-message-return-id'));
+  new SendMessageWithId(app, flow.getActionCard('send-message-with-custom-id'));
+  new SendMessage(app, flow.getActionCard('send-message-silent'), true);
+  new SendQuestion(app, flow.getActionCard('send-a-question'));
+  new SendQuestion(app, flow.getActionCard('send-a-question-with-custom-text'));
+  new SendQuestion(app, flow.getActionCard('send-a-question-with-custom-id'));
+  new SendQuestion(app, flow.getActionCard('send-a-question-with-optionals'));
+  new SetReaction(app, flow.getActionCard('set-reaction'));
+  new SendPoll(app, flow.getActionCard('send-poll'));
+  new StopPoll(app, flow.getActionCard('stop-poll'));
+  new SendChecklist(app, flow.getActionCard('send-checklist'));
+  new AskQuestion(app, flow.getActionCard('ask-question'));
+  new EditById(app, flow.getActionCard('edit-message-with-id-and-chatId'));
+  new EditByCustomId(app, flow.getActionCard('edit-message-with-custom-id'));
+  new DeleteById(app, flow.getActionCard('delete-message-with-id'));
+  new DeleteByIdAndChatId(app, flow.getActionCard('delete-message-with-id-and-chatId'));
+  new DeleteByCustomId(app, flow.getActionCard('delete-message-with-customId'));
+  new SendMedia(app, flow.getActionCard('send-a-image'), 'photo');
+  new SendMedia(app, flow.getActionCard('send-a-image-with-message'), 'photo');
+  new SendMedia(app, flow.getActionCard('send-a-video'), 'video');
+  new SendMedia(app, flow.getActionCard('send-a-video-with-message'), 'video');
+  new SendMedia(app, flow.getActionCard('send-a-image-with-tag'), 'photo');
+  new SendMedia(app, flow.getActionCard('send-a-image-with-message-and-tag'), 'photo');
+  new SendLocation(app, flow.getActionCard('send-location'));
+  new SendLocation(app, flow.getActionCard('send-location-as-one'));
+}

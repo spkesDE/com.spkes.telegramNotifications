@@ -11,7 +11,7 @@ export default class HandleTopics {
         await ctx.reply(app.homey.__("topics.noTopic"));
         return;
       }
-      const chat = app.chats.find((c) => c.chatId == ctx.chat.id);
+      const chat = app.data.chats.find((c) => c.chatId == ctx.chat.id);
       if (chat == null) {
         await ctx.reply(app.homey.__("topics.notRegistered"));
         return;
@@ -30,7 +30,7 @@ export default class HandleTopics {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         new Topic(ctx.message.message_thread_id, (ctx.message.reply_to_message as any).forum_topic_created.name)
       );
-      app.saveChats();
+      app.data.saveChats();
       await ctx.reply('\u{1F44D}');
       next();
     });
