@@ -1,10 +1,14 @@
 import {TelegramNotifications} from './app';
 import {InlineKeyboard, InputFile} from 'grammy';
 
+type ButtonStyle = 'primary' | 'success' | 'danger';
+
 export default class Question {
     question = '';
     UUID = '';
     buttons: string[] = [];
+    /** One color per button. An empty string is the default color. */
+    buttonStyles?: (ButtonStyle | '')[];
     keepButtons = false;
     checkmark = false;
     disable_notification = false;
@@ -26,7 +30,7 @@ export default class Question {
             if (opts?.replace !== undefined && opts?.replaceWith && opts?.replace === i)
                 keyboard.text(opts.replaceWith)
             else
-                keyboard.text(value, id)
+                keyboard.text({text: value, style: q.buttonStyles?.[i] || undefined}, id)
         });
         keyboard = keyboard.toFlowed(q.columns ?? 2);
         return keyboard
