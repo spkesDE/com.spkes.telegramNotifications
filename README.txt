@@ -1,3 +1,3 @@
-Let your home talk to you, and answer back. Homey sends you messages, images, videos, locations, polls and checklists, to yourself, to your family or to a group with topics. Ask a question with colored buttons, such as "Nobody is home, turn off the lights?", and one tap starts the right Flow. Flows can also start when you send a message, a command, a photo or your location, react to a message or answer a poll.
+Let your home talk to you, and answer back. Get messages, images and polls from your Flows, and control your home with one tap on a button.
 
-You use your own bot, so you decide who can talk to your home. Create it for free with BotFather in Telegram, enter its token in the app settings and send /start to your bot. The help page in the app settings shows every step. Checklists need a bot that is connected to your account with Telegram Business.
+Create your own bot with BotFather in Telegram and enter its token in the app settings. The help page there shows every step.
