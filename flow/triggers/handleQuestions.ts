@@ -5,10 +5,6 @@ import Utils from '../../utils';
 
 export default class HandleQuestions {
   constructor(app: TelegramNotifications) {
-    if (app.bot == null) {
-      return;
-    }
-
     app.homey.settings.on('set', (key) => {
       if (key == 'questions') {
         app.loadQuestions();
@@ -71,7 +67,7 @@ export default class HandleQuestions {
       return args.question.id === state.uuid && args.answer.name == state.answer && args.id == state.customId;
     });
 
-    app.bot.on('callback_query:data', async (ctx, next) => {
+    app.botHandlers.on('callback_query:data', async (ctx, next) => {
       if (!ctx.chat || ctx.callbackQuery.data == 'ignore-me' || ctx.callbackQuery.data == 'user-add') {
         return next();
       }

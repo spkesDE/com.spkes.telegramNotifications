@@ -3,10 +3,7 @@ import {Topic} from '../../chat';
 
 export default class HandleTopics {
   constructor(app: TelegramNotifications) {
-    if (app.bot == null) {
-      return;
-    }
-    app.bot.command('registertopic', async (ctx, next) => {
+    app.botHandlers.command('registertopic', async (ctx, next) => {
       if (!ctx.message) {
         return next();
       }

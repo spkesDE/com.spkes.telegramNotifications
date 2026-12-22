@@ -5,10 +5,7 @@ import {InlineKeyboard} from 'grammy';
 
 export default class HandleNewUsers {
   constructor(app: TelegramNotifications, card: FlowCardTrigger) {
-    if (app.bot == null) {
-      return;
-    }
-    app.bot.command('start', async (ctx, next) => {
+    app.botHandlers.command('start', async (ctx, next) => {
       if (!ctx.message) {
         return next();
       }
@@ -49,7 +46,7 @@ export default class HandleNewUsers {
       }).catch(app.handleError).then();
     });
 
-    app.bot.callbackQuery('user-add', async (ctx) => {
+    app.botHandlers.callbackQuery('user-add', async (ctx) => {
       if (!ctx.chat) {
         return;
       }

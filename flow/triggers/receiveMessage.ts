@@ -3,10 +3,7 @@ import {TelegramNotifications} from '../../app';
 
 export default class ReceiveMessage {
   constructor(app: TelegramNotifications, card: FlowCardTrigger) {
-    if (app.bot == null) {
-      return;
-    }
-    app.bot.on('message:text', (ctx, next) => {
+    app.botHandlers.on('message:text', (ctx, next) => {
       if (ctx.message.text === undefined) {
         return;
       }

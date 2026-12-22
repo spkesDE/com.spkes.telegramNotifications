@@ -18,11 +18,7 @@ import Chat from '../chat';
  */
 export default class HandleMyChatMember {
     constructor(app: TelegramNotifications) {
-        if (app.bot == null) {
-            return;
-        }
-
-        app.bot.on("my_chat_member", async (ctx) => {
+        app.botHandlers.on("my_chat_member", async (ctx) => {
             const update = ctx.myChatMember;
             if (!update) return;
 

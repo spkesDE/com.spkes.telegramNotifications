@@ -5,9 +5,6 @@ import {Topic} from '../../chat';
 
 export default class ReceiveMessageFromTopic {
   constructor(app: TelegramNotifications, card: FlowCardTrigger) {
-    if (app.bot == null) {
-      return;
-    }
     card.registerRunListener(async (args, state) => {
       return args.chatWithTopic.id === state.id && args.chatWithTopic.topic === state.topic;
     });
@@ -17,7 +14,7 @@ export default class ReceiveMessageFromTopic {
       async (query) => Utils.topicAutocomplete(app.chats, query)
     );
 
-    app.bot.on('message:text', (ctx, next) => {
+    app.botHandlers.on('message:text', (ctx, next) => {
       // Do not trigger on non-topic messages
       if (!ctx.message.is_topic_message) {
         return next();

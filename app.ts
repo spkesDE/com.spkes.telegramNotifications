@@ -1,5 +1,5 @@
 import {App as HomeyApp} from 'homey';
-import {Bot} from 'grammy';
+import {Bot, Composer} from 'grammy';
 import Question from './question';
 import Chat from './chat';
 import SendMessage from './flow/actions/sendMessage';
@@ -36,6 +36,8 @@ export class TelegramNotifications extends HomeyApp {
     public chats: Chat[] = [];
     public questions: Question[] = defaultQuestions;
     public bot: Bot | null = null;
+    /** Update handlers, registered once and shared by every bot instance. */
+    public readonly botHandlers = new Composer();
     private token: string | null = null;
     private startSuccess = true;
     private registerFlowHandler = false;
@@ -99,8 +101,9 @@ export class TelegramNotifications extends HomeyApp {
 
     private async restartBot() {
       if (this.bot !== null) {
-        this.bot.stop();
+        const oldBot = this.bot;
         this.bot = null;
+        await oldBot.stop().catch(this.handleError);
       }
       this.changeBotState(false);
       await this.startBot();
@@ -118,6 +121,7 @@ export class TelegramNotifications extends HomeyApp {
 
       const throttler = apiThrottler();
       this.bot.api.config.use(throttler);
+      this.bot.use(this.botHandlers);
 
       this.loadSavedArrays();
 
@@ -134,7 +138,6 @@ export class TelegramNotifications extends HomeyApp {
         await this.bot.init();
         this.log('Telegram Notifications app is initialized.');
         await this.registerCommands();
-        new PrivacyCommand(this);
         this.debug('Debug => Total-Users ' + this.chats.length + ', Question-Size: ' + this.questions.length +
                 ', Log-Size: ' + this.getLogSize() + ' and start was ' + (this.startSuccess ? 'successful' : 'unsuccessful'));
         this.changeBotState(true);
@@ -184,6 +187,7 @@ export class TelegramNotifications extends HomeyApp {
       new HandleQuestions(this);
       new HandleTopics(this);
       new HandleMyChatMember(this);
+      new PrivacyCommand(this);
 
       //Action Cards
       new SendMessage(this, this.homey.flow.getActionCard('sendNotification'));
