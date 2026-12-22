@@ -18,8 +18,13 @@ export default class Utils {
         return Array.isArray(parsed) ? parsed as T[] : null;
     }
 
+    /** Splits "a; b" into its trimmed, non-empty parts. */
+    public static splitList(text: string): string[] {
+        return text.split(";").map((part) => part.trim()).filter((part) => part !== "");
+    }
+
     /** Tokens that all triggers for received messages share. */
-    public static messageTokens(message: Message) {
+    public static messageTokens(message: Pick<Message, "chat" | "message_id" | "from">) {
         const chat = message.chat;
         return {
             from: message.from?.first_name ?? "undefined",

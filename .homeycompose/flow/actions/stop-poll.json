@@ -1,0 +1,79 @@
+{
+  "title": {
+    "en": "Stop a poll and get the result",
+    "it": "Chiudi un sondaggio e ottieni il risultato",
+    "de": "Umfrage beenden und Ergebnis erhalten",
+    "nl": "Stop een peiling en ontvang het resultaat"
+  },
+  "titleFormatted": {
+    "en": "Stop the poll with custom ID [[id]]",
+    "it": "Chiudi il sondaggio con ID personalizzato [[id]]",
+    "de": "Umfrage mit angepasster ID [[id]] beenden",
+    "nl": "Stop de peiling met aangepaste ID [[id]]"
+  },
+  "args": [
+    {
+      "type": "text",
+      "name": "id",
+      "title": {
+        "en": "Custom ID",
+        "it": "Custom ID",
+        "de": "Custom ID",
+        "nl": "Custom ID"
+      },
+      "placeholder": {
+        "en": "myCustomID"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "winner",
+      "type": "string",
+      "title": {
+        "en": "Winner",
+        "it": "Vincitore",
+        "de": "Gewinner",
+        "nl": "Winnaar"
+      },
+      "example": {
+        "en": "Pizza",
+        "it": "Pizza",
+        "de": "Pizza",
+        "nl": "Pizza"
+      }
+    },
+    {
+      "name": "votes",
+      "type": "number",
+      "title": {
+        "en": "Voters",
+        "it": "Votanti",
+        "de": "Teilnehmer",
+        "nl": "Stemmers"
+      },
+      "example": {
+        "en": "4",
+        "it": "4",
+        "de": "4",
+        "nl": "4"
+      }
+    },
+    {
+      "name": "result",
+      "type": "string",
+      "title": {
+        "en": "Result",
+        "it": "Risultato",
+        "de": "Ergebnis",
+        "nl": "Resultaat"
+      },
+      "example": {
+        "en": "Pizza: 3, Pasta: 1",
+        "it": "Pizza: 3, Pasta: 1",
+        "de": "Pizza: 3, Pasta: 1",
+        "nl": "Pizza: 3, Pasta: 1"
+      }
+    }
+  ]
+}

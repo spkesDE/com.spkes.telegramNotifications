@@ -1,5 +1,5 @@
 import {App as HomeyApp} from 'homey';
-import {Bot, Composer, GrammyError} from 'grammy';
+import {API_CONSTANTS, Bot, Composer, GrammyError} from 'grammy';
 import Question from './question';
 import Chat from './chat';
 import SendMessage from './flow/actions/sendMessage';
@@ -26,6 +26,14 @@ import {defaultQuestions} from './assets/defaultQuestions';
 import {apiThrottler} from '@grammyjs/transformer-throttler';
 import PrivacyCommand from "./privacyCommand";
 import SendMessageById from "./flow/actions/sendMessageById";
+import SetReaction from './flow/actions/setReaction';
+import SendPoll from './flow/actions/sendPoll';
+import StopPoll from './flow/actions/stopPoll';
+import SendChecklist from './flow/actions/sendChecklist';
+import ReceiveReaction from './flow/triggers/receiveReaction';
+import ReceivePollAnswer from './flow/triggers/receivePollAnswer';
+import ReceiveChecklistTask from './flow/triggers/receiveChecklistTask';
+import HandleBusinessConnection from './events/handleBusinessConnection';
 import AskQuestion from './flow/actions/askQuestion';
 import ReceiveCommand from './flow/triggers/receiveCommand';
 import ReceivePhoto from './flow/triggers/receivePhoto';
@@ -39,8 +47,13 @@ import Utils from './utils';
 
 
 const MAX_CUSTOM_ID_MESSAGES = 200;
+const MAX_POLLS = 50;
 
 export type QuestionAnswer = { answer: string; from: string; username: string; id: number; chatId: number; };
+
+type Poll = { pollId: string; chatId: number; messageId: number; question: string; options: string[]; customId: string; };
+
+type BusinessConnection = { id: string; userId: number; name: string; };
 
 type CustomIdMessage = { message_id: number; chat_id: number; customId: string; };
 
@@ -55,6 +68,8 @@ export class TelegramNotifications extends HomeyApp {
     private startSuccess = true;
     private registerFlowHandler = false;
     customIdMessages: CustomIdMessage[] = [];
+    polls: Poll[] = [];
+    businessConnections: BusinessConnection[] = [];
     /** Flow cards that wait for an answer. The key is chatId:messageId. */
     public readonly pendingAnswers = new Map<string, (answer: QuestionAnswer) => void>();
     markdown: ParseMode | undefined = undefined;
@@ -82,6 +97,12 @@ export class TelegramNotifications extends HomeyApp {
         }
         if (key === 'customIdMessages') {
           this.loadCustomIdMessages();
+        }
+        if (key === 'polls') {
+          this.loadPolls();
+        }
+        if (key === 'businessConnections') {
+          this.loadBusinessConnections();
         }
         if (key === 'useBll') {
           void this.startBll();
@@ -160,7 +181,10 @@ export class TelegramNotifications extends HomeyApp {
         this.debug('Debug => Total-Users ' + this.chats.length + ', Question-Size: ' + this.questions.length +
                 ', Log-Size: ' + this.getLogSize() + ' and start was ' + (this.startSuccess ? 'successful' : 'unsuccessful'));
         this.changeBotState(true);
-        void this.bot.start().catch((err) => {
+        void this.bot.start({
+          // Telegram does not send reactions by default.
+          allowed_updates: [...API_CONSTANTS.DEFAULT_UPDATE_TYPES, 'message_reaction']
+        }).catch((err) => {
           this.error(err);
           this.changeBotState(false);
         });
@@ -206,6 +230,10 @@ export class TelegramNotifications extends HomeyApp {
       new ReceiveCommand(this, this.homey.flow.getTriggerCard('receive-command'));
       new ReceivePhoto(this, this.homey.flow.getTriggerCard('receive-photo'));
       new ReceiveLocation(this, this.homey.flow.getTriggerCard('receive-location'));
+      new ReceiveReaction(this, this.homey.flow.getTriggerCard('receive-reaction'));
+      new ReceivePollAnswer(this, this.homey.flow.getTriggerCard('receive-poll-answer'));
+      new ReceiveChecklistTask(this, this.homey.flow.getTriggerCard('receive-checklist-task'));
+      new HandleBusinessConnection(this);
       new HandleQuestions(this);
       new HandleTopics(this);
       new HandleMyChatMember(this);
@@ -222,6 +250,10 @@ export class TelegramNotifications extends HomeyApp {
       new SendQuestion(this, this.homey.flow.getActionCard('send-a-question-with-custom-id'));
       new SendQuestion(this, this.homey.flow.getActionCard('send-a-question-with-optionals'));
 
+      new SetReaction(this, this.homey.flow.getActionCard('set-reaction'));
+      new SendPoll(this, this.homey.flow.getActionCard('send-poll'));
+      new StopPoll(this, this.homey.flow.getActionCard('stop-poll'));
+      new SendChecklist(this, this.homey.flow.getActionCard('send-checklist'));
       new AskQuestion(this, this.homey.flow.getActionCard('ask-question'));
 
       new EditById(this, this.homey.flow.getActionCard('edit-message-with-id-and-chatId'));
@@ -384,6 +416,8 @@ export class TelegramNotifications extends HomeyApp {
       this.loadUsers();
       this.loadQuestions(true);
       this.loadCustomIdMessages();
+      this.loadPolls();
+      this.loadBusinessConnections();
     }
 
     private loadCustomIdMessages() {
@@ -396,6 +430,31 @@ export class TelegramNotifications extends HomeyApp {
 
     public removeCustomIdMessage(message: CustomIdMessage) {
       this.homey.settings.set('customIdMessages', this.customIdMessages.filter(m => m.message_id !== message.message_id || m.chat_id !== message.chat_id));
+    }
+
+    private loadPolls() {
+      this.polls = Utils.parseArraySetting<Poll>(this.homey.settings.get('polls')) ?? [];
+    }
+
+    public addPoll(poll: Poll) {
+      this.homey.settings.set('polls', [...this.polls, poll].slice(-MAX_POLLS));
+    }
+
+    public removePoll(pollId: string) {
+      this.homey.settings.set('polls', this.polls.filter(p => p.pollId !== pollId));
+    }
+
+    private loadBusinessConnections() {
+      this.businessConnections = Utils.parseArraySetting<BusinessConnection>(this.homey.settings.get('businessConnections')) ?? [];
+    }
+
+    public addBusinessConnection(connection: BusinessConnection) {
+      const others = this.businessConnections.filter(c => c.userId !== connection.userId);
+      this.homey.settings.set('businessConnections', [...others, connection]);
+    }
+
+    public removeBusinessConnection(userId: number) {
+      this.homey.settings.set('businessConnections', this.businessConnections.filter(c => c.userId !== userId));
     }
 
     private loadUsers() {

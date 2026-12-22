@@ -1,0 +1,123 @@
+{
+  "title": {
+    "en": "A checklist task is changed",
+    "it": "Un'attività della checklist viene modificata",
+    "de": "Eine Checklisten-Aufgabe wird geändert",
+    "nl": "Een checklisttaak is gewijzigd"
+  },
+  "hint": {
+    "en": "Needs a Telegram Business connection.",
+    "it": "Richiede una connessione Telegram Business.",
+    "de": "Braucht eine Telegram-Business-Verbindung.",
+    "nl": "Vereist een Telegram Business-verbinding."
+  },
+  "tokens": [
+    {
+      "name": "checklist",
+      "type": "string",
+      "title": {
+        "en": "Checklist",
+        "it": "Checklist",
+        "de": "Checkliste",
+        "nl": "Checklist"
+      },
+      "example": {
+        "en": "Shopping",
+        "it": "Shopping",
+        "de": "Shopping",
+        "nl": "Shopping"
+      }
+    },
+    {
+      "name": "task",
+      "type": "string",
+      "title": {
+        "en": "Task",
+        "it": "Attività",
+        "de": "Aufgabe",
+        "nl": "Taak"
+      },
+      "example": {
+        "en": "Milk",
+        "it": "Milk",
+        "de": "Milk",
+        "nl": "Milk"
+      }
+    },
+    {
+      "name": "done",
+      "type": "boolean",
+      "title": {
+        "en": "Done",
+        "it": "Completata",
+        "de": "Erledigt",
+        "nl": "Voltooid"
+      },
+      "example": true
+    },
+    {
+      "name": "from",
+      "type": "string",
+      "title": {
+        "en": "First Name",
+        "it": "Nome",
+        "de": "Vorname",
+        "nl": "Voornaam"
+      },
+      "example": {
+        "en": "Julian",
+        "it": "Julian",
+        "de": "Julian",
+        "nl": "Julian"
+      }
+    },
+    {
+      "name": "username",
+      "type": "string",
+      "title": {
+        "en": "Username",
+        "it": "Nome Utente",
+        "de": "Benutzername",
+        "nl": "Gebruikersnaam"
+      },
+      "example": {
+        "en": "spkesDE",
+        "it": "spkesDE",
+        "de": "spkesDE",
+        "nl": "spkesDE"
+      }
+    },
+    {
+      "name": "id",
+      "type": "number",
+      "title": {
+        "en": "ID",
+        "it": "ID",
+        "de": "ID",
+        "nl": "ID"
+      },
+      "example": {
+        "en": "79",
+        "it": "79",
+        "de": "79",
+        "nl": "79"
+      }
+    },
+    {
+      "name": "chatId",
+      "type": "number",
+      "title": {
+        "en": "Chat ID",
+        "it": "Chat ID",
+        "de": "Chat ID",
+        "nl": "Chat ID"
+      },
+      "example": {
+        "en": "-100183616945",
+        "it": "-100183616945",
+        "de": "-100183616945",
+        "nl": "-100183616945"
+      }
+    }
+  ]
+}

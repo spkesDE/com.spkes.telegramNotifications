@@ -1,0 +1,85 @@
+{
+  "title": {
+    "en": "Send a poll",
+    "it": "Invia un sondaggio",
+    "de": "Eine Umfrage senden",
+    "nl": "Verstuur een peiling"
+  },
+  "titleFormatted": {
+    "en": "Send poll [[question]] with [[options]] to [[user]], multiple answers [[multiple]], custom ID [[id]]",
+    "it": "Invia il sondaggio [[question]] con [[options]] a [[user]], più risposte [[multiple]], ID personalizzato [[id]]",
+    "de": "Umfrage [[question]] mit [[options]] an [[user]] senden, Mehrfachauswahl [[multiple]], angepasste ID [[id]]",
+    "nl": "Verstuur peiling [[question]] met [[options]] naar [[user]], meerdere antwoorden [[multiple]], aangepaste ID [[id]]"
+  },
+  "hint": {
+    "en": "Separate the options with a semicolon. You need the custom ID to stop the poll. Polls in channels are anonymous.",
+    "it": "Separa le opzioni con un punto e virgola. L'ID personalizzato serve per chiudere il sondaggio. I sondaggi nei canali sono anonimi.",
+    "de": "Trenne die Optionen mit einem Semikolon. Die angepasste ID brauchst du, um die Umfrage zu beenden. Umfragen in Kanälen sind anonym.",
+    "nl": "Scheid de opties met een puntkomma. Je hebt de aangepaste ID nodig om de peiling te stoppen. Peilingen in kanalen zijn anoniem."
+  },
+  "args": [
+    {
+      "type": "text",
+      "name": "question",
+      "title": {
+        "en": "Question",
+        "it": "Domanda",
+        "de": "Frage",
+        "nl": "Vraag"
+      },
+      "placeholder": {
+        "en": "What do we eat?",
+        "it": "Cosa mangiamo?",
+        "de": "Was essen wir?",
+        "nl": "Wat eten we?"
+      }
+    },
+    {
+      "type": "text",
+      "name": "options",
+      "title": {
+        "en": "Options",
+        "it": "Opzioni",
+        "de": "Optionen",
+        "nl": "Opties"
+      },
+      "placeholder": {
+        "en": "Pizza; Pasta"
+      }
+    },
+    {
+      "type": "autocomplete",
+      "name": "user",
+      "title": {
+        "en": "Chat / Topic",
+        "it": "Chat / Argomento",
+        "de": "Chat / Topic",
+        "nl": "Chat / Onderwerp"
+      }
+    },
+    {
+      "type": "checkbox",
+      "name": "multiple",
+      "title": {
+        "en": "Multiple answers",
+        "it": "Più risposte",
+        "de": "Mehrfachauswahl",
+        "nl": "Meerdere antwoorden"
+      }
+    },
+    {
+      "type": "text",
+      "name": "id",
+      "title": {
+        "en": "Custom ID",
+        "it": "Custom ID",
+        "de": "Custom ID",
+        "nl": "Custom ID"
+      },
+      "placeholder": {
+        "en": "myCustomID"
+      },
+      "required": false
+    }
+  ]
+}
