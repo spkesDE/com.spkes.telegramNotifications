@@ -4,6 +4,13 @@
 
 This app adds support to send Telegram messages from and to your Homey Pro.
 
+### Features
+* Send messages, images, videos, locations, polls and checklists
+* Ask questions with colored buttons and start Flows with the answers
+* Start Flows with messages, commands, photos, locations, reactions and poll answers
+* Edit and delete messages, and react to them
+* Use private chats, groups with topics, and channels
+
 
 ### How to setup
 
