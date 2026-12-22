@@ -1,0 +1,492 @@
+{
+  "title": {
+    "en": "React to a message",
+    "it": "Reagisci a un messaggio",
+    "de": "Auf eine Nachricht reagieren",
+    "nl": "Reageer op een bericht"
+  },
+  "titleFormatted": {
+    "en": "React with [[emoji]] to message [[id]] in [[chatId]]",
+    "it": "Reagisci con [[emoji]] al messaggio [[id]] in [[chatId]]",
+    "de": "Mit [[emoji]] auf Nachricht [[id]] in [[chatId]] reagieren",
+    "nl": "Reageer met [[emoji]] op bericht [[id]] in [[chatId]]"
+  },
+  "args": [
+    {
+      "type": "dropdown",
+      "name": "emoji",
+      "title": {
+        "en": "Reaction",
+        "it": "Reazione",
+        "de": "Reaktion",
+        "nl": "Reactie"
+      },
+      "values": [
+        {
+          "id": "👍",
+          "label": {
+            "en": "👍"
+          }
+        },
+        {
+          "id": "👎",
+          "label": {
+            "en": "👎"
+          }
+        },
+        {
+          "id": "❤",
+          "label": {
+            "en": "❤"
+          }
+        },
+        {
+          "id": "🔥",
+          "label": {
+            "en": "🔥"
+          }
+        },
+        {
+          "id": "🥰",
+          "label": {
+            "en": "🥰"
+          }
+        },
+        {
+          "id": "👏",
+          "label": {
+            "en": "👏"
+          }
+        },
+        {
+          "id": "😁",
+          "label": {
+            "en": "😁"
+          }
+        },
+        {
+          "id": "🤔",
+          "label": {
+            "en": "🤔"
+          }
+        },
+        {
+          "id": "🤯",
+          "label": {
+            "en": "🤯"
+          }
+        },
+        {
+          "id": "😱",
+          "label": {
+            "en": "😱"
+          }
+        },
+        {
+          "id": "🤬",
+          "label": {
+            "en": "🤬"
+          }
+        },
+        {
+          "id": "😢",
+          "label": {
+            "en": "😢"
+          }
+        },
+        {
+          "id": "🎉",
+          "label": {
+            "en": "🎉"
+          }
+        },
+        {
+          "id": "🤩",
+          "label": {
+            "en": "🤩"
+          }
+        },
+        {
+          "id": "🤮",
+          "label": {
+            "en": "🤮"
+          }
+        },
+        {
+          "id": "💩",
+          "label": {
+            "en": "💩"
+          }
+        },
+        {
+          "id": "🙏",
+          "label": {
+            "en": "🙏"
+          }
+        },
+        {
+          "id": "👌",
+          "label": {
+            "en": "👌"
+          }
+        },
+        {
+          "id": "🕊",
+          "label": {
+            "en": "🕊"
+          }
+        },
+        {
+          "id": "🤡",
+          "label": {
+            "en": "🤡"
+          }
+        },
+        {
+          "id": "🥱",
+          "label": {
+            "en": "🥱"
+          }
+        },
+        {
+          "id": "🥴",
+          "label": {
+            "en": "🥴"
+          }
+        },
+        {
+          "id": "😍",
+          "label": {
+            "en": "😍"
+          }
+        },
+        {
+          "id": "🐳",
+          "label": {
+            "en": "🐳"
+          }
+        },
+        {
+          "id": "❤‍🔥",
+          "label": {
+            "en": "❤‍🔥"
+          }
+        },
+        {
+          "id": "🌚",
+          "label": {
+            "en": "🌚"
+          }
+        },
+        {
+          "id": "🌭",
+          "label": {
+            "en": "🌭"
+          }
+        },
+        {
+          "id": "💯",
+          "label": {
+            "en": "💯"
+          }
+        },
+        {
+          "id": "🤣",
+          "label": {
+            "en": "🤣"
+          }
+        },
+        {
+          "id": "⚡",
+          "label": {
+            "en": "⚡"
+          }
+        },
+        {
+          "id": "🍌",
+          "label": {
+            "en": "🍌"
+          }
+        },
+        {
+          "id": "🏆",
+          "label": {
+            "en": "🏆"
+          }
+        },
+        {
+          "id": "💔",
+          "label": {
+            "en": "💔"
+          }
+        },
+        {
+          "id": "🤨",
+          "label": {
+            "en": "🤨"
+          }
+        },
+        {
+          "id": "😐",
+          "label": {
+            "en": "😐"
+          }
+        },
+        {
+          "id": "🍓",
+          "label": {
+            "en": "🍓"
+          }
+        },
+        {
+          "id": "🍾",
+          "label": {
+            "en": "🍾"
+          }
+        },
+        {
+          "id": "💋",
+          "label": {
+            "en": "💋"
+          }
+        },
+        {
+          "id": "🖕",
+          "label": {
+            "en": "🖕"
+          }
+        },
+        {
+          "id": "😈",
+          "label": {
+            "en": "😈"
+          }
+        },
+        {
+          "id": "😴",
+          "label": {
+            "en": "😴"
+          }
+        },
+        {
+          "id": "😭",
+          "label": {
+            "en": "😭"
+          }
+        },
+        {
+          "id": "🤓",
+          "label": {
+            "en": "🤓"
+          }
+        },
+        {
+          "id": "👻",
+          "label": {
+            "en": "👻"
+          }
+        },
+        {
+          "id": "👨‍💻",
+          "label": {
+            "en": "👨‍💻"
+          }
+        },
+        {
+          "id": "👀",
+          "label": {
+            "en": "👀"
+          }
+        },
+        {
+          "id": "🎃",
+          "label": {
+            "en": "🎃"
+          }
+        },
+        {
+          "id": "🙈",
+          "label": {
+            "en": "🙈"
+          }
+        },
+        {
+          "id": "😇",
+          "label": {
+            "en": "😇"
+          }
+        },
+        {
+          "id": "😨",
+          "label": {
+            "en": "😨"
+          }
+        },
+        {
+          "id": "🤝",
+          "label": {
+            "en": "🤝"
+          }
+        },
+        {
+          "id": "✍",
+          "label": {
+            "en": "✍"
+          }
+        },
+        {
+          "id": "🤗",
+          "label": {
+            "en": "🤗"
+          }
+        },
+        {
+          "id": "🫡",
+          "label": {
+            "en": "🫡"
+          }
+        },
+        {
+          "id": "🎅",
+          "label": {
+            "en": "🎅"
+          }
+        },
+        {
+          "id": "🎄",
+          "label": {
+            "en": "🎄"
+          }
+        },
+        {
+          "id": "☃",
+          "label": {
+            "en": "☃"
+          }
+        },
+        {
+          "id": "💅",
+          "label": {
+            "en": "💅"
+          }
+        },
+        {
+          "id": "🤪",
+          "label": {
+            "en": "🤪"
+          }
+        },
+        {
+          "id": "🗿",
+          "label": {
+            "en": "🗿"
+          }
+        },
+        {
+          "id": "🆒",
+          "label": {
+            "en": "🆒"
+          }
+        },
+        {
+          "id": "💘",
+          "label": {
+            "en": "💘"
+          }
+        },
+        {
+          "id": "🙉",
+          "label": {
+            "en": "🙉"
+          }
+        },
+        {
+          "id": "🦄",
+          "label": {
+            "en": "🦄"
+          }
+        },
+        {
+          "id": "😘",
+          "label": {
+            "en": "😘"
+          }
+        },
+        {
+          "id": "💊",
+          "label": {
+            "en": "💊"
+          }
+        },
+        {
+          "id": "🙊",
+          "label": {
+            "en": "🙊"
+          }
+        },
+        {
+          "id": "😎",
+          "label": {
+            "en": "😎"
+          }
+        },
+        {
+          "id": "👾",
+          "label": {
+            "en": "👾"
+          }
+        },
+        {
+          "id": "🤷‍♂",
+          "label": {
+            "en": "🤷‍♂"
+          }
+        },
+        {
+          "id": "🤷",
+          "label": {
+            "en": "🤷"
+          }
+        },
+        {
+          "id": "🤷‍♀",
+          "label": {
+            "en": "🤷‍♀"
+          }
+        },
+        {
+          "id": "😡",
+          "label": {
+            "en": "😡"
+          }
+        }
+      ]
+    },
+    {
+      "type": "number",
+      "name": "id",
+      "title": {
+        "en": "ID",
+        "it": "ID",
+        "de": "ID",
+        "nl": "ID"
+      },
+      "placeholder": {
+        "en": "123"
+      }
+    },
+    {
+      "type": "number",
+      "name": "chatId",
+      "title": {
+        "en": "Chat ID",
+        "it": "Chat ID",
+        "de": "Chat ID",
+        "nl": "Chat ID"
+      },
+      "placeholder": {
+        "en": "-100183616945"
+      }
+    }
+  ]
+}

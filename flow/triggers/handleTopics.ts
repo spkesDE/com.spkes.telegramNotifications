@@ -3,10 +3,7 @@ import {Topic} from '../../chat';
 
 export default class HandleTopics {
   constructor(app: TelegramNotifications) {
-    if (app.bot == null) {
-      return;
-    }
-    app.bot.command('registertopic', async (ctx, next) => {
+    app.botHandlers.command('registertopic', async (ctx, next) => {
       if (!ctx.message) {
         return next();
       }
@@ -33,7 +30,7 @@ export default class HandleTopics {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         new Topic(ctx.message.message_thread_id, (ctx.message.reply_to_message as any).forum_topic_created.name)
       );
-      app.homey.settings.set('users', JSON.stringify(app.chats));
+      app.saveChats();
       await ctx.reply('\u{1F44D}');
       next();
     });

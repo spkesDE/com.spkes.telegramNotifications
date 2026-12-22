@@ -1,236 +1,221 @@
 <script setup lang="ts">
-import {onMounted, reactive} from "vue";
-import "../App.css";
+import {onMounted, reactive, ref} from "vue";
 import Homey from "../Homey";
 import {Views} from "../statics/views";
+import type {BusinessConnection} from "../types/models";
+import {getJsonSetting} from "../utils/settings";
 import Loading from "./Loading.vue";
 import MenuWrapper from "../components/UIComps/MenuWrapper.vue";
 import MenuItemGroup from "../components/UIComps/MenuItemGroup.vue";
-import MenuItemWrapper from "../components/UIComps/MenuItemWrapper.vue";
-import Switch from "../components/UIComps/Switch.vue";
+import SelectField from "../components/UIComps/SelectField.vue";
+import SwitchRow from "../components/UIComps/SwitchRow.vue";
 
 const props = defineProps<{
   changeView: (view: Views) => void
 }>();
 
-const state = reactive({
+const form = reactive({
+  token: "",
   usePassword: false,
-  useBLL: false,
-  disableWebPagePreview: false,
-  privacyCommand: false,
+  password: "",
   autoAddChats: false,
   autoAddGroups: false,
   autoAddChannels: false,
-  password: undefined as string | undefined,
-  token: undefined as string | undefined,
-  markdown: undefined as string | undefined,
-  gotData: import.meta.env.DEV
+  markdown: "none",
+  linkPreview: true,
+  useBll: false,
+  privacyCommand: false
 });
+const businessConnections = ref<BusinessConnection[]>([]);
+const showBusinessHelp = ref(false);
+const gotData = ref(import.meta.env.DEV);
+let savedToken = "";
+
+const markdownOptions = [
+  {value: "none", text: Homey.__("settings.botSettings.markdown.none")},
+  {value: "MarkdownV2", text: Homey.__("settings.botSettings.markdown.markdownV2")},
+  {value: "HTML", text: Homey.__("settings.botSettings.markdown.html")}
+];
 
 onMounted(async () => {
-  state.usePassword = (await Homey.get<boolean>("use-password")) ?? false;
-  state.useBLL = (await Homey.get<boolean>("useBll")) ?? false;
-  state.disableWebPagePreview = (await Homey.get<boolean>("disableWebPagePreview")) ?? false;
-  state.privacyCommand = (await Homey.get<boolean>("privacyCommand")) ?? false;
-  state.autoAddChats = (await Homey.get<boolean>("autoAddChats")) ?? false;
-  state.autoAddGroups = (await Homey.get<boolean>("autoAddGroups")) ?? false;
-  state.autoAddChannels = (await Homey.get<boolean>("autoAddChannels")) ?? false;
-  state.password = (await Homey.get<string>("password")) ?? undefined;
-  state.token = (await Homey.get<string>("bot-token")) ?? undefined;
-  state.markdown = (await Homey.get<string>("markdown")) ?? undefined;
-  state.gotData = true;
+  savedToken = (await Homey.get<string>("bot-token")) ?? "";
+  form.token = savedToken;
+  form.usePassword = (await Homey.get<boolean>("use-password")) ?? false;
+  form.password = (await Homey.get<string>("password")) ?? "";
+  form.autoAddChats = (await Homey.get<boolean>("autoAddChats")) ?? false;
+  form.autoAddGroups = (await Homey.get<boolean>("autoAddGroups")) ?? false;
+  form.autoAddChannels = (await Homey.get<boolean>("autoAddChannels")) ?? false;
+  form.markdown = (await Homey.get<string>("markdown")) || "none";
+  form.linkPreview = !((await Homey.get<boolean>("disableWebPagePreview")) ?? false);
+  form.useBll = (await Homey.get<boolean>("useBll")) ?? false;
+  form.privacyCommand = (await Homey.get<boolean>("privacyCommand")) ?? false;
+  businessConnections.value = await getJsonSetting<BusinessConnection[]>("businessConnections", []);
+  gotData.value = true;
 });
 
-async function onSave() {
-  state.gotData = false;
-  await Homey.set("bot-token", state.token);
-  await Homey.set("use-password", state.usePassword ?? false);
-  await Homey.set("useBll", state.useBLL ?? false);
-  await Homey.set("disableWebPagePreview", state.disableWebPagePreview ?? false);
-  if (state.usePassword && state.password) {
-    await Homey.set("password", state.password).catch((error) => Homey.alert(String(error)));
+async function save() {
+  gotData.value = false;
+  try {
+    await Homey.set("use-password", form.usePassword);
+    if (form.usePassword && form.password) {
+      await Homey.set("password", form.password);
+    }
+    await Homey.set("autoAddChats", form.autoAddChats);
+    await Homey.set("autoAddGroups", form.autoAddGroups);
+    await Homey.set("autoAddChannels", form.autoAddChannels);
+    if (form.markdown === "none") {
+      await Homey.unset("markdown");
+    } else {
+      await Homey.set("markdown", form.markdown);
+    }
+    await Homey.set("disableWebPagePreview", !form.linkPreview);
+    await Homey.set("useBll", form.useBll);
+    await Homey.set("privacyCommand", form.privacyCommand);
+    // A new token restarts the bot, so write it only after a change.
+    const token = form.token.trim();
+    if (token !== savedToken) {
+      await Homey.set("bot-token", token);
+    }
+    props.changeView(Views.MainMenu);
+  } catch (error) {
+    gotData.value = true;
+    await Homey.alert(String(error));
   }
-  if (state.markdown && state.markdown !== "none") {
-    await Homey.set("markdown", state.markdown);
-  } else {
-    await Homey.unset("markdown");
-  }
-  await Homey.set("privacyCommand", state.privacyCommand ?? false);
-  await Homey.set("autoAddChats", state.autoAddChats ?? false);
-  await Homey.set("autoAddGroups", state.autoAddGroups ?? false);
-  await Homey.set("autoAddChannels", state.autoAddChannels ?? false);
-  state.gotData = true;
 }
 </script>
 
 <template>
-  <Loading
-    v-if="!state.gotData"
-    :fullscreen="true"
-  />
+  <Loading v-if="!gotData" />
   <MenuWrapper
     v-else
-    :title="Homey.__('settings.botSettings.botSettings')"
-    :on-back="() => props.changeView(Views.MainMenu)"
+    :title="Homey.__('settings.mainMenu.bot')"
+    :on-back="() => changeView(Views.MainMenu)"
   >
-    <MenuItemGroup>
-      <p class="itemGroupTitle">
-        {{ Homey.__('settings.botSettings.botSettings') }}
-      </p>
-      <MenuItemWrapper>
-        <label class="menuItem-label hy-nostyle">
-          {{ Homey.__('settings.botSettings.botToken') }}
-        </label>
+    <template #action>
+      <button
+        class="textButton strong hy-nostyle"
+        @click="save"
+      >
+        {{ Homey.__("settings.misc.save") }}
+      </button>
+    </template>
+
+    <MenuItemGroup
+      :title="Homey.__('settings.botSettings.connection')"
+      :hint="Homey.__('settings.botSettings.tokenHint')"
+    >
+      <label class="field hy-nostyle">
+        <span class="sub">{{ Homey.__("settings.botSettings.botToken") }}</span>
         <input
-          v-model="state.token"
-          class="menuItem-input hy-nostyle"
-          type="text"
+          v-model="form.token"
+          class="hy-nostyle"
+          type="password"
+          autocomplete="off"
           :placeholder="Homey.__('settings.botSettings.botTokenPlaceholder')"
         />
-      </MenuItemWrapper>
-      <MenuItemWrapper>
-        <h2>{{ Homey.__('settings.botSettings.usePassword') }}</h2>
-        <Switch
-          id="usePassword"
-          :model-value="state.usePassword"
-          @update:model-value="state.usePassword = $event"
-        />
-      </MenuItemWrapper>
-      <template v-if="state.usePassword">
-        <MenuItemWrapper>
-          <label class="menuItem-label hy-nostyle">
-            {{ Homey.__('settings.botSettings.password') }}
-          </label>
-          <input
-            v-model="state.password"
-            class="menuItem-input hy-nostyle"
-            type="password"
-            :placeholder="Homey.__('settings.botSettings.passwordPlaceholder')"
-          />
-        </MenuItemWrapper>
-        <p class="itemGroupHint">
-          <i class="fas fa-info-circle"></i>
-          {{ Homey.__('settings.botSettings.passwordHint') }}
-        </p>
-      </template>
+      </label>
     </MenuItemGroup>
 
-    <MenuItemGroup>
-      <p class="itemGroupTitle">
-        {{ Homey.__('settings.botSettings.miscSettings') }}
-      </p>
-      <MenuItemWrapper>
-        <h2>{{ Homey.__('settings.botSettings.useBll') }}</h2>
-        <Switch
-          id="useBll"
-          :model-value="state.useBLL"
-          @update:model-value="state.useBLL = $event"
+    <MenuItemGroup
+      :title="Homey.__('settings.botSettings.access')"
+      :hint="form.usePassword ? Homey.__('settings.botSettings.passwordHint') : undefined"
+    >
+      <SwitchRow
+        v-model="form.usePassword"
+        :title="Homey.__('settings.botSettings.usePassword')"
+      />
+      <label
+        v-if="form.usePassword"
+        class="field hy-nostyle"
+      >
+        <span class="sub">{{ Homey.__("settings.botSettings.password") }}</span>
+        <input
+          v-model="form.password"
+          class="hy-nostyle"
+          type="password"
+          autocomplete="off"
+          :placeholder="Homey.__('settings.botSettings.passwordPlaceholder')"
         />
-      </MenuItemWrapper>
-      <MenuItemWrapper>
-        <h2>{{ Homey.__('settings.botSettings.useMarkdown') }}</h2>
-        <select
-          v-model="state.markdown"
-          class="fancySelect"
-          id="useMarkdown"
-        >
-          <option value="none">
-            {{ Homey.__('settings.botSettings.markdown.none') }}
-          </option>
-          <option value="MarkdownV2">
-            {{ Homey.__('settings.botSettings.markdown.markdownV2') }}
-          </option>
-          <option value="HTML">
-            {{ Homey.__('settings.botSettings.markdown.html') }}
-          </option>
-        </select>
-      </MenuItemWrapper>
-      <MenuItemWrapper>
-        <h2>{{ Homey.__('settings.botSettings.disableWebPagePreview') }}</h2>
-        <Switch
-          id="disableWebPagePreview"
-          :model-value="state.disableWebPagePreview"
-          @update:model-value="state.disableWebPagePreview = $event"
-        />
-      </MenuItemWrapper>
-      <MenuItemWrapper>
-        <h2>{{ Homey.__('settings.botSettings.privacyCommand') }}</h2>
-        <Switch
-          id="privacyCommand"
-          :model-value="state.privacyCommand"
-          @update:model-value="state.privacyCommand = $event"
-        />
-      </MenuItemWrapper>
-      <p class="itemGroupHint">
-        <i class="fas fa-info-circle"></i>
-        {{ Homey.__('settings.botSettings.privacyCommandHint') }}
-      </p>
+      </label>
     </MenuItemGroup>
 
-    <MenuItemGroup>
-      <p class="itemGroupTitle">
-        {{ Homey.__('settings.botSettings.autoAdd') }}
-      </p>
-      <MenuItemWrapper>
-        <h2>{{ Homey.__('settings.botSettings.autoAddChats') }}</h2>
-        <Switch
-          id="autoAddChats"
-          :model-value="state.autoAddChats"
-          @update:model-value="state.autoAddChats = $event"
-        />
-      </MenuItemWrapper>
-      <MenuItemWrapper>
-        <h2>{{ Homey.__('settings.botSettings.autoAddGroups') }}</h2>
-        <Switch
-          id="autoAddGroups"
-          :model-value="state.autoAddGroups"
-          @update:model-value="state.autoAddGroups = $event"
-        />
-      </MenuItemWrapper>
-      <MenuItemWrapper>
-        <h2>{{ Homey.__('settings.botSettings.autoAddChannels') }}</h2>
-        <Switch
-          id="autoAddChannels"
-          :model-value="state.autoAddChannels"
-          @update:model-value="state.autoAddChannels = $event"
-        />
-      </MenuItemWrapper>
-      <p class="itemGroupHint">
-        <i class="fas fa-info-circle"></i>
-        {{ Homey.__('settings.botSettings.autoAddHint') }}
-      </p>
+    <MenuItemGroup
+      :title="Homey.__('settings.botSettings.autoAdd')"
+      :hint="Homey.__('settings.botSettings.autoAddHint')"
+    >
+      <SwitchRow
+        v-model="form.autoAddChats"
+        :title="Homey.__('settings.botSettings.autoAddChats')"
+      />
+      <SwitchRow
+        v-model="form.autoAddGroups"
+        :title="Homey.__('settings.botSettings.autoAddGroups')"
+      />
+      <SwitchRow
+        v-model="form.autoAddChannels"
+        :title="Homey.__('settings.botSettings.autoAddChannels')"
+      />
     </MenuItemGroup>
 
-    <MenuItemGroup>
-      <MenuItemWrapper class-name="noPadding">
+    <MenuItemGroup
+      :title="Homey.__('settings.botSettings.messages')"
+      :hint="Homey.__('settings.botSettings.privacyCommandHint')"
+    >
+      <div class="row">
+        {{ Homey.__("settings.botSettings.formatting") }}
+        <SelectField
+          v-model="form.markdown"
+          :label="Homey.__('settings.botSettings.formatting')"
+          :options="markdownOptions"
+        />
+      </div>
+      <SwitchRow
+        v-model="form.linkPreview"
+        :title="Homey.__('settings.botSettings.linkPreview')"
+      />
+      <SwitchRow
+        v-model="form.useBll"
+        title="Better Logic Library"
+        :sub="Homey.__('settings.botSettings.bllHint')"
+      />
+      <SwitchRow
+        v-model="form.privacyCommand"
+        :title="Homey.__('settings.botSettings.privacyCommand')"
+      />
+    </MenuItemGroup>
+
+    <MenuItemGroup title="Telegram Business">
+      <div
+        v-for="connection in businessConnections"
+        :key="connection.id"
+        class="row"
+      >
+        {{ connection.name }}
+        <span class="badge on">{{ Homey.__("settings.business.connected") }}</span>
+      </div>
+      <div class="row">
+        <span class="grow">
+          <template v-if="businessConnections.length === 0">{{ Homey.__("settings.business.notConnected") }}</template>
+          <span class="sub">{{ Homey.__("settings.business.hint") }}</span>
+        </span>
         <button
-          class="menuItem-button-danger hy-nostyle"
-          @click="onSave"
+          class="textButton hy-nostyle"
+          :aria-expanded="showBusinessHelp"
+          @click="showBusinessHelp = !showBusinessHelp"
         >
-          {{ Homey.__('settings.botSettings.saveChanges') }}
+          {{ Homey.__("settings.business.howTo") }}
         </button>
-      </MenuItemWrapper>
-    </MenuItemGroup>
-
-    <MenuItemGroup>
-      <p class="itemGroupTitle">
-        {{ Homey.__('settings.botSettings.setup.title') }}
-      </p>
-      <MenuItemWrapper class-name="flexCol flexStart fullPadding">
-        <ol style="margin-top: 0;">
-          <li class="defaultFont">{{ Homey.__('settings.botSettings.setup.step1') }}</li>
-          <li class="defaultFont">
-            {{ Homey.__('settings.botSettings.setup.step2') }}<br />
-            {{ Homey.__('settings.botSettings.setup.step2-1') }}<br />
-            {{ Homey.__('settings.botSettings.setup.step2-2') }}
-          </li>
-          <li class="defaultFont">{{ Homey.__('settings.botSettings.setup.step3') }}</li>
-          <li class="defaultFont">
-            {{ Homey.__('settings.botSettings.setup.step4') }}<br />
-            {{ Homey.__('settings.botSettings.setup.step4-1') }}
-          </li>
+      </div>
+      <div
+        v-if="showBusinessHelp"
+        class="content"
+      >
+        <ol>
+          <li>{{ Homey.__("settings.business.step1") }}</li>
+          <li>{{ Homey.__("settings.business.step2") }}</li>
+          <li>{{ Homey.__("settings.business.step3") }}</li>
         </ol>
-      </MenuItemWrapper>
+      </div>
     </MenuItemGroup>
   </MenuWrapper>
 </template>

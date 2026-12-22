@@ -1,10 +1,26 @@
 <script setup lang="ts">
-import "../../App.css";
-import "./MenuItemGroup.css";
+defineProps<{
+  title?: string
+  hint?: string
+}>();
 </script>
 
 <template>
-  <div class="menuItemGroup">
-    <slot />
-  </div>
+  <section class="group">
+    <h2
+      v-if="title"
+      class="hy-nostyle"
+    >
+      {{ title }}
+    </h2>
+    <div class="card">
+      <slot />
+    </div>
+    <p
+      v-if="hint"
+      class="hint hy-nostyle"
+    >
+      {{ hint }}
+    </p>
+  </section>
 </template>

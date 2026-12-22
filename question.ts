@@ -1,10 +1,17 @@
 import {TelegramNotifications} from './app';
 import {InlineKeyboard, InputFile} from 'grammy';
 
+type ButtonStyle = 'primary' | 'success' | 'danger';
+
 export default class Question {
+    /** Buttons with this ID do nothing. */
+    static readonly TEST_ID = 'ignore-me';
+
     question = '';
     UUID = '';
     buttons: string[] = [];
+    /** One color per button. An empty string is the default color. */
+    buttonStyles?: (ButtonStyle | '')[];
     keepButtons = false;
     checkmark = false;
     disable_notification = false;
@@ -26,7 +33,7 @@ export default class Question {
             if (opts?.replace !== undefined && opts?.replaceWith && opts?.replace === i)
                 keyboard.text(opts.replaceWith)
             else
-                keyboard.text(value, id)
+                keyboard.text({text: value, style: q.buttonStyles?.[i] || undefined}, id)
         });
         keyboard = keyboard.toFlowed(q.columns ?? 2);
         return keyboard
@@ -64,12 +71,13 @@ export default class Question {
                 });
 
             if (opts?.customId != undefined && opts?.customId.length < 21) {
-                app.customIdMessages.push({
+                app.addCustomIdMessage({
                     message_id: response.message_id,
                     chat_id: response.chat.id,
                     customId: opts?.customId
                 })
             }
+            return response;
         } catch (e) {
             if (app.handleTelegramError(e, userId)) {
                 return;

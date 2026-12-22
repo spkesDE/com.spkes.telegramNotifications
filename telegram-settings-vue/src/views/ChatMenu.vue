@@ -1,115 +1,130 @@
 <script setup lang="ts">
-import {computed, onMounted, ref} from "vue";
-import "../App.css";
+import {onMounted, ref} from "vue";
 import Homey from "../Homey";
 import {Views} from "../statics/views";
-import type {Chat} from "../types/models";
-import {BadgeColor, BadgeSize, BadgeType} from "../statics/colors";
+import type {Chat, Topic} from "../types/models";
 import {getJsonSetting, setJsonSetting} from "../utils/settings";
 import Loading from "./Loading.vue";
 import MenuWrapper from "../components/UIComps/MenuWrapper.vue";
 import MenuItemGroup from "../components/UIComps/MenuItemGroup.vue";
-import MenuItemWrapper from "../components/UIComps/MenuItemWrapper.vue";
-import Badge from "../components/UIComps/Badge.vue";
-import EmptyWidget from "../components/UIComps/EmptyWidget.vue";
+import ConfirmPopup from "../components/UIComps/ConfirmPopup.vue";
 
-const props = defineProps<{
+defineProps<{
   changeView: (view: Views) => void
 }>();
 
 const chats = ref<Chat[]>([]);
 const gotData = ref(import.meta.env.DEV);
+/** The chat to delete, or only its topic if there is one. */
+const toDelete = ref<{ chat: Chat, topic?: Topic }>();
 
-const chatTypeLegend = computed(() => [
-  {label: Homey.__("settings.userMenu.user"), color: BadgeColor.BLUE},
-  {label: Homey.__("settings.userMenu.group"), color: BadgeColor.PURPLE},
-  {label: Homey.__("settings.userMenu.supergroup"), color: BadgeColor.ORANGE},
-  {label: Homey.__("settings.userMenu.channel"), color: BadgeColor.CYAN},
-  {label: Homey.__("settings.userMenu.unknown"), color: BadgeColor.GRAY}
-]);
+const openChatId = ref<number>();
+
+const chatTypes = [
+  {name: "user", icon: "fa-user", color: "#0a74d6"},
+  {name: "group", icon: "fa-users", color: "#7a3fc0"},
+  {name: "supergroup", icon: "fa-users", color: "#7a3fc0"},
+  {name: "channel", icon: "fa-bullhorn", color: "#c96f00"}
+];
+const unknownType = {name: "unknown", icon: "fa-question", color: "#5f6063"};
+
+const getType = (chat: Chat) => chatTypes[chat.type ?? -1] ?? unknownType;
+
+function getSummary(chat: Chat) {
+  const type = Homey.__(`settings.userMenu.${getType(chat).name}`);
+  const topics = chat.topics?.length ?? 0;
+  return topics === 0 ? type : `${type}, ${Homey.__("settings.topicsMenu.topicsMenu")}: ${topics}`;
+}
 
 onMounted(async () => {
-  chats.value = await getJsonSetting<Chat[]>("users", []);
+  chats.value = await getJsonSetting<Chat[]>("chats", []);
   gotData.value = true;
 });
 
-function getTypeColor(chat: Chat) {
-  if (chat.type === 0) return BadgeColor.BLUE;
-  if (chat.type === 1) return BadgeColor.PURPLE;
-  if (chat.type === 2) return BadgeColor.ORANGE;
-  if (chat.type === 3) return BadgeColor.CYAN;
-  return BadgeColor.GRAY;
-}
-
-async function deleteChat(chatId: number) {
-  gotData.value = false;
-  chats.value = chats.value.filter((chat) => chat.chatId !== chatId);
-  await setJsonSetting("users", chats.value);
-  gotData.value = true;
+async function confirmDelete() {
+  const {chat, topic} = toDelete.value!;
+  chats.value = topic === undefined
+    ? chats.value.filter(({chatId}) => chatId !== chat.chatId)
+    : chats.value.map((other) => other.chatId !== chat.chatId
+      ? other
+      : {...other, topics: other.topics?.filter(({topicId}) => topicId !== topic.topicId)});
+  toDelete.value = undefined;
+  await setJsonSetting("chats", chats.value);
 }
 </script>
 
 <template>
-  <Loading
-    v-if="!gotData"
-    :fullscreen="true"
-  />
+  <Loading v-if="!gotData" />
   <MenuWrapper
     v-else
-    :title="Homey.__('settings.userMenu.users')"
-    :on-back="() => props.changeView(Views.MainMenu)"
+    :title="Homey.__('settings.mainMenu.chats')"
+    :on-back="() => changeView(Views.MainMenu)"
   >
-    <EmptyWidget v-if="chats.length === 0" />
-    <template v-else>
-      <MenuItemGroup
+    <MenuItemGroup>
+      <div
+        v-if="chats.length === 0"
+        class="row"
+      >
+        {{ Homey.__("settings.misc.empty") }}
+      </div>
+      <div
         v-for="chat in chats"
         :key="chat.chatId"
       >
-        <MenuItemWrapper>
-          <span>
-            {{ chat.chatName }}&nbsp;
-            <Badge
-              :color="getTypeColor(chat)"
-              :size="BadgeSize.SMALL"
-            >
-              <i class="fas fa-id-badge"></i> {{ chat.chatId }}
-            </Badge>
-            <template v-if="chat.topics && chat.topics.length > 0">
-              &nbsp;
-              <Badge
-                :color="BadgeColor.GRAY"
-                :type="BadgeType.PILL"
-                :size="BadgeSize.SMALL"
-              >
-                <i class="fas fa-folder"></i> {{ chat.topics.length }}
-              </Badge>
-            </template>
-          </span>
-          <button
-            class="removeButton hy-nostyle"
-            @click="deleteChat(chat.chatId)"
-          >
-            <i class="fas fa-user-slash"></i>
-          </button>
-        </MenuItemWrapper>
-      </MenuItemGroup>
-
-      <MenuItemGroup>
-        <span class="itemGroupHint">
-          {{ Homey.__("settings.userMenu.legend") }}:
-        </span>
-        <template
-          v-for="legend in chatTypeLegend"
-          :key="legend.label"
+        <button
+          class="row hy-nostyle"
+          :aria-expanded="openChatId === chat.chatId"
+          @click="openChatId = openChatId === chat.chatId ? undefined : chat.chatId"
         >
-          <Badge
-            :color="legend.color"
-            :size="BadgeSize.SMALL"
+          <span
+            class="menuIcon"
+            :style="{background: getType(chat).color}"
           >
-            {{ legend.label }}
-          </Badge>&nbsp;
-        </template>
-      </MenuItemGroup>
-    </template>
+            <i :class="`fas ${getType(chat).icon}`"></i>
+          </span>
+          <span class="grow">
+            {{ chat.chatName }}
+            <span class="sub">{{ getSummary(chat) }}</span>
+          </span>
+          <i :class="`fa fa-chevron-${openChatId === chat.chatId ? 'down' : 'right'}`"></i>
+        </button>
+        <div
+          v-if="openChatId === chat.chatId"
+          class="chatDetails"
+        >
+          <div
+            v-for="topic in chat.topics"
+            :key="topic.topicId"
+            class="detail"
+          >
+            <span class="grow"># {{ topic.topicName }}</span>
+            <span class="sub">{{ topic.topicId }}</span>
+            <button
+              class="iconButton hy-nostyle"
+              :aria-label="Homey.__('settings.misc.delete')"
+              @click="toDelete = {chat, topic}"
+            >
+              <i class="fa fa-times"></i>
+            </button>
+          </div>
+          <div class="detail last">
+            <span class="grow sub">Chat ID: {{ chat.chatId }}</span>
+            <button
+              class="textButton danger hy-nostyle"
+              @click="toDelete = {chat}"
+            >
+              {{ Homey.__("settings.misc.delete") }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </MenuItemGroup>
+
+    <ConfirmPopup
+      v-if="toDelete"
+      :message="Homey.__('settings.misc.confirmDelete', {name: toDelete.topic?.topicName ?? toDelete.chat.chatName})"
+      @confirm="confirmDelete"
+      @close="toDelete = undefined"
+    />
   </MenuWrapper>
 </template>

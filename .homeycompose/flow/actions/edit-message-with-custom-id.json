@@ -1,0 +1,51 @@
+{
+  "title": {
+    "en": "Edit message with custom ID",
+    "it": "Modifica messaggio con ID personalizzato",
+    "de": "Nachricht mit angepasster ID bearbeiten",
+    "nl": "Bewerk bericht met aangepaste ID"
+  },
+  "titleFormatted": {
+    "en": "Change message with custom ID [[id]] to [[message]]",
+    "it": "Cambia il messaggio con ID personalizzato [[id]] in [[message]]",
+    "de": "Nachricht mit angepasster ID [[id]] ändern zu [[message]]",
+    "nl": "Wijzig bericht met aangepaste ID [[id]] in [[message]]"
+  },
+  "hint": {
+    "en": "Buttons of a question are removed when it is edited. Only the latest message per chat is edited.",
+    "it": "I pulsanti di una domanda vengono rimossi quando viene modificata. Viene modificato solo l'ultimo messaggio per chat.",
+    "de": "Die Buttons einer Frage werden beim Bearbeiten entfernt. Pro Chat wird nur die neueste Nachricht bearbeitet.",
+    "nl": "De knoppen van een vraag worden verwijderd bij het bewerken. Per chat wordt alleen het nieuwste bericht bewerkt."
+  },
+  "args": [
+    {
+      "type": "text",
+      "name": "id",
+      "title": {
+        "en": "Custom ID",
+        "it": "Custom ID",
+        "de": "Custom ID",
+        "nl": "Custom ID"
+      },
+      "placeholder": {
+        "en": "myCustomID"
+      }
+    },
+    {
+      "type": "text",
+      "name": "message",
+      "title": {
+        "en": "Message",
+        "it": "Messaggio",
+        "de": "Nachricht",
+        "nl": "Bericht"
+      },
+      "placeholder": {
+        "en": "Hello from Homey!",
+        "it": "Ciao da Homey!",
+        "de": "Hallo von Homey!",
+        "nl": "Hallo van Homey!"
+      }
+    }
+  ]
+}

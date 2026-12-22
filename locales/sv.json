@@ -21,25 +21,20 @@
       "contributors": "Denna app skulle inte vara densamma utan dessa fantastiska människor",
       "dev": "__name__ (Utvecklare för __app__)",
       "joinTelegram": "Gå med i gemenskapens Telegram-grupp!",
-      "title": "Om",
       "translator": "__name__ (Översättning för __lang__)",
       "using": "Denna app använder följande fantastiska verktyg och språk"
     },
     "botSettings": {
-      "botSettings": "Bot-inställningar",
       "botToken": "Bot-token",
       "botTokenPlaceholder": "Ange ditt token här!",
-      "disableWebPagePreview": "Inaktiverar länkförhandsvisningar för länkar",
       "markdown": {
         "html": "HTML",
         "markdownV2": "MarkdownV2",
         "none": "Ingen"
       },
-      "miscSettings": "Diverse inställningar",
       "password": "Lösenord",
       "passwordHint": "För att registrera en användare/chatt, skicka /start [DittLösenord] till botten via Telegram",
       "passwordPlaceholder": "Ange ditt lösenord här!",
-      "saveChanges": "Spara ändringar",
       "setup": {
         "step1": "Konfigurera din egen Telegram-bot. Detta är helt säkert och privat eftersom du är den enda som kan komma åt meddelandearkivet. Sök efter @Botfather i Telegram och välj boten @Botfather.",
         "step2": "Klicka på \"Start\" för att aktivera @BotFather-boten, eller skriv /newbot.",
@@ -50,8 +45,6 @@
         "step4-1": "Varje användare måste också skicka kommandot /start till botten. Du kan dela boten via profilen eller sökningen i Telegram, precis som du gjorde med @Botfather-boten.",
         "title": "Hur man konfigurerar botten"
       },
-      "useBll": "Aktivera stöd för Better Logic Library",
-      "useMarkdown": "Använda Markdown",
       "usePassword": "Använda lösenord",
       "privacyCommand": "Sekretesskommando (/privacy)",
       "privacyCommandHint": "Sekretesskommando krävs enligt Telegram Bots användarvillkor. Denna kommando skapas automatiskt och kan inte ändras. Det rekommenderas att aktivera denna kommando för att förhindra att boten blockeras av Telegram.",
@@ -60,7 +53,14 @@
       "autoAddHint": "Registrera automatiskt kanaler, grupper och privata chattar när boten läggs till.",
       "autoAddChats": "Chattar",
       "autoAddGroups": "Grupper",
-      "autoAddChannels": "Kanaler"
+      "autoAddChannels": "Kanaler",
+      "access": "Vem får använda boten?",
+      "bllHint": "Utvärdera uttryck i texter",
+      "connection": "Anslutning",
+      "formatting": "Formatering",
+      "linkPreview": "Visa länkförhandsvisningar",
+      "messages": "Meddelanden",
+      "tokenHint": "Du får token från @BotFather."
     },
     "chatGTPSettings": {
       "apiKey": "API-nyckel",
@@ -69,24 +69,14 @@
       "useGtp": "Använda Chat GTP"
     },
     "debugMenu": {
-      "debugMenu": "Debug-meny",
-      "disableWebPagePreview": "Inaktivera webbsideförhandsvisning",
       "fuckedUpMenu": "Jag har förstört allt, man! - Meny",
       "fuckedUpWarning": "Är du säker på att du vill utföra handlingen __action__? Denna åtgärd kan inte ångras!",
-      "logs": "Loggar",
-      "markdown": "Markdown",
-      "password": "Lösenord",
-      "questions": "Frågor",
       "resetEverything": "Återställ allt",
       "resetLogs": "Återställ loggar",
       "resetPassword": "Återställ lösenord",
       "resetQuestions": "Återställ frågor",
       "resetUsers": "Återställ användare",
-      "status": "Status",
-      "token": "Token",
-      "useBll": "Använda Better Logic Library",
-      "usePassword": "Använda lösenord",
-      "users": "Användare"
+      "rawData": "Rådata"
     },
     "logMenu": {
       "copy": "Kopiera",
@@ -98,23 +88,25 @@
       "showInfoLogs": "Visa informations-loggar"
     },
     "mainMenu": {
-      "about": "Om",
-      "debugMenu": "Debug-meny",
-      "logs": "App-loggar",
-      "questions": "Frågor",
-      "settings": "Bot-inställningar",
-      "topics": "Ämnen",
-      "users": "Användare/Gruppchattar"
+      "bot": "Bot och åtkomst",
+      "botSub": "Token, lösenord, Business",
+      "chats": "Chattar och ämnen",
+      "count": "Antal: __count__",
+      "diagnosis": "Diagnostik",
+      "diagnosisSub": "Logg och återställning",
+      "help": "Hjälp och info",
+      "helpSub": "Installation, community, medverkande"
     },
     "misc": {
       "back": "Tillbaka",
-      "edit": "Redigera",
       "empty": "Tom",
       "loading": "Laddar",
       "no": "Nej",
       "soon": "Kommer snart",
-      "warning": "Varning",
-      "yes": "Ja"
+      "yes": "Ja",
+      "confirmDelete": "Ta bort \"__name__\"? Åtgärden kan inte ångras!",
+      "delete": "Ta bort",
+      "save": "Spara"
     },
     "questionMenu": {
       "addAnswer": "Lägg till svar",
@@ -129,34 +121,51 @@
       "keepButton": "Behåll knappar",
       "question": "Fråga",
       "questionPlaceholder": "Ange en fråga...",
-      "questionPopup": "Är du säker på att du vill ta bort denna fråga? Denna åtgärd kan inte ångras!",
       "questions": "Frågor",
-      "saveQuestion": "Spara fråga",
-      "showAsGrid": "Visa svar som rutnät"
+      "behavior": "Beteende",
+      "buttons": "Knappar",
+      "color": "Välj en färg",
+      "colorHint": "Tryck på paletten för att ändra färgen.",
+      "colors": {
+        "default": "Standard",
+        "blue": "Blå",
+        "green": "Grön",
+        "red": "Röd"
+      },
+      "flowHint": "Du skickar frågorna med ett Flow-kort.",
+      "preview": "Förhandsvisning i Telegram",
+      "sendTest": "Skicka test",
+      "testSent": "Skickat",
+      "testHint": "Knapparna i testmeddelandet startar inga Flows."
     },
     "status": {
-      "bot": "Bot",
       "chats": "Chattar",
-      "errors": "Fel",
-      "logSize": "Loggstorlek: __value__ (maximalt: 100)",
-      "questions": "Frågor",
       "state": {
         "off": "Avstängd",
-        "on": "Påslagen",
-        "unknown": "Okänd"
-      }
+        "on": "Påslagen"
+      },
+      "connected": "Bot ansluten",
+      "disconnected": "Bot inte ansluten",
+      "errorsInLog": "Fel i loggen: __count__"
     },
     "topicsMenu": {
       "topicsMenu": "Ämnen"
     },
     "userMenu": {
       "group": "Grupp",
-      "legend": "Förklaring",
       "supergroup": "Supergrupp",
       "channel": "Kanal",
       "unknown": "Okänd",
-      "user": "Användare",
-      "users": "Användare"
+      "user": "Användare"
+    },
+    "business": {
+      "connected": "Ansluten",
+      "hint": "Behövs bara för checklistor",
+      "howTo": "Så gör du",
+      "notConnected": "Inte ansluten",
+      "step1": "Registrera din privata chatt: Skicka /start till din bot.",
+      "step2": "Öppna @BotFather, välj din bot och slå på Secretary Mode (Business Mode).",
+      "step3": "Anslut boten till ditt konto i Telegram-inställningarna (Telegram Business > Chatbots)."
     }
   },
   "topics": {

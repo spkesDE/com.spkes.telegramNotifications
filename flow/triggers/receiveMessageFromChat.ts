@@ -4,9 +4,6 @@ import Utils from '../../utils';
 
 export default class ReceiveMessageFromChat {
   constructor(app: TelegramNotifications, card: FlowCardTrigger) {
-    if (app.bot == null) {
-      return;
-    }
     card.registerRunListener(async (args, state) => {
       return args.chat.id == state.id;
     });
@@ -18,7 +15,7 @@ export default class ReceiveMessageFromChat {
       })
     );
 
-    app.bot.on('message:text', (ctx, next) => {
+    app.botHandlers.on('message:text', (ctx, next) => {
       // Do not trigger on topic messages
       if (ctx.message.is_topic_message) {
         return next();
@@ -32,6 +29,7 @@ export default class ReceiveMessageFromChat {
         chatType: ctx.chat.type,
         date: ctx.message.date,
         id: ctx.message.message_id,
+        chatId: ctx.chat.id,
       };
       const state = {
         id: ctx.chat.id,

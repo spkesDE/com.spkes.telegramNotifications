@@ -1,0 +1,128 @@
+{
+  "title": {
+    "en": "A poll is answered",
+    "it": "Un sondaggio riceve una risposta",
+    "de": "Eine Umfrage wird beantwortet",
+    "nl": "Een peiling is beantwoord"
+  },
+  "hint": {
+    "en": "Anonymous polls in channels do not start this Flow.",
+    "it": "I sondaggi anonimi nei canali non avviano questo Flow.",
+    "de": "Anonyme Umfragen in Kanälen starten diesen Flow nicht.",
+    "nl": "Anonieme peilingen in kanalen starten deze Flow niet."
+  },
+  "tokens": [
+    {
+      "name": "question",
+      "type": "string",
+      "title": {
+        "en": "Question",
+        "it": "Domanda",
+        "de": "Frage",
+        "nl": "Vraag"
+      },
+      "example": {
+        "en": "What do we eat?",
+        "it": "What do we eat?",
+        "de": "What do we eat?",
+        "nl": "What do we eat?"
+      }
+    },
+    {
+      "name": "answer",
+      "type": "string",
+      "title": {
+        "en": "Answer",
+        "it": "Risposta",
+        "de": "Antwort",
+        "nl": "Antwoord"
+      },
+      "example": {
+        "en": "Pizza",
+        "it": "Pizza",
+        "de": "Pizza",
+        "nl": "Pizza"
+      }
+    },
+    {
+      "name": "customId",
+      "type": "string",
+      "title": {
+        "en": "Custom ID",
+        "it": "Custom ID",
+        "de": "Custom ID",
+        "nl": "Custom ID"
+      },
+      "example": {
+        "en": "myCustomID",
+        "it": "myCustomID",
+        "de": "myCustomID",
+        "nl": "myCustomID"
+      }
+    },
+    {
+      "name": "from",
+      "type": "string",
+      "title": {
+        "en": "First Name",
+        "it": "Nome",
+        "de": "Vorname",
+        "nl": "Voornaam"
+      },
+      "example": {
+        "en": "Julian",
+        "it": "Julian",
+        "de": "Julian",
+        "nl": "Julian"
+      }
+    },
+    {
+      "name": "username",
+      "type": "string",
+      "title": {
+        "en": "Username",
+        "it": "Nome Utente",
+        "de": "Benutzername",
+        "nl": "Gebruikersnaam"
+      },
+      "example": {
+        "en": "spkesDE",
+        "it": "spkesDE",
+        "de": "spkesDE",
+        "nl": "spkesDE"
+      }
+    },
+    {
+      "name": "id",
+      "type": "number",
+      "title": {
+        "en": "ID",
+        "it": "ID",
+        "de": "ID",
+        "nl": "ID"
+      },
+      "example": {
+        "en": "79",
+        "it": "79",
+        "de": "79",
+        "nl": "79"
+      }
+    },
+    {
+      "name": "chatId",
+      "type": "number",
+      "title": {
+        "en": "Chat ID",
+        "it": "Chat ID",
+        "de": "Chat ID",
+        "nl": "Chat ID"
+      },
+      "example": {
+        "en": "-100183616945",
+        "it": "-100183616945",
+        "de": "-100183616945",
+        "nl": "-100183616945"
+      }
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "title": {
+    "en": "Send a checklist",
+    "it": "Invia una checklist",
+    "de": "Eine Checkliste senden",
+    "nl": "Verstuur een checklist"
+  },
+  "titleFormatted": {
+    "en": "Send checklist [[title]] with [[tasks]] from [[account]] to [[user]]",
+    "it": "Invia la checklist [[title]] con [[tasks]] da [[account]] a [[user]]",
+    "de": "Checkliste [[title]] mit [[tasks]] von [[account]] an [[user]] senden",
+    "nl": "Verstuur checklist [[title]] met [[tasks]] van [[account]] naar [[user]]"
+  },
+  "hint": {
+    "en": "Separate the tasks with a semicolon. Needs a Telegram Business connection. Telegram only allows chats with a recent message.",
+    "it": "Separa le attività con un punto e virgola. Richiede una connessione Telegram Business. Telegram consente solo chat con un messaggio recente.",
+    "de": "Trenne die Aufgaben mit einem Semikolon. Braucht eine Telegram-Business-Verbindung. Telegram erlaubt nur Chats mit einer aktuellen Nachricht.",
+    "nl": "Scheid de taken met een puntkomma. Vereist een Telegram Business-verbinding. Telegram staat alleen chats met een recent bericht toe."
+  },
+  "args": [
+    {
+      "type": "text",
+      "name": "title",
+      "title": {
+        "en": "Title",
+        "it": "Titolo",
+        "de": "Titel",
+        "nl": "Titel"
+      },
+      "placeholder": {
+        "en": "Shopping",
+        "it": "Spesa",
+        "de": "Einkauf",
+        "nl": "Boodschappen"
+      }
+    },
+    {
+      "type": "text",
+      "name": "tasks",
+      "title": {
+        "en": "Tasks",
+        "it": "Attività",
+        "de": "Aufgaben",
+        "nl": "Taken"
+      },
+      "placeholder": {
+        "en": "Milk; Bread",
+        "it": "Latte; Pane",
+        "de": "Milch; Brot",
+        "nl": "Melk; Brood"
+      }
+    },
+    {
+      "type": "autocomplete",
+      "name": "account",
+      "title": {
+        "en": "Business account",
+        "it": "Account Business",
+        "de": "Business-Konto",
+        "nl": "Business-account"
+      }
+    },
+    {
+      "type": "autocomplete",
+      "name": "user",
+      "title": {
+        "en": "Chat",
+        "it": "Chat",
+        "de": "Chat",
+        "nl": "Chat"
+      }
+    }
+  ]
+}

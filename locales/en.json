@@ -21,25 +21,20 @@
       "contributors": "This app wouldn't be the same without these awesome people",
       "dev": "__name__ (Developer for __app__)",
       "joinTelegram": "Join the community telegram group!",
-      "title": "About",
       "translator": "__name__ (Translation for __lang__)",
       "using": "This app uses the following awesome tools and languages"
     },
     "botSettings": {
-      "botSettings": "Bot Settings",
       "botToken": "Bot Token",
       "botTokenPlaceholder": "Enter your token here!",
-      "disableWebPagePreview": "Disables link previews for links",
       "markdown": {
         "html": "HTML",
         "markdownV2": "MarkdownV2",
         "none": "Off"
       },
-      "miscSettings": "Miscellaneous Settings",
       "password": "Password",
       "passwordHint": "To Register a user/chat now you have to enter /start [yourPassword] to the bot via Telegram",
       "passwordPlaceholder": "Enter your password here!",
-      "saveChanges": "Save Changes",
       "setup": {
         "step1": "Set up your own Telegram bot. This is fully secure and private, since you are the only one who can access the message archive. Enter @Botfather in the search tab of Telegram and choose the @Botfather bot.",
         "step2": "Click “Start” to activate @BotFather bot or enter /newbot.",
@@ -50,8 +45,6 @@
         "step4-1": "Each user has to also send the Bot the /start command. You can share the Bot via Telegram over the profile or search for the like you searched for the BotFather bot.",
         "title": "How to setup"
       },
-      "useBll": "Enable Better Logic Library Support",
-      "useMarkdown": "Use Markdown",
       "usePassword": "Use Password",
       "privacyCommand": "Privacy Command (/privacy)",
       "privacyCommandHint": "Privacy Command is required according to Telegram Bot Terms of Service. This command is automatically created and cannot be changed. It is recommended to activate this command to prevent the bot from being banned by Telegram.",
@@ -60,7 +53,14 @@
       "autoAddHint": "Automatically register channels, groups and private chats when the bot is added.",
       "autoAddChats": "Chats",
       "autoAddGroups": "Groups",
-      "autoAddChannels": "Channels"
+      "autoAddChannels": "Channels",
+      "access": "Who can use the bot?",
+      "bllHint": "Evaluate expressions in texts",
+      "connection": "Connection",
+      "formatting": "Formatting",
+      "linkPreview": "Show link previews",
+      "messages": "Messages",
+      "tokenHint": "You get the token from @BotFather."
     },
     "chatGTPSettings": {
       "apiKey": "API-Key",
@@ -69,24 +69,14 @@
       "useGtp": "Use ChatGTP"
     },
     "debugMenu": {
-      "debugMenu": "Debug Menu",
-      "disableWebPagePreview": "Disable Web Page Preview",
       "fuckedUpMenu": "I fucked up, man! - Menu",
       "fuckedUpWarning": "Are you sure you want to run the action __action__ This action can't be undone!",
-      "logs": "Logs",
-      "markdown": "Markdown",
-      "password": "Password",
-      "questions": "Questions",
       "resetEverything": "Reset Everything",
-      "resetLogs": "Reset Users",
+      "resetLogs": "Reset Logs",
       "resetPassword": "Reset Password",
       "resetQuestions": "Reset Questions",
       "resetUsers": "Reset users",
-      "status": "Status",
-      "token": "Token",
-      "useBll": "Use Better Logic Library",
-      "usePassword": "Use password",
-      "users": "Users"
+      "rawData": "Raw data"
     },
     "logMenu": {
       "copy": "Copy",
@@ -98,23 +88,25 @@
       "showInfoLogs": "Show Information logs"
     },
     "mainMenu": {
-      "about": "About",
-      "debugMenu": "Debug Menu",
-      "logs": "App Logs",
-      "questions": "Question",
-      "settings": "Bot Settings",
-      "topics": "Topics",
-      "users": "Users / Group Chats"
+      "bot": "Bot and access",
+      "botSub": "Token, password, Business",
+      "chats": "Chats and topics",
+      "count": "Count: __count__",
+      "diagnosis": "Diagnosis",
+      "diagnosisSub": "Log and reset",
+      "help": "Help and info",
+      "helpSub": "Setup, community, credits"
     },
     "misc": {
       "back": "Back",
-      "edit": "Edit",
       "empty": "Empty",
       "loading": "Loading",
       "no": "No",
       "soon": "Coming soon",
-      "warning": "Warning",
-      "yes": "Yes"
+      "yes": "Yes",
+      "confirmDelete": "Delete \"__name__\"? This action can't be undone!",
+      "delete": "Delete",
+      "save": "Save"
     },
     "questionMenu": {
       "addAnswer": "Add Answer",
@@ -129,34 +121,51 @@
       "keepButton": "Keep the Buttons",
       "question": "Question",
       "questionPlaceholder": "Enter a Question...",
-      "questionPopup": "Are you sure you want to delete this question? This action can't be undone!",
       "questions": "Questions",
-      "saveQuestion": "Save the Question",
-      "showAsGrid": "Show answers as grid"
+      "behavior": "Behavior",
+      "buttons": "Buttons",
+      "color": "Select a color",
+      "colorHint": "Tap the palette to change the color.",
+      "colors": {
+        "default": "Default",
+        "blue": "Blue",
+        "green": "Green",
+        "red": "Red"
+      },
+      "flowHint": "You send the questions with a Flow card.",
+      "preview": "Preview in Telegram",
+      "sendTest": "Send test",
+      "testSent": "Sent",
+      "testHint": "The buttons of the test message do not start Flows."
     },
     "status": {
-      "bot": "Bot",
       "chats": "Chats",
-      "errors": "Errors",
-      "logSize": "Log Size: __value__ (Max: 100)",
-      "questions": "Questions",
       "state": {
         "off": "Offline",
-        "on": "Online",
-        "unknown": "Unknown"
-      }
+        "on": "Online"
+      },
+      "connected": "Bot connected",
+      "disconnected": "Bot not connected",
+      "errorsInLog": "Errors in the log: __count__"
     },
     "topicsMenu": {
       "topicsMenu": "Topics"
     },
     "userMenu": {
       "group": "Group",
-      "legend": "Legend",
       "supergroup": "Supergroup",
       "channel": "Channel",
       "unknown": "Unknown",
-      "user": "User",
-      "users": "Users"
+      "user": "User"
+    },
+    "business": {
+      "connected": "Connected",
+      "hint": "Only needed for checklists",
+      "howTo": "How it works",
+      "notConnected": "Not connected",
+      "step1": "Register your private chat: send /start to your bot.",
+      "step2": "Open @BotFather, select your bot and turn on Secretary Mode (Business Mode).",
+      "step3": "Connect the bot to your account in the Telegram settings (Telegram Business > Chatbots)."
     }
   },
   "topics": {

@@ -1,11 +1,15 @@
 import Homey from "../Homey";
 
 export async function getJsonSetting<T>(key: string, fallback: T): Promise<T> {
-  const raw = await Homey.get<string>(key);
+  const raw = await Homey.get<unknown>(key);
   if (raw === undefined || raw === null || raw === "") {
     return fallback;
   }
+  if (typeof raw !== "string") {
+    return raw as T;
+  }
 
+  // Older versions stored these settings as JSON strings.
   try {
     return JSON.parse(raw) as T;
   } catch {
@@ -14,7 +18,8 @@ export async function getJsonSetting<T>(key: string, fallback: T): Promise<T> {
 }
 
 export async function setJsonSetting<T>(key: string, value: T): Promise<void> {
-  await Homey.set(key, JSON.stringify(value));
+  // The JSON round trip removes Vue proxies, which cannot be cloned.
+  await Homey.set(key, JSON.parse(JSON.stringify(value)));
 }
 
 export function generateNanoId(length = 10): string {

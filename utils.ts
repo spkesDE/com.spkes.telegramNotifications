@@ -1,9 +1,41 @@
 import {IncomingMessage, request as httpRequest} from "http";
 import {request as httpsRequest} from "https";
+import {Message} from "grammy/types";
 import Chat from "./chat";
 import Question from "./question";
 
 export default class Utils {
+    /** Accepts a native array or the JSON string written by older versions. Returns null if the value is neither. */
+    public static parseArraySetting<T>(value: unknown): T[] | null {
+        let parsed = value;
+        if (typeof value === "string") {
+            try {
+                parsed = JSON.parse(value);
+            } catch {
+                return null;
+            }
+        }
+        return Array.isArray(parsed) ? parsed as T[] : null;
+    }
+
+    /** Splits "a; b" into its trimmed, non-empty parts. */
+    public static splitList(text: string): string[] {
+        return text.split(";").map((part) => part.trim()).filter((part) => part !== "");
+    }
+
+    /** Tokens that all triggers for received messages share. */
+    public static messageTokens(message: Pick<Message, "chat" | "message_id" | "from">) {
+        const chat = message.chat;
+        return {
+            from: message.from?.first_name ?? "undefined",
+            username: message.from?.username ?? "undefined",
+            chat: (chat.type === "private" ? chat.first_name : chat.title) ?? "undefined",
+            chatType: chat.type,
+            id: message.message_id,
+            chatId: chat.id,
+        };
+    }
+
     public static validateURL(link: string): boolean {
         try {
             const url = new URL(link);

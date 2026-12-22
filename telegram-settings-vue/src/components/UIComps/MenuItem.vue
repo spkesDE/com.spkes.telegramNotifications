@@ -1,12 +1,9 @@
 <script setup lang="ts">
-import "../../App.css";
-import "./MenuItem.css";
-
 defineProps<{
   title: string
+  sub: string
   icon: string
-  className?: string
-  disabled?: boolean
+  color: string
 }>();
 
 defineEmits<{
@@ -16,23 +13,19 @@ defineEmits<{
 
 <template>
   <button
-    :class="`menuItem hy-nostyle${disabled ? ' disabled' : ''}`"
-    :disabled="disabled"
+    class="row hy-nostyle"
     @click="$emit('click')"
   >
-    <span :class="`iconSpan ${className ?? ''}`">
-      <i :class="`menuIcon fas ${icon}`"></i>
-    </span>
-    {{ title }}
     <span
-      v-if="disabled"
-      class="menuItemSoon"
+      class="menuIcon"
+      :style="{background: color}"
     >
-      Soon
+      <i :class="`fas ${icon}`"></i>
     </span>
-    <i
-      v-else
-      class="fa fa-chevron-right"
-    ></i>
+    <span class="grow">
+      {{ title }}
+      <span class="sub">{{ sub }}</span>
+    </span>
+    <i class="fa fa-chevron-right"></i>
   </button>
 </template>

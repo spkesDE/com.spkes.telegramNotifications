@@ -3,75 +3,54 @@ import {onMounted, ref} from "vue";
 import MainMenu from "./views/MainMenu.vue";
 import SettingsMenu from "./views/SettingsMenu.vue";
 import Loading from "./views/Loading.vue";
-import QuestionMainMenu from "./views/QuestionMainMenu.vue";
+import QuestionMenu from "./views/QuestionMenu.vue";
 import ChatMenu from "./views/ChatMenu.vue";
-import TopicsMenu from "./views/TopicsMenu.vue";
-import LogMenu from "./views/LogMenu.vue";
-import DebugMenu from "./views/DebugMenu.vue";
-import AboutMenu from "./views/AboutMenu.vue";
+import DiagnosisMenu from "./views/DiagnosisMenu.vue";
+import HelpMenu from "./views/HelpMenu.vue";
 import {Views} from "./statics/views";
 import "./App.css";
 
 const currentView = ref(Views.Loading);
-const homeyAvailable = ref(false);
 
 function changeView(view: Views) {
   currentView.value = view;
-}
-
-function handleHomey() {
-  if (!homeyAvailable.value) {
-    return;
-  }
-  currentView.value = Views.MainMenu;
+  window.scrollTo(0, 0);
 }
 
 onMounted(() => {
   const interval = window.setInterval(() => {
     if ((window.Homey && window.HomeyReady) || import.meta.env.DEV) {
-      homeyAvailable.value = true;
-      handleHomey();
       window.clearInterval(interval);
+      changeView(Views.MainMenu);
     }
   }, 100);
 });
 </script>
 
 <template>
-  <SettingsMenu
-    v-if="currentView === Views.Settings"
+  <MainMenu
+    v-if="currentView === Views.MainMenu"
     :change-view="changeView"
   />
-  <QuestionMainMenu
+  <SettingsMenu
+    v-else-if="currentView === Views.Settings"
+    :change-view="changeView"
+  />
+  <QuestionMenu
     v-else-if="currentView === Views.Questions"
     :change-view="changeView"
   />
   <ChatMenu
-    v-else-if="currentView === Views.Users"
+    v-else-if="currentView === Views.Chats"
     :change-view="changeView"
   />
-  <TopicsMenu
-    v-else-if="currentView === Views.Topics"
+  <DiagnosisMenu
+    v-else-if="currentView === Views.Diagnosis"
     :change-view="changeView"
   />
-  <LogMenu
-    v-else-if="currentView === Views.Logs"
+  <HelpMenu
+    v-else-if="currentView === Views.Help"
     :change-view="changeView"
   />
-  <DebugMenu
-    v-else-if="currentView === Views.Debug"
-    :change-view="changeView"
-  />
-  <AboutMenu
-    v-else-if="currentView === Views.About"
-    :change-view="changeView"
-  />
-  <MainMenu
-    v-else-if="currentView === Views.MainMenu"
-    :change-view="changeView"
-  />
-  <Loading
-    v-else
-    :fullscreen="true"
-  />
+  <Loading v-else />
 </template>

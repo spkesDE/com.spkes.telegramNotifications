@@ -25,12 +25,19 @@ jobs:
 
       - name: Extract current version
         id: extract_version
+        env:
+          # The highest label wins. Without a label it is a patch.
+          BUMP: ${{ contains(github.event.pull_request.labels.*.name, 'major') && 'major' || contains(github.event.pull_request.labels.*.name, 'minor') && 'minor' || 'patch' }}
         run: |
           version=$(jq -r .version .homeycompose/app.json)
           echo "Current version: $version"
           IFS='.' read -r major minor patch <<< "$version"
-          patch=$((patch + 1))
-          new_version="$major.$minor.$patch"
+          case "$BUMP" in
+            major) new_version="$((major + 1)).0.0" ;;
+            minor) new_version="$major.$((minor + 1)).0" ;;
+            *)     new_version="$major.$minor.$((patch + 1))" ;;
+          esac
+          echo "New version ($BUMP): $new_version"
           echo "new_version=$new_version" >> $GITHUB_OUTPUT
 
       - name: Update version in app.json
@@ -38,10 +45,11 @@ jobs:
           jq ".version = \"${{ steps.extract_version.outputs.new_version }}\"" .homeycompose/app.json > tmp && mv tmp .homeycompose/app.json
 
       - name: Update .homeychangelog.json
+        env:
+          CHANGELOG_TITLE: ${{ github.event.pull_request.title }}
         run: |
-          changelog_title="${{ github.event.pull_request.title }}"
           version="${{ steps.extract_version.outputs.new_version }}"
-          jq --arg version "$version" --arg title "$changelog_title" \
+          jq --arg version "$version" --arg title "$CHANGELOG_TITLE" \
             '. + {($version): {"en": $title}}' .homeychangelog.json > tmp && mv tmp .homeychangelog.json
 
       - name: Commit and push version bump and changelog to master
