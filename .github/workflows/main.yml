@@ -45,10 +45,11 @@ jobs:
           jq ".version = \"${{ steps.extract_version.outputs.new_version }}\"" .homeycompose/app.json > tmp && mv tmp .homeycompose/app.json
 
       - name: Update .homeychangelog.json
+        env:
+          CHANGELOG_TITLE: ${{ github.event.pull_request.title }}
         run: |
-          changelog_title="${{ github.event.pull_request.title }}"
           version="${{ steps.extract_version.outputs.new_version }}"
-          jq --arg version "$version" --arg title "$changelog_title" \
+          jq --arg version "$version" --arg title "$CHANGELOG_TITLE" \
             '. + {($version): {"en": $title}}' .homeychangelog.json > tmp && mv tmp .homeychangelog.json
 
       - name: Commit and push version bump and changelog to master
