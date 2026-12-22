@@ -426,6 +426,37 @@
   overflow-wrap: anywhere;
 }
 
+.preview .bubble.list {
+  border-radius: 14px 14px 14px 4px;
+}
+
+.preview .choice {
+  position: relative;
+  min-height: 24px;
+  margin: 10px 0;
+  padding-left: 28px;
+}
+
+.preview .choice::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--gray);
+  border-radius: 9px;
+}
+
+.preview .choice.square::before {
+  border-radius: 5px;
+}
+
+.preview .choice.option {
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--line);
+}
+
 .preview .keyboard {
   display: grid;
   gap: 4px;
@@ -469,6 +500,10 @@
   border: 0;
   background: none;
   color: var(--text);
+}
+
+.answer.textEntry {
+  padding-left: 14px;
 }
 
 .swatch {

@@ -1,14 +1,13 @@
 <script setup lang="ts">
-import {computed, onMounted, reactive, ref} from "vue";
+import {computed, reactive, ref} from "vue";
 import Homey from "../Homey";
 import {buttonClass, buttonStyles} from "../statics/buttonStyles";
-import type {ButtonStyle, Chat, QuestionModel} from "../types/models";
-import {getJsonSetting} from "../utils/settings";
+import type {ButtonStyle, QuestionModel} from "../types/models";
+import DeleteButton from "../components/DeleteButton.vue";
+import TestSend from "../components/TestSend.vue";
 import MenuWrapper from "../components/UIComps/MenuWrapper.vue";
 import MenuItemGroup from "../components/UIComps/MenuItemGroup.vue";
-import SelectField from "../components/UIComps/SelectField.vue";
 import SwitchRow from "../components/UIComps/SwitchRow.vue";
-import ConfirmPopup from "../components/UIComps/ConfirmPopup.vue";
 
 const props = defineProps<{
   question: QuestionModel
@@ -33,20 +32,9 @@ const form = reactive({
   answers: props.question.buttons.map((text, index) => createAnswer(text, props.question.buttonStyles?.[index]))
 });
 const openColors = ref<number>();
-const showDeletePopup = ref(false);
 
 const filledAnswers = computed(() => form.answers.filter(({text}) => text.trim() !== ""));
 const canSave = computed(() => form.question.trim() !== "" && filledAnswers.value.length > 0);
-
-const chats = ref<Chat[]>([]);
-const chatOptions = computed(() => chats.value.map(({chatId, chatName}) => ({value: chatId, text: chatName})));
-const testChatId = ref<number>();
-const testState = ref<"ready" | "sending" | "sent">("ready");
-
-onMounted(async () => {
-  chats.value = await getJsonSetting<Chat[]>("chats", []);
-  testChatId.value = chats.value[0]?.chatId;
-});
 
 function toQuestion(): QuestionModel {
   return {
@@ -59,17 +47,6 @@ function toQuestion(): QuestionModel {
     disable_notification: form.disable_notification,
     columns: form.columns
   };
-}
-
-async function sendTest() {
-  testState.value = "sending";
-  try {
-    await Homey.api("POST", "/test-question", {...toQuestion(), chatId: testChatId.value});
-    testState.value = "sent";
-  } catch (error) {
-    testState.value = "ready";
-    await Homey.alert(error instanceof Error ? error.message : String(error));
-  }
 }
 </script>
 
@@ -103,28 +80,12 @@ async function sendTest() {
       </div>
     </section>
 
-    <MenuItemGroup
-      v-if="chats.length > 0"
+    <TestSend
+      path="/test-question"
+      :content="toQuestion()"
+      :disabled="!canSave"
       :hint="Homey.__('settings.questionMenu.testHint')"
-    >
-      <div class="row">
-        <SelectField
-          v-model="testChatId"
-          class="grow"
-          :label="Homey.__('settings.status.chats')"
-          :options="chatOptions"
-          @update:model-value="testState = 'ready'"
-        />
-        <button
-          class="textButton strong hy-nostyle"
-          :disabled="!canSave || testState === 'sending'"
-          @click="sendTest"
-        >
-          <i :class="`fas ${testState === 'sent' ? 'fa-check' : 'fa-paper-plane'}`"></i>
-          {{ Homey.__(testState === "sent" ? "settings.questionMenu.testSent" : "settings.questionMenu.sendTest") }}
-        </button>
-      </div>
-    </MenuItemGroup>
+    />
 
     <MenuItemGroup :title="Homey.__('settings.questionMenu.question')">
       <textarea
@@ -222,20 +183,11 @@ async function sendTest() {
       />
     </MenuItemGroup>
 
-    <MenuItemGroup v-if="!isNew">
-      <button
-        class="row center danger hy-nostyle"
-        @click="showDeletePopup = true"
-      >
-        {{ Homey.__("settings.questionMenu.deleteQuestion") }}
-      </button>
-    </MenuItemGroup>
-
-    <ConfirmPopup
-      v-if="showDeletePopup"
-      :message="Homey.__('settings.misc.confirmDelete', {name: question.question})"
-      @confirm="emit('delete')"
-      @close="showDeletePopup = false"
+    <DeleteButton
+      v-if="!isNew"
+      :text="Homey.__('settings.questionMenu.deleteQuestion')"
+      :name="question.question"
+      @delete="emit('delete')"
     />
   </MenuWrapper>
 </template>

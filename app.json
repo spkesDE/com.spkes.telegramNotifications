@@ -31,6 +31,14 @@
     "sendTestQuestion": {
       "method": "POST",
       "path": "/test-question"
+    },
+    "sendTestPoll": {
+      "method": "POST",
+      "path": "/test-poll"
+    },
+    "sendTestChecklist": {
+      "method": "POST",
+      "path": "/test-checklist"
     }
   },
   "category": [
@@ -4680,6 +4688,116 @@
           }
         ],
         "id": "send-poll"
+      },
+      {
+        "title": {
+          "en": "Send a saved checklist",
+          "it": "Invia una checklist salvata",
+          "de": "Gespeicherte Checkliste senden",
+          "nl": "Verstuur een opgeslagen checklist"
+        },
+        "titleFormatted": {
+          "en": "Send saved checklist [[checklist]] from [[account]] to [[user]]",
+          "it": "Invia la checklist salvata [[checklist]] da [[account]] a [[user]]",
+          "de": "Gespeicherte Checkliste [[checklist]] von [[account]] an [[user]] senden",
+          "nl": "Verstuur opgeslagen checklist [[checklist]] van [[account]] naar [[user]]"
+        },
+        "hint": {
+          "en": "Create the checklists in the app settings. Needs a Telegram Business connection. Telegram only allows chats with a recent message.",
+          "it": "Crea le checklist nelle impostazioni dell'app. Richiede una connessione Telegram Business. Telegram consente solo chat con un messaggio recente.",
+          "de": "Checklisten erstellst du in den App-Einstellungen. Braucht eine Telegram-Business-Verbindung. Telegram erlaubt nur Chats mit einer aktuellen Nachricht.",
+          "nl": "Maak de checklists in de app-instellingen. Vereist een Telegram Business-verbinding. Telegram staat alleen chats met een recent bericht toe."
+        },
+        "args": [
+          {
+            "type": "autocomplete",
+            "name": "checklist",
+            "title": {
+              "en": "Checklist",
+              "it": "Checklist",
+              "de": "Checkliste",
+              "nl": "Checklist"
+            }
+          },
+          {
+            "type": "autocomplete",
+            "name": "account",
+            "title": {
+              "en": "Business account",
+              "it": "Account Business",
+              "de": "Business-Konto",
+              "nl": "Business-account"
+            }
+          },
+          {
+            "type": "autocomplete",
+            "name": "user",
+            "title": {
+              "en": "Chat",
+              "it": "Chat",
+              "de": "Chat",
+              "nl": "Chat"
+            }
+          }
+        ],
+        "id": "send-saved-checklist"
+      },
+      {
+        "title": {
+          "en": "Send a saved poll",
+          "it": "Invia un sondaggio salvato",
+          "de": "Gespeicherte Umfrage senden",
+          "nl": "Verstuur een opgeslagen peiling"
+        },
+        "titleFormatted": {
+          "en": "Send saved poll [[poll]] to [[user]], custom ID [[id]]",
+          "it": "Invia il sondaggio salvato [[poll]] a [[user]], ID personalizzato [[id]]",
+          "de": "Gespeicherte Umfrage [[poll]] an [[user]] senden, angepasste ID [[id]]",
+          "nl": "Verstuur opgeslagen peiling [[poll]] naar [[user]], aangepaste ID [[id]]"
+        },
+        "hint": {
+          "en": "Create the polls in the app settings. You need the custom ID to stop the poll. Polls in channels are anonymous.",
+          "it": "Crea i sondaggi nelle impostazioni dell'app. L'ID personalizzato serve per chiudere il sondaggio. I sondaggi nei canali sono anonimi.",
+          "de": "Umfragen erstellst du in den App-Einstellungen. Die angepasste ID brauchst du, um die Umfrage zu beenden. Umfragen in Kanälen sind anonym.",
+          "nl": "Maak de peilingen in de app-instellingen. Je hebt de aangepaste ID nodig om de peiling te stoppen. Peilingen in kanalen zijn anoniem."
+        },
+        "args": [
+          {
+            "type": "autocomplete",
+            "name": "poll",
+            "title": {
+              "en": "Poll",
+              "it": "Sondaggio",
+              "de": "Umfrage",
+              "nl": "Peiling"
+            }
+          },
+          {
+            "type": "autocomplete",
+            "name": "user",
+            "title": {
+              "en": "Chat / Topic",
+              "it": "Chat / Argomento",
+              "de": "Chat / Topic",
+              "nl": "Chat / Onderwerp"
+            }
+          },
+          {
+            "type": "text",
+            "name": "id",
+            "title": {
+              "en": "Custom ID",
+              "it": "Custom ID",
+              "de": "Custom ID",
+              "nl": "Custom ID"
+            },
+            "placeholder": {
+              "en": "myCustomID"
+            },
+            "required": false
+          }
+        ],
+        "id": "send-saved-poll"
       },
       {
         "highlight": true,

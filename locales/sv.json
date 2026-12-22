@@ -138,6 +138,37 @@
       "testSent": "Skickat",
       "testHint": "Knapparna i testmeddelandet startar inga Flows."
     },
+    "pollMenu": {
+      "polls": "Omröstningar",
+      "addPoll": "Lägg till omröstning",
+      "editPoll": "Redigera omröstning",
+      "deletePoll": "Ta bort omröstning",
+      "options": "Alternativ",
+      "option": "Alternativ",
+      "addOption": "Lägg till alternativ",
+      "optionsHint": "2 till 12 alternativ.",
+      "multiple": "Tillåt flera svar",
+      "kind": "Omröstning",
+      "kindMultiple": "Flera svar möjliga",
+      "flowHint": "Du skickar omröstningar med Flow-kortet \"Send a saved poll\".",
+      "testHint": "Skickar det aktuella innehållet, även om det inte är sparat."
+    },
+    "checklistMenu": {
+      "checklists": "Checklistor",
+      "addChecklist": "Lägg till checklista",
+      "editChecklist": "Redigera checklista",
+      "deleteChecklist": "Ta bort checklista",
+      "title": "Titel",
+      "tasks": "Uppgifter",
+      "task": "Uppgift",
+      "addTask": "Lägg till uppgift",
+      "tasksHint": "1 till 30 uppgifter.",
+      "kind": "Checklista",
+      "done": "0 av __count__ klara",
+      "account": "Business-konto",
+      "flowHint": "Du skickar checklistor med Flow-kortet \"Send a saved checklist\". De kräver ett Business-konto.",
+      "testHint": "Fungerar bara i chattar med ett nytt meddelande. Ditt Business-konto är avsändare."
+    },
     "status": {
       "chats": "Chattar",
       "state": {

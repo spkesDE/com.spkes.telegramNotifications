@@ -138,6 +138,37 @@
       "testSent": "Gesendet",
       "testHint": "Die Buttons der Testnachricht starten keine Flows."
     },
+    "pollMenu": {
+      "polls": "Umfragen",
+      "addPoll": "Umfrage hinzufügen",
+      "editPoll": "Umfrage bearbeiten",
+      "deletePoll": "Umfrage löschen",
+      "options": "Optionen",
+      "option": "Option",
+      "addOption": "Option hinzufügen",
+      "optionsHint": "2 bis 12 Optionen.",
+      "multiple": "Mehrere Antworten erlauben",
+      "kind": "Umfrage",
+      "kindMultiple": "Mehrere Antworten möglich",
+      "flowHint": "Umfragen sendest du mit der Flow-Karte „Gespeicherte Umfrage senden“.",
+      "testHint": "Sendet den aktuellen Stand, auch ohne Sichern."
+    },
+    "checklistMenu": {
+      "checklists": "Checklisten",
+      "addChecklist": "Checkliste hinzufügen",
+      "editChecklist": "Checkliste bearbeiten",
+      "deleteChecklist": "Checkliste löschen",
+      "title": "Titel",
+      "tasks": "Aufgaben",
+      "task": "Aufgabe",
+      "addTask": "Aufgabe hinzufügen",
+      "tasksHint": "1 bis 30 Aufgaben.",
+      "kind": "Checkliste",
+      "done": "0 von __count__ erledigt",
+      "account": "Business-Konto",
+      "flowHint": "Checklisten sendest du mit der Flow-Karte „Gespeicherte Checkliste senden“. Sie brauchen ein Business-Konto.",
+      "testHint": "Geht nur in Chats mit einer aktuellen Nachricht. Absender ist dein Business-Konto."
+    },
     "status": {
       "chats": "Chats",
       "state": {

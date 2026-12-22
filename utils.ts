@@ -154,16 +154,12 @@ export default class Utils {
     }
 
     public static questionAutocomplete(questions: Question[], query: string) {
-        const results: { name: string, id: string }[] = [];
-        questions.forEach((question) => {
-            results.push({
-                name: question.question,
-                id: question.UUID,
-            });
-        });
-        return results.filter((result: { name: string, id: string }) => {
-            return result.name.toLowerCase().includes(query.toLowerCase());
-        });
+        return this.templateAutocomplete(questions.map(({UUID, question}) => ({id: UUID, name: question})), query);
+    }
+
+    /** Filters items from the settings page by name. */
+    public static templateAutocomplete(items: { id: string, name: string }[], query: string) {
+        return items.filter(({name}) => name.toLowerCase().includes(query.toLowerCase()));
     }
 
     public static answerAutocomplete(question: Question, query: string) {

@@ -1,0 +1,52 @@
+{
+  "title": {
+    "en": "Send a saved checklist",
+    "it": "Invia una checklist salvata",
+    "de": "Gespeicherte Checkliste senden",
+    "nl": "Verstuur een opgeslagen checklist"
+  },
+  "titleFormatted": {
+    "en": "Send saved checklist [[checklist]] from [[account]] to [[user]]",
+    "it": "Invia la checklist salvata [[checklist]] da [[account]] a [[user]]",
+    "de": "Gespeicherte Checkliste [[checklist]] von [[account]] an [[user]] senden",
+    "nl": "Verstuur opgeslagen checklist [[checklist]] van [[account]] naar [[user]]"
+  },
+  "hint": {
+    "en": "Create the checklists in the app settings. Needs a Telegram Business connection. Telegram only allows chats with a recent message.",
+    "it": "Crea le checklist nelle impostazioni dell'app. Richiede una connessione Telegram Business. Telegram consente solo chat con un messaggio recente.",
+    "de": "Checklisten erstellst du in den App-Einstellungen. Braucht eine Telegram-Business-Verbindung. Telegram erlaubt nur Chats mit einer aktuellen Nachricht.",
+    "nl": "Maak de checklists in de app-instellingen. Vereist een Telegram Business-verbinding. Telegram staat alleen chats met een recent bericht toe."
+  },
+  "args": [
+    {
+      "type": "autocomplete",
+      "name": "checklist",
+      "title": {
+        "en": "Checklist",
+        "it": "Checklist",
+        "de": "Checkliste",
+        "nl": "Checklist"
+      }
+    },
+    {
+      "type": "autocomplete",
+      "name": "account",
+      "title": {
+        "en": "Business account",
+        "it": "Account Business",
+        "de": "Business-Konto",
+        "nl": "Business-account"
+      }
+    },
+    {
+      "type": "autocomplete",
+      "name": "user",
+      "title": {
+        "en": "Chat",
+        "it": "Chat",
+        "de": "Chat",
+        "nl": "Chat"
+      }
+    }
+  ]
+}

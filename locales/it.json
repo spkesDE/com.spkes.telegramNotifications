@@ -138,6 +138,37 @@
       "testSent": "Inviato",
       "testHint": "I pulsanti del messaggio di prova non avviano Flow."
     },
+    "pollMenu": {
+      "polls": "Sondaggi",
+      "addPoll": "Aggiungi sondaggio",
+      "editPoll": "Modifica sondaggio",
+      "deletePoll": "Elimina sondaggio",
+      "options": "Opzioni",
+      "option": "Opzione",
+      "addOption": "Aggiungi opzione",
+      "optionsHint": "Da 2 a 12 opzioni.",
+      "multiple": "Consenti più risposte",
+      "kind": "Sondaggio",
+      "kindMultiple": "Più risposte possibili",
+      "flowHint": "Invii i sondaggi con la scheda Flow \"Invia un sondaggio salvato\".",
+      "testHint": "Invia il contenuto attuale, anche se non è salvato."
+    },
+    "checklistMenu": {
+      "checklists": "Checklist",
+      "addChecklist": "Aggiungi checklist",
+      "editChecklist": "Modifica checklist",
+      "deleteChecklist": "Elimina checklist",
+      "title": "Titolo",
+      "tasks": "Attività",
+      "task": "Attività",
+      "addTask": "Aggiungi attività",
+      "tasksHint": "Da 1 a 30 attività.",
+      "kind": "Checklist",
+      "done": "0 di __count__ completate",
+      "account": "Account Business",
+      "flowHint": "Invii le checklist con la scheda Flow \"Invia una checklist salvata\". Richiedono un account Business.",
+      "testHint": "Funziona solo nelle chat con un messaggio recente. Il mittente è il tuo account Business."
+    },
     "status": {
       "chats": "Chat",
       "state": {

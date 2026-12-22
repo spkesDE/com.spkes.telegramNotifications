@@ -138,6 +138,37 @@
       "testSent": "Enviado",
       "testHint": "Los botones del mensaje de prueba no inician Flows."
     },
+    "pollMenu": {
+      "polls": "Encuestas",
+      "addPoll": "Añadir encuesta",
+      "editPoll": "Editar encuesta",
+      "deletePoll": "Eliminar encuesta",
+      "options": "Opciones",
+      "option": "Opción",
+      "addOption": "Añadir opción",
+      "optionsHint": "De 2 a 12 opciones.",
+      "multiple": "Permitir varias respuestas",
+      "kind": "Encuesta",
+      "kindMultiple": "Varias respuestas posibles",
+      "flowHint": "Las encuestas se envían con la tarjeta de Flow «Send a saved poll».",
+      "testHint": "Envía el contenido actual, aunque no esté guardado."
+    },
+    "checklistMenu": {
+      "checklists": "Listas de tareas",
+      "addChecklist": "Añadir lista",
+      "editChecklist": "Editar lista",
+      "deleteChecklist": "Eliminar lista",
+      "title": "Título",
+      "tasks": "Tareas",
+      "task": "Tarea",
+      "addTask": "Añadir tarea",
+      "tasksHint": "De 1 a 30 tareas.",
+      "kind": "Lista de tareas",
+      "done": "0 de __count__ completadas",
+      "account": "Cuenta Business",
+      "flowHint": "Las listas se envían con la tarjeta de Flow «Send a saved checklist». Necesitan una cuenta Business.",
+      "testHint": "Solo funciona en chats con un mensaje reciente. El remitente es tu cuenta Business."
+    },
     "status": {
       "chats": "Chats",
       "state": {

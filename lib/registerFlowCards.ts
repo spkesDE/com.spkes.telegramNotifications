@@ -63,8 +63,14 @@ export function registerFlowCards(app: TelegramNotifications) {
   new SendQuestion(app, flow.getActionCard('send-a-question-with-optionals'));
   new SetReaction(app, flow.getActionCard('set-reaction'));
   new SendPoll(app, flow.getActionCard('send-poll'));
+  const savedPollCard = flow.getActionCard('send-saved-poll');
+  new SendPoll(app, savedPollCard);
+  SendPoll.addTemplateArgument(app, savedPollCard);
   new StopPoll(app, flow.getActionCard('stop-poll'));
   new SendChecklist(app, flow.getActionCard('send-checklist'));
+  const savedChecklistCard = flow.getActionCard('send-saved-checklist');
+  new SendChecklist(app, savedChecklistCard);
+  SendChecklist.addTemplateArgument(app, savedChecklistCard);
   new AskQuestion(app, flow.getActionCard('ask-question'));
   new EditById(app, flow.getActionCard('edit-message-with-id-and-chatId'));
   new EditByCustomId(app, flow.getActionCard('edit-message-with-custom-id'));

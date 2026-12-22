@@ -37,7 +37,8 @@ async function readFile(file) {
 function createArguments(id) {
   const values = {
     message: 'Text', title: 'T', tasks: 'A', question: {id: 'q'}, options: 'A;B', url: `${baseUrl}/ok`, imageUrl: undefined,
-    latitude: '1.5', longitude: '2.5', location: '1.5, 2.5', user, account: {id: 7}, seconds: 1, id: 5, chatId: 7, emoji: '👍'
+    latitude: '1.5', longitude: '2.5', location: '1.5, 2.5', user, account: {id: 7}, seconds: 1, id: 5, chatId: 7, emoji: '👍',
+    poll: {id: 'p'}, checklist: {id: 'c'}
   };
   const args = Object.fromEntries((cards.actions[id].args ?? []).map(({name}) => [name, values[name]]));
   if (id === 'send-poll') args.question = 'Question?';
@@ -52,7 +53,9 @@ test('each action card shows an error if the bot does not run', async () => {
     questionList: [{UUID: 'q', question: 'Q', buttons: ['a']}],
     customIdMessages: [{message_id: 1, chat_id: 7, customId: 5}],
     polls: [{pollId: 'p', chatId: 7, messageId: 1, question: 'Q', options: ['A', 'B'], customId: 5}],
-    businessConnections: [{id: 'c', userId: 7, name: 'Julian'}]
+    businessConnections: [{id: 'c', userId: 7, name: 'Julian'}],
+    pollTemplates: [{UUID: 'p', question: 'Q', options: ['A', 'B'], multiple: false, disable_notification: false}],
+    checklistTemplates: [{UUID: 'c', title: 'T', tasks: ['A'], disable_notification: false}]
   });
   for (const id of Object.keys(cards.actions)) {
     await assert.rejects(run[id](createArguments(id)), /bot is not running/, id);

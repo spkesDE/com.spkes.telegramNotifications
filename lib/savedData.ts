@@ -9,6 +9,10 @@ const MAX_POLLS = 50;
 
 type Poll = { pollId: string; chatId: number; messageId: number; question: string; options: string[]; customId: string; };
 
+export type PollTemplate = { UUID: string; question: string; options: string[]; multiple: boolean; disable_notification: boolean; };
+
+export type ChecklistTemplate = { UUID: string; title: string; tasks: string[]; disable_notification: boolean; };
+
 type BusinessConnection = { id: string; userId: number; name: string; };
 
 type CustomIdMessage = { message_id: number; chat_id: number; customId: string; };
@@ -18,7 +22,11 @@ export default class SavedData {
   chats: Chat[] = [];
   questions: Question[] = defaultQuestions;
   customIdMessages: CustomIdMessage[] = [];
+  /** Sent polls. */
   polls: Poll[] = [];
+  /** Polls and checklists from the settings page. */
+  pollTemplates: PollTemplate[] = [];
+  checklistTemplates: ChecklistTemplate[] = [];
   businessConnections: BusinessConnection[] = [];
 
   private readonly loaders: Record<string, () => void> = {
@@ -26,6 +34,8 @@ export default class SavedData {
     questionList: () => this.questions = this.read<Question>('questionList') ?? this.questions,
     customIdMessages: () => this.customIdMessages = this.read<CustomIdMessage>('customIdMessages') ?? [],
     polls: () => this.polls = this.read<Poll>('polls') ?? [],
+    pollTemplates: () => this.pollTemplates = this.read<PollTemplate>('pollTemplates') ?? [],
+    checklistTemplates: () => this.checklistTemplates = this.read<ChecklistTemplate>('checklistTemplates') ?? [],
     businessConnections: () => this.businessConnections = this.read<BusinessConnection>('businessConnections') ?? [],
   };
 

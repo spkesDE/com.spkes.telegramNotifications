@@ -17,7 +17,8 @@ defineProps<{
 
 // The token and the password are secret, so do not add them here.
 const RAW_DATA_KEYS = [
-  "bot-running", "chats", "questionList", "customIdMessages", "polls", "businessConnections", "use-password",
+  "bot-running", "chats", "questionList", "pollTemplates", "checklistTemplates", "customIdMessages", "polls",
+  "businessConnections", "use-password",
   "useBll", "markdown", "disableWebPagePreview", "privacyCommand", "autoAddChats", "autoAddGroups", "autoAddChannels"
 ];
 
@@ -27,7 +28,10 @@ async function resetPassword() {
 }
 
 async function resetEverything() {
-  for (const key of ["chats", "questionList", "logEntries", "customIdMessages", "polls", "businessConnections"]) {
+  for (const key of [
+    "chats", "questionList", "pollTemplates", "checklistTemplates", "logEntries", "customIdMessages", "polls",
+    "businessConnections"
+  ]) {
     await Homey.set(key, []);
   }
   // These values are the copy for a downgrade to 2.X.

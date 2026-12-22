@@ -138,6 +138,37 @@
       "testSent": "Verstuurd",
       "testHint": "De knoppen van het testbericht starten geen Flows."
     },
+    "pollMenu": {
+      "polls": "Peilingen",
+      "addPoll": "Peiling toevoegen",
+      "editPoll": "Peiling bewerken",
+      "deletePoll": "Peiling verwijderen",
+      "options": "Opties",
+      "option": "Optie",
+      "addOption": "Optie toevoegen",
+      "optionsHint": "2 tot 12 opties.",
+      "multiple": "Meerdere antwoorden toestaan",
+      "kind": "Peiling",
+      "kindMultiple": "Meerdere antwoorden mogelijk",
+      "flowHint": "Je verstuurt peilingen met de Flow-kaart \"Verstuur een opgeslagen peiling\".",
+      "testHint": "Verstuurt de huidige inhoud, ook als die niet is opgeslagen."
+    },
+    "checklistMenu": {
+      "checklists": "Checklists",
+      "addChecklist": "Checklist toevoegen",
+      "editChecklist": "Checklist bewerken",
+      "deleteChecklist": "Checklist verwijderen",
+      "title": "Titel",
+      "tasks": "Taken",
+      "task": "Taak",
+      "addTask": "Taak toevoegen",
+      "tasksHint": "1 tot 30 taken.",
+      "kind": "Checklist",
+      "done": "0 van __count__ klaar",
+      "account": "Business-account",
+      "flowHint": "Je verstuurt checklists met de Flow-kaart \"Verstuur een opgeslagen checklist\". Ze vereisen een Business-account.",
+      "testHint": "Werkt alleen in chats met een recent bericht. Je Business-account is de afzender."
+    },
     "status": {
       "chats": "Chats",
       "state": {
