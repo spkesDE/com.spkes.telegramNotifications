@@ -122,7 +122,7 @@
       "answerPlaceholder": "Введите ответ...",
       "btnPerRow": "Кнопок в строке",
       "checkMark": "Значок ✓",
-      "checkMarkTooltip": "Временно заменять текст кнопки значком ✓."
+      "checkMarkTooltip": "Временно заменять текст кнопки значком ✓.",
       "deleteQuestion": "Удалить вопрос",
       "disableNotifications": "Отключить уведомления",
       "editQuestion": "Редактировать вопрос",
