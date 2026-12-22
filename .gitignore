@@ -4,3 +4,4 @@
 /telegram-settings-vue/node_modules/
 /telegram-settings-vue/build/
 /telegram-settings-vue/.env
+/.test-build/

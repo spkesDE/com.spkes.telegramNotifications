@@ -4,13 +4,17 @@
   "main": "app.ts",
   "scripts": {
     "build": "tsc",
-    "lint": "eslint --ext .js,.ts --ignore-path .gitignore ."
+    "lint": "eslint .",
+    "test": "tsc --outDir .test-build && node --test --test-force-exit \"test/*.test.js\""
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@tsconfig/node12": "^12.1.9",
     "@types/homey": "npm:homey-apps-sdk-v3-types@^1.8.4",
     "@types/node": "^26.6.12",
-    "typescript": "^6.0.3"
+    "eslint": "^10.17.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0"
   },
   "dependencies": {
     "@grammyjs/transformer-throttler": "^1.2.1",

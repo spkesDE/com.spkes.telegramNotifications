@@ -1,1 +1,5 @@
 telegram-settings/*
+telegram-settings-vue/*
+test/*
+.test-build/*
+eslint.config.mjs
