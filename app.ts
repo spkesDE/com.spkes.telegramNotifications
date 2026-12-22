@@ -96,7 +96,8 @@ export class TelegramNotifications extends HomeyApp {
 
       this.loadSettings();
       await this.startBot();
-      await this.startBll();
+      // Not awaited: BLL can take up to two minutes to become ready.
+      void this.startBll();
     }
 
     private async restartBot() {
