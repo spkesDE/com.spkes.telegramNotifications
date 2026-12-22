@@ -21,25 +21,20 @@
       "contributors": "Ta aplikacja nie byłaby taka sama bez tych wspaniałych ludzi",
       "dev": "__name__ (Deweloper dla __app__)",
       "joinTelegram": "Dołącz do grupy społeczności na Telegramie!",
-      "title": "O aplikacji",
       "translator": "__name__ (Tłumaczenie dla __lang__)",
       "using": "Ta aplikacja korzysta z następujących wspaniałych narzędzi i języków"
     },
     "botSettings": {
-      "botSettings": "Ustawienia Bota",
       "botToken": "Token Bota",
       "botTokenPlaceholder": "Wprowadź swój token tutaj!",
-      "disableWebPagePreview": "Wyłącza podgląd linków dla linków",
       "markdown": {
         "html": "HTML",
         "markdownV2": "MarkdownV2",
         "none": "Brak"
       },
-      "miscSettings": "Różne ustawienia",
       "password": "Hasło",
       "passwordHint": "Aby zarejestrować użytkownika/czat, wyślij teraz /start [TwojeHasło] do bota przez Telegram",
       "passwordPlaceholder": "Wprowadź swoje hasło tutaj!",
-      "saveChanges": "Zapisz zmiany",
       "setup": {
         "step1": "Skonfiguruj swojego własnego bota na Telegramie. Jest to całkowicie bezpieczne i prywatne, ponieważ tylko ty możesz uzyskać dostęp do archiwum wiadomości. Wyszukaj @Botfather na Telegramie i wybierz bota @Botfather.",
         "step2": "Kliknij przycisk \"Start\", aby aktywować bota @BotFather lub wpisz /newbot.",
@@ -50,8 +45,6 @@
         "step4-1": "Każdy użytkownik musi również wysłać komendę /start do bota. Możesz udostępnić bota przez profil lub wyszukiwanie na Telegramie, tak jak zrobiłeś to z @Botfather.",
         "title": "Jak skonfigurować bota"
       },
-      "useBll": "Włącz obsługę biblioteki Better Logic Library",
-      "useMarkdown": "Użyj Markdown",
       "usePassword": "Użyj hasła",
       "privacyCommand": "Komenda Prywatności (/privacy)",
       "privacyCommandHint": "Komenda Prywatności jest wymagana zgodnie z Warunkami Usługi Telegram Bot. Ta komenda jest tworzona automatycznie i nie może być zmieniana. Zaleca się aktywowanie tej komendy, aby zapobiec zablokowaniu bota przez Telegram.",
@@ -60,7 +53,14 @@
       "autoAddHint": "Automatycznie rejestruj kanały, grupy i czaty prywatne po dodaniu bota.",
       "autoAddChats": "Czaty",
       "autoAddGroups": "Grupy",
-      "autoAddChannels": "Kanały"
+      "autoAddChannels": "Kanały",
+      "access": "Kto może używać bota?",
+      "bllHint": "Obliczaj wyrażenia w tekstach",
+      "connection": "Połączenie",
+      "formatting": "Formatowanie",
+      "linkPreview": "Pokazuj podgląd linków",
+      "messages": "Wiadomości",
+      "tokenHint": "Token otrzymasz od @BotFather."
     },
     "chatGTPSettings": {
       "apiKey": "Klucz API",
@@ -69,24 +69,14 @@
       "useGtp": "Użyj Chat GTP"
     },
     "debugMenu": {
-      "debugMenu": "Menu Debugowania",
-      "disableWebPagePreview": "Wyłącz podgląd strony internetowej",
       "fuckedUpMenu": "Zepsułem to, człowieku! - Menu",
       "fuckedUpWarning": "Czy na pewno chcesz wykonać akcję __action__? Ta operacja nie może zostać cofnięta!",
-      "logs": "Logi",
-      "markdown": "Markdown",
-      "password": "Hasło",
-      "questions": "Pytania",
       "resetEverything": "Zresetuj wszystko",
       "resetLogs": "Zresetuj logi",
       "resetPassword": "Zresetuj hasło",
       "resetQuestions": "Zresetuj pytania",
       "resetUsers": "Zresetuj użytkowników",
-      "status": "Status",
-      "token": "Token",
-      "useBll": "Użyj Better Logic Library",
-      "usePassword": "Użyj hasła",
-      "users": "Użytkownicy"
+      "rawData": "Surowe dane"
     },
     "logMenu": {
       "copy": "Kopiuj",
@@ -98,23 +88,25 @@
       "showInfoLogs": "Pokaż logi informacji"
     },
     "mainMenu": {
-      "about": "O aplikacji",
-      "debugMenu": "Menu Debugowania",
-      "logs": "Logi aplikacji",
-      "questions": "Pytania",
-      "settings": "Ustawienia Bota",
-      "topics": "Tematy",
-      "users": "Użytkownicy/Czaty Grupowe"
+      "bot": "Bot i dostęp",
+      "botSub": "Token, hasło, Business",
+      "chats": "Czaty i tematy",
+      "count": "Liczba: __count__",
+      "diagnosis": "Diagnostyka",
+      "diagnosisSub": "Dziennik i resetowanie",
+      "help": "Pomoc i informacje",
+      "helpSub": "Konfiguracja, społeczność, autorzy"
     },
     "misc": {
       "back": "Wróć",
-      "edit": "Edytuj",
       "empty": "Puste",
       "loading": "Ładowanie",
       "no": "Nie",
       "soon": "Wkrótce",
-      "warning": "Ostrzeżenie",
-      "yes": "Tak"
+      "yes": "Tak",
+      "confirmDelete": "Usunąć \"__name__\"? Tej operacji nie można cofnąć!",
+      "delete": "Usuń",
+      "save": "Zapisz"
     },
     "questionMenu": {
       "addAnswer": "Dodaj odpowiedź",
@@ -129,34 +121,48 @@
       "keepButton": "Zachowaj przycisk",
       "question": "Pytanie",
       "questionPlaceholder": "Wprowadź pytanie...",
-      "questionPopup": "Czy na pewno chcesz usunąć to pytanie? Ta operacja nie może zostać cofnięta!",
       "questions": "Pytania",
-      "saveQuestion": "Zapisz pytanie",
-      "showAsGrid": "Pokaż odpowiedzi jako siatkę"
+      "behavior": "Zachowanie",
+      "buttons": "Przyciski",
+      "color": "Wybierz kolor",
+      "colorHint": "Dotknij palety, aby zmienić kolor.",
+      "colors": {
+        "default": "Domyślny",
+        "blue": "Niebieski",
+        "green": "Zielony",
+        "red": "Czerwony"
+      },
+      "flowHint": "Pytania wysyłasz kartą Flow.",
+      "preview": "Podgląd w Telegramie"
     },
     "status": {
-      "bot": "Bot",
       "chats": "Czaty",
-      "errors": "Błędy",
-      "logSize": "Rozmiar dziennika: __value__ (maksymalnie: 100)",
-      "questions": "Pytania",
       "state": {
         "off": "Wyłączony",
-        "on": "Włączony",
-        "unknown": "Nieznany"
-      }
+        "on": "Włączony"
+      },
+      "connected": "Bot połączony",
+      "disconnected": "Bot niepołączony",
+      "errorsInLog": "Błędy w dzienniku: __count__"
     },
     "topicsMenu": {
       "topicsMenu": "Tematy"
     },
     "userMenu": {
       "group": "Grupa",
-      "legend": "Legenda",
       "supergroup": "Supergrupa",
       "channel": "Kanał",
       "unknown": "Nieznany",
-      "user": "Użytkownik",
-      "users": "Użytkownicy"
+      "user": "Użytkownik"
+    },
+    "business": {
+      "connected": "Połączono",
+      "hint": "Potrzebne tylko do list zadań",
+      "howTo": "Jak to zrobić",
+      "notConnected": "Nie połączono",
+      "step1": "Zarejestruj swój czat prywatny: wyślij /start do bota.",
+      "step2": "Otwórz @BotFather, wybierz bota i włącz Secretary Mode.",
+      "step3": "Połącz bota ze swoim kontem w ustawieniach Telegrama."
     }
   },
   "topics": {

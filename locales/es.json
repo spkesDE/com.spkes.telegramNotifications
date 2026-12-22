@@ -21,25 +21,20 @@
       "contributors": "Esta aplicación no sería lo mismo sin estas personas increíbles",
       "dev": "__name__ (Desarrollador de __app__)",
       "joinTelegram": "¡Únete al grupo comunitario de Telegram!",
-      "title": "Acerca de",
       "translator": "__name__ (Traducción para __lang__)",
       "using": "Esta aplicación utiliza las siguientes herramientas e idiomas increíbles"
     },
     "botSettings": {
-      "botSettings": "Configuración del Bot",
       "botToken": "Token del Bot",
       "botTokenPlaceholder": "Ingresa tu token aquí",
-      "disableWebPagePreview": "Deshabilita las vistas previas de enlaces para enlaces",
       "markdown": {
         "html": "HTML",
         "markdownV2": "MarkdownV2",
         "none": "Ninguno"
       },
-      "miscSettings": "Configuraciones Varias",
       "password": "Contraseña",
       "passwordHint": "Para registrar un usuario/chat, envía ahora /start [TuContraseña] al bot a través de Telegram",
       "passwordPlaceholder": "Ingresa tu contraseña aquí",
-      "saveChanges": "Guardar cambios",
       "setup": {
         "step1": "Configura tu propio bot de Telegram. Esto es completamente seguro y privado, ya que solo tú puedes acceder al archivo de mensajes. Busca a @Botfather en Telegram y selecciona el bot @Botfather.",
         "step2": "Haz clic en \"Start\" para activar el bot @BotFather, o escribe /newbot.",
@@ -50,8 +45,6 @@
         "step4-1": "Cada usuario también debe enviar el comando /start al bot. Puedes compartir el bot a través del perfil o la búsqueda en Telegram, tal como lo hiciste con @Botfather.",
         "title": "Cómo configurar el bot"
       },
-      "useBll": "Activar soporte para Better Logic Library",
-      "useMarkdown": "Usar Markdown",
       "usePassword": "Usar contraseña",
       "privacyCommand": "Comando de Privacidad (/privacy)",
       "privacyCommandHint": "El Comando de Privacidad es obligatorio según los Términos de Servicio de Telegram Bot. Este comando se crea automáticamente y no se puede cambiar. Se recomienda activar este comando para evitar que el bot sea bloqueado por Telegram.",
@@ -60,7 +53,14 @@
       "autoAddHint": "Registrar automáticamente canales, grupos y chats privados cuando se agregue el bot.",
       "autoAddChats": "Chats",
       "autoAddGroups": "Grupos",
-      "autoAddChannels": "Canales"
+      "autoAddChannels": "Canales",
+      "access": "¿Quién puede usar el bot?",
+      "bllHint": "Evaluar expresiones en los textos",
+      "connection": "Conexión",
+      "formatting": "Formato",
+      "linkPreview": "Mostrar vistas previas de enlaces",
+      "messages": "Mensajes",
+      "tokenHint": "Obtienes el token de @BotFather."
     },
     "chatGTPSettings": {
       "apiKey": "Clave API",
@@ -69,24 +69,14 @@
       "useGtp": "Usar Chat GTP"
     },
     "debugMenu": {
-      "debugMenu": "Menú de Depuración",
-      "disableWebPagePreview": "Desactivar vista previa de página we",
       "fuckedUpMenu": "¡Me lo he cargado, tío! - Menú",
       "fuckedUpWarning": "¿Estás seguro de que deseas realizar la acción __action__? ¡Esta acción no se puede deshacer!",
-      "logs": "Registros",
-      "markdown": "Markdown",
-      "password": "Contraseña",
-      "questions": "Preguntas",
       "resetEverything": "Restablecer todo",
       "resetLogs": "Restablecer registros",
       "resetPassword": "Restablecer contraseña",
       "resetQuestions": "Restablecer preguntas",
       "resetUsers": "Restablecer usuarios",
-      "status": "Estado",
-      "token": "Token",
-      "useBll": "Usar Better Logic Library",
-      "usePassword": "Usar contraseña",
-      "users": "Usuarios"
+      "rawData": "Datos sin procesar"
     },
     "logMenu": {
       "copy": "Copiar",
@@ -98,23 +88,25 @@
       "showInfoLogs": "Mostrar registros de información"
     },
     "mainMenu": {
-      "about": "Acerca de",
-      "debugMenu": "Menú de Depuración",
-      "logs": "Registros de la aplicación",
-      "questions": "Preguntas",
-      "settings": "Configuración del Bot",
-      "topics": "Temas",
-      "users": "Usuarios/Chats de Grupo"
+      "bot": "Bot y acceso",
+      "botSub": "Token, contraseña, Business",
+      "chats": "Chats y temas",
+      "count": "Cantidad: __count__",
+      "diagnosis": "Diagnóstico",
+      "diagnosisSub": "Registro y restablecimiento",
+      "help": "Ayuda e información",
+      "helpSub": "Configuración, comunidad, colaboradores"
     },
     "misc": {
       "back": "Atrás",
-      "edit": "Editar",
       "empty": "Vacío",
       "loading": "Cargando",
       "no": "No",
       "soon": "Próximamente",
-      "warning": "Advertencia",
-      "yes": "Sí"
+      "yes": "Sí",
+      "confirmDelete": "¿Eliminar \"__name__\"? ¡Esta acción no se puede deshacer!",
+      "delete": "Eliminar",
+      "save": "Guardar"
     },
     "questionMenu": {
       "addAnswer": "Agregar respuesta",
@@ -129,34 +121,48 @@
       "keepButton": "Mantener botón",
       "question": "Pregunta",
       "questionPlaceholder": "Ingresa una pregunta...",
-      "questionPopup": "¿Estás seguro de que deseas eliminar esta pregunta? ¡Esta acción no se puede deshacer!",
       "questions": "Preguntas",
-      "saveQuestion": "Guardar pregunta",
-      "showAsGrid": "Mostrar respuestas como cuadrícula"
+      "behavior": "Comportamiento",
+      "buttons": "Botones",
+      "color": "Elegir un color",
+      "colorHint": "Toca la paleta para cambiar el color.",
+      "colors": {
+        "default": "Normal",
+        "blue": "Azul",
+        "green": "Verde",
+        "red": "Rojo"
+      },
+      "flowHint": "Envías las preguntas con una tarjeta de Flow.",
+      "preview": "Vista previa en Telegram"
     },
     "status": {
-      "bot": "Bot",
       "chats": "Chats",
-      "errors": "Errores",
-      "logSize": "Tamaño del registro: __value__ (máximo: 100)",
-      "questions": "Preguntas",
       "state": {
         "off": "Apagado",
-        "on": "Encendido",
-        "unknown": "Desconocido"
-      }
+        "on": "Encendido"
+      },
+      "connected": "Bot conectado",
+      "disconnected": "Bot no conectado",
+      "errorsInLog": "Errores en el registro: __count__"
     },
     "topicsMenu": {
       "topicsMenu": "Temas"
     },
     "userMenu": {
       "group": "Grupo",
-      "legend": "Leyenda",
       "supergroup": "Supergrupo",
       "channel": "Canal",
       "unknown": "Desconocido",
-      "user": "Usuario",
-      "users": "Usuarios"
+      "user": "Usuario"
+    },
+    "business": {
+      "connected": "Conectado",
+      "hint": "Solo necesario para listas de tareas",
+      "howTo": "Cómo funciona",
+      "notConnected": "No conectado",
+      "step1": "Registra tu chat privado: envía /start a tu bot.",
+      "step2": "Abre @BotFather, elige tu bot y activa Secretary Mode.",
+      "step3": "Conecta el bot a tu cuenta en los ajustes de Telegram."
     }
   },
   "topics": {

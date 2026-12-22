@@ -6,7 +6,7 @@ import Utils from '../../utils';
 export default class HandleQuestions {
   constructor(app: TelegramNotifications) {
     app.homey.settings.on('set', (key) => {
-      if (key == 'questions') {
+      if (key == 'questionList') {
         app.loadQuestions();
       }
     });

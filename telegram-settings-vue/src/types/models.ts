@@ -16,12 +16,22 @@ export interface LogEntry {
   date: string
 }
 
+/** An empty string is the default color. */
+export type ButtonStyle = "" | "primary" | "success" | "danger";
+
 export interface QuestionModel {
   question: string
   UUID: string
   buttons: string[]
+  buttonStyles?: ButtonStyle[]
   keepButtons: boolean
   checkmark: boolean
   disable_notification: boolean
   columns: number
+}
+
+export interface BusinessConnection {
+  id: string
+  userId: number
+  name: string
 }

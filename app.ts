@@ -85,14 +85,14 @@ export class TelegramNotifications extends HomeyApp {
       this.migrateSettings();
       this.token = await this.homey.settings.get('bot-token');
       this.homey.settings.on('set', key => {
-        if (key !== 'logs') {
+        if (key !== 'logEntries') {
           this.debug('Updated Settings for ' + key);
         }
         if (key === 'bot-token') {
           this.token = this.homey.settings.get('bot-token');
           void this.restartBot();
         }
-        if (key === 'users') {
+        if (key === 'chats') {
           this.loadUsers();
         }
         if (key === 'customIdMessages') {
@@ -176,6 +176,7 @@ export class TelegramNotifications extends HomeyApp {
 
       try {
         await this.bot.init();
+        this.homey.settings.set('bot-username', this.bot.botInfo.username);
         this.log('Telegram Notifications app is initialized.');
         await this.registerCommands();
         this.debug('Debug => Total-Users ' + this.chats.length + ', Question-Size: ' + this.questions.length +
@@ -301,16 +302,16 @@ export class TelegramNotifications extends HomeyApp {
       const newMessage = {
         date: new Date().toLocaleString('en-GB'), type: type, message
       };
-      const savedHistory = Utils.parseArraySetting<unknown>(this.homey.settings.get('logs')) ?? [];
+      const savedHistory = Utils.parseArraySetting<unknown>(this.homey.settings.get('logEntries')) ?? [];
       if (savedHistory.length >= 100) {
         savedHistory.pop();
       }
       savedHistory.unshift(newMessage);
-      this.homey.settings.set('logs', savedHistory);
+      this.homey.settings.set('logEntries', savedHistory);
     }
 
     private getLogSize(): number {
-      return Utils.parseArraySetting(this.homey.settings.get('logs'))?.length ?? 0;
+      return Utils.parseArraySetting(this.homey.settings.get('logEntries'))?.length ?? 0;
     }
 
     //endregion
@@ -326,7 +327,7 @@ export class TelegramNotifications extends HomeyApp {
 
     public saveChats() {
         this.debug('Saving chats..');
-        this.homey.settings.set('users', this.chats);
+        this.homey.settings.set('chats', this.chats);
     }
 
     public isRegisteredChat(chatId: number): boolean {
@@ -375,19 +376,19 @@ export class TelegramNotifications extends HomeyApp {
 
     loadQuestions(onStart = false) {
       this.debug('Loading Questions..');
-      const stored = this.homey.settings.get('questions');
+      const stored = this.homey.settings.get('questionList');
       if (stored === null || stored === undefined) {
         return;
       }
       const questions = Utils.parseArraySetting<Question>(stored);
       if (questions === null) {
-        this.error('Setting "questions" is invalid and was ignored.');
+        this.error('Setting "questionList" is invalid and was ignored.');
         return;
       }
       this.questions = questions;
       if (this.questions.length === 0 && onStart) {
         this.questions = defaultQuestions;
-        this.homey.settings.set('questions', this.questions);
+        this.homey.settings.set('questionList', this.questions);
       }
     }
 
@@ -395,19 +396,24 @@ export class TelegramNotifications extends HomeyApp {
       return this.questions.find((q) => q.UUID === questionId);
     }
 
-    /** Converts arrays that older versions stored as JSON strings. Invalid values stay unchanged. */
+    /** Copies the 2.X arrays to their new keys once. The old values stay unchanged, so a downgrade is possible. */
     private migrateSettings() {
-      for (const key of ['questions', 'users', 'logs']) {
-        const stored = this.homey.settings.get(key);
-        if (typeof stored !== 'string') {
+      for (const [oldKey, newKey] of [['users', 'chats'], ['questions', 'questionList'], ['logs', 'logEntries']]) {
+        const oldValue = this.homey.settings.get(oldKey) ?? null;
+        if (oldValue === null || (this.homey.settings.get(newKey) ?? null) !== null) {
           continue;
         }
-        // Very old versions stored the chat ID as userId.
-        const json = key === 'users' ? stored.replace(/"userId":/g, '"chatId":') : stored;
-        const migrated = Utils.parseArraySetting(json);
-        if (migrated !== null) {
-          this.homey.settings.set(key, migrated);
+        let json = typeof oldValue === 'string' ? oldValue : JSON.stringify(oldValue);
+        if (oldKey === 'users') {
+          // Very old versions stored the chat ID as userId.
+          json = json.replace(/"userId":/g, '"chatId":');
         }
+        const migrated = Utils.parseArraySetting(json);
+        if (migrated === null) {
+          this.error(`Setting "${oldKey}" is invalid and was not migrated.`);
+          continue;
+        }
+        this.homey.settings.set(newKey, migrated);
       }
     }
 
@@ -459,13 +465,13 @@ export class TelegramNotifications extends HomeyApp {
 
     private loadUsers() {
       this.debug('Loading Users..');
-      const stored = this.homey.settings.get('users');
+      const stored = this.homey.settings.get('chats');
       if (stored === null || stored === undefined) {
         return;
       }
       const chats = Utils.parseArraySetting<Chat>(stored);
       if (chats === null) {
-        this.error('Setting "users" is invalid and was ignored.');
+        this.error('Setting "chats" is invalid and was ignored.');
         return;
       }
       this.chats = chats;

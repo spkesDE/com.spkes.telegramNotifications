@@ -1,15 +1,9 @@
 export enum Views {
+  Loading,
   MainMenu,
   Settings,
   Questions,
-  QuestionsAdd,
-  QuestionsEdit,
-  QuestionsOverview,
-  Users,
-  Logs,
-  Loading,
-  Debug,
-  Topics,
-  About,
-  ChatGTP
+  Chats,
+  Diagnosis,
+  Help
 }
