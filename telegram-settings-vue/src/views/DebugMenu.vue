@@ -90,8 +90,8 @@ async function handleResetAction() {
       state.logs = [];
       break;
     case ResetAction.ResetPassword:
-      await Homey.set("password", false);
-      await Homey.set("use-password", "");
+      await Homey.unset("password");
+      await Homey.set("use-password", false);
       state.password = "";
       state.usePassword = false;
       break;
@@ -99,10 +99,10 @@ async function handleResetAction() {
       await Homey.set("users", []);
       await Homey.set("questions", []);
       await Homey.set("logs", []);
-      await Homey.set("password", false);
-      await Homey.set("use-password", "");
+      await Homey.unset("password");
+      await Homey.set("use-password", false);
       await Homey.set("markdown", "none");
-      await Homey.set("token", "");
+      await Homey.set("bot-token", "");
       state.users = [];
       state.questions = [];
       state.logs = [];
