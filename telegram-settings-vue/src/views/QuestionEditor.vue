@@ -110,6 +110,7 @@ async function sendTest() {
       <div class="row">
         <SelectField
           v-model="testChatId"
+          class="grow"
           :label="Homey.__('settings.status.chats')"
           :options="chatOptions"
           @update:model-value="testState = 'ready'"

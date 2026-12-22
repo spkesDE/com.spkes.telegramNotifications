@@ -195,6 +195,10 @@
   text-align: left;
 }
 
+.selectField.grow span {
+  flex: 1;
+}
+
 .selectField span {
   min-width: 0;
   overflow: hidden;
@@ -206,13 +210,24 @@
   font-size: 12px;
 }
 
+.optionsBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+}
+
 .options {
-  width: 100%;
-  max-width: 360px;
-  max-height: calc(100vh - 160px);
+  position: fixed;
+  max-width: calc(100vw - 32px);
+  max-height: 50vh;
   overflow-y: auto;
-  border-radius: 14px;
+  border: 1px solid #c4c5c8;
+  border-radius: 10px;
   background: var(--white);
+}
+
+.options .row {
+  min-height: 44px;
 }
 
 .options .row + .row {
@@ -552,13 +567,15 @@ summary {
   align-items: flex-start;
   justify-content: center;
   padding: 80px 16px 0;
-  background: rgba(0, 0, 0, .5);
+  /* Homey inverts all colors in dark mode, so black would become a bright veil. */
+  background: color-mix(in srgb, var(--background-color) 80%, transparent);
 }
 
 .popup {
   width: 100%;
   max-width: 360px;
   padding: 20px;
+  border: 1px solid #c4c5c8;
   border-radius: 14px;
   background: var(--white);
   overflow-wrap: anywhere;
