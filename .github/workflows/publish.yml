@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   publish:
@@ -25,3 +25,13 @@ jobs:
       - name: Show app URL
         run: |
           echo "Manage your app at ${{ steps.publish.outputs.url }}" >> $GITHUB_STEP_SUMMARY
+
+      - name: Tag the release if the tag is missing
+        run: |
+          tag="v$(jq -r .version .homeycompose/app.json)"
+          if [ -z "$(git ls-remote --tags origin "refs/tags/$tag")" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git tag -a "$tag" -m "$tag"
+            git push origin "$tag"
+          fi
