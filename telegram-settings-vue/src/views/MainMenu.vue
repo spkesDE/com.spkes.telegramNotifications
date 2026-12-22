@@ -5,7 +5,7 @@ import MenuItemGroup from "../components/UIComps/MenuItemGroup.vue";
 import Loading from "./Loading.vue";
 import Homey from "../Homey";
 import {Views} from "../statics/views";
-import type {Chat, LogEntry, QuestionModel} from "../types/models";
+import type {Chat, ChecklistModel, LogEntry, PollModel, QuestionModel} from "../types/models";
 import {getJsonSetting} from "../utils/settings";
 
 defineProps<{
@@ -18,6 +18,8 @@ const state = reactive({
   chats: 0,
   topics: 0,
   questions: 0,
+  polls: 0,
+  checklists: 0,
   errors: 0,
   privacyCommand: true,
   gotData: import.meta.env.DEV
@@ -31,6 +33,8 @@ onMounted(async () => {
   state.chats = chats.length;
   state.topics = chats.reduce((sum, chat) => sum + (chat.topics?.length ?? 0), 0);
   state.questions = (await getJsonSetting<QuestionModel[]>("questionList", [])).length;
+  state.polls = (await getJsonSetting<PollModel[]>("pollTemplates", [])).length;
+  state.checklists = (await getJsonSetting<ChecklistModel[]>("checklistTemplates", [])).length;
   state.errors = logs.filter((entry) => entry.type === 1).length;
   state.privacyCommand = (await Homey.get<boolean>("privacyCommand")) ?? false;
   state.gotData = true;
@@ -86,6 +90,20 @@ onMounted(async () => {
         icon="fa-comment-dots"
         color="#0a74d6"
         @click="changeView(Views.Questions)"
+      />
+      <MenuItem
+        :title="Homey.__('settings.pollMenu.polls')"
+        :sub="Homey.__('settings.mainMenu.count', {count: state.polls})"
+        icon="fa-square-poll-vertical"
+        color="#0f7a80"
+        @click="changeView(Views.Polls)"
+      />
+      <MenuItem
+        :title="Homey.__('settings.checklistMenu.checklists')"
+        :sub="Homey.__('settings.mainMenu.count', {count: state.checklists})"
+        icon="fa-list-check"
+        color="#b0336b"
+        @click="changeView(Views.Checklists)"
       />
       <MenuItem
         :title="Homey.__('settings.mainMenu.chats')"

@@ -30,6 +30,21 @@ export interface QuestionModel {
   columns: number
 }
 
+export interface PollModel {
+  UUID: string
+  question: string
+  options: string[]
+  multiple: boolean
+  disable_notification: boolean
+}
+
+export interface ChecklistModel {
+  UUID: string
+  title: string
+  tasks: string[]
+  disable_notification: boolean
+}
+
 export interface BusinessConnection {
   id: string
   userId: number

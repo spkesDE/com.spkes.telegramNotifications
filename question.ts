@@ -1,5 +1,7 @@
 import {TelegramNotifications} from './app';
 import {InlineKeyboard, InputFile} from 'grammy';
+import {Message} from 'grammy/types';
+import {telegramRequest} from './flow/telegramRequest';
 
 type ButtonStyle = 'primary' | 'success' | 'danger';
 
@@ -45,46 +47,27 @@ export default class Question {
         image?: string,
         topic?: number
     }) {
-        let keyboard = this.createKeyboard(q, opts);
-        if (app.bot == null) {
-            throw new Error('Bot has failed to initialize');
-        }
+        const text = opts?.messageOverride ?? q.question;
+        const options = {
+            ...app.createSendOptions({
+                topic: opts?.topic,
+                disableNotification: q.disable_notification ?? false,
+                includeTextFormatting: true
+            }),
+            reply_markup: this.createKeyboard(q, opts)
+        };
+        const message = await telegramRequest<Message>(app, (api) => opts?.image
+            ? api.sendPhoto(userId, new InputFile({url: opts.image}, ""), {caption: text, ...options})
+            : api.sendMessage(userId, text, options), userId);
 
-        try {
-            const response = opts?.image
-                ? await app.bot.api.sendPhoto(userId, new InputFile({url: opts.image}, ""), {
-                    caption: opts?.messageOverride == undefined ? q.question : opts?.messageOverride,
-                    ...app.createSendOptions({
-                        topic: opts?.topic,
-                        disableNotification: q.disable_notification ?? false,
-                        includeTextFormatting: true
-                    }),
-                    reply_markup: keyboard
-                })
-                : await app.bot.api.sendMessage(userId, opts?.messageOverride == undefined ? q.question : opts?.messageOverride, {
-                    ...app.createSendOptions({
-                        topic: opts?.topic,
-                        disableNotification: q.disable_notification ?? false,
-                        includeTextFormatting: true
-                    }),
-                    reply_markup: keyboard
-                });
-
-            if (opts?.customId != undefined && opts?.customId.length < 21) {
-                app.addCustomIdMessage({
-                    message_id: response.message_id,
-                    chat_id: response.chat.id,
-                    customId: opts?.customId
-                })
-            }
-            return response;
-        } catch (e) {
-            if (app.handleTelegramError(e, userId)) {
-                return;
-            }
-            app.error(e);
-            throw e;
+        if (message !== undefined && opts?.customId != undefined && opts.customId.length < 21) {
+            app.data.addCustomIdMessage({
+                message_id: message.message_id,
+                chat_id: message.chat.id,
+                customId: opts.customId
+            });
         }
+        return message;
     }
 
     static getAnswer(q: Question, answerId: number) {

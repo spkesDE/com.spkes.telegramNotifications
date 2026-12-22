@@ -2,6 +2,7 @@ import {FlowCardAction} from 'homey';
 import {QuestionAnswer, TelegramNotifications} from '../../app';
 import Question from '../../question';
 import Utils from '../../utils';
+import {addChatArgument} from '../telegramRequest';
 
 // Homey stops action cards after about 60 seconds.
 const MAX_SECONDS = 50;
@@ -10,7 +11,7 @@ export default class AskQuestion {
   constructor(app: TelegramNotifications, card: FlowCardAction) {
     card.registerRunListener(async (args) => {
       const deadline = Date.now() + Math.min(args.seconds, MAX_SECONDS) * 1000;
-      const question = app.getQuestion(args.question.id);
+      const question = app.data.getQuestion(args.question.id);
       if (question === undefined) {
         throw new Error('Question with UUID ' + args.question.id + ' not found');
       }
@@ -32,11 +33,9 @@ export default class AskQuestion {
         });
       });
     });
+    addChatArgument(app, card);
     card.registerArgumentAutocompleteListener(
-      'user', async (query) => Utils.chatAutocomplete(app.chats, query)
-    );
-    card.registerArgumentAutocompleteListener(
-      'question', async (query) => Utils.questionAutocomplete(app.questions, query)
+      'question', async (query) => Utils.questionAutocomplete(app.data.questions, query)
     );
   }
 }

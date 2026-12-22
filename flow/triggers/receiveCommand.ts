@@ -11,7 +11,7 @@ export default class ReceiveCommand {
     app.botHandlers.on('message:text', (ctx, next) => {
       const match = /^\/(\w+)(?:@(\w+))?(?:\s+(.*))?$/s.exec(ctx.message.text);
       const isForOtherBot = match?.[2] !== undefined && match[2].toLowerCase() !== ctx.me.username?.toLowerCase();
-      if (match && !isForOtherBot && app.isRegisteredChat(ctx.chat.id)) {
+      if (match && !isForOtherBot && app.data.isRegisteredChat(ctx.chat.id)) {
         card.trigger(
           {arguments: match[3]?.trim() ?? '', ...Utils.messageTokens(ctx.message)},
           {command: match[1].toLowerCase()}

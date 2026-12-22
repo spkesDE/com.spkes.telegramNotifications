@@ -5,6 +5,8 @@
     "outDir": ".homeybuild/"
   },
   "exclude": [
+    "test",
+    "eslint.config.mjs",
     "settings",
     "settings-vue",
     "telegram-settings",

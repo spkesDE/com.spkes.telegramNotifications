@@ -138,6 +138,37 @@
       "testSent": "Wysłano",
       "testHint": "Przyciski wiadomości testowej nie uruchamiają Flow."
     },
+    "pollMenu": {
+      "polls": "Ankiety",
+      "addPoll": "Dodaj ankietę",
+      "editPoll": "Edytuj ankietę",
+      "deletePoll": "Usuń ankietę",
+      "options": "Opcje",
+      "option": "Opcja",
+      "addOption": "Dodaj opcję",
+      "optionsHint": "Od 2 do 12 opcji.",
+      "multiple": "Zezwól na wiele odpowiedzi",
+      "kind": "Ankieta",
+      "kindMultiple": "Możliwych wiele odpowiedzi",
+      "flowHint": "Ankiety wysyłasz kartą Flow „Send a saved poll”.",
+      "testHint": "Wysyła bieżącą treść, nawet jeśli nie jest zapisana."
+    },
+    "checklistMenu": {
+      "checklists": "Listy zadań",
+      "addChecklist": "Dodaj listę",
+      "editChecklist": "Edytuj listę",
+      "deleteChecklist": "Usuń listę",
+      "title": "Tytuł",
+      "tasks": "Zadania",
+      "task": "Zadanie",
+      "addTask": "Dodaj zadanie",
+      "tasksHint": "Od 1 do 30 zadań.",
+      "kind": "Lista zadań",
+      "done": "Ukończono 0 z __count__",
+      "account": "Konto Business",
+      "flowHint": "Listy wysyłasz kartą Flow „Send a saved checklist”. Wymagają konta Business.",
+      "testHint": "Działa tylko w czatach z niedawną wiadomością. Nadawcą jest Twoje konto Business."
+    },
     "status": {
       "chats": "Czaty",
       "state": {

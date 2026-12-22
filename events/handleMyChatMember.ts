@@ -42,7 +42,7 @@ export default class HandleMyChatMember {
 
             if (wasOut && isIn) {
                 if (!shouldAutoAdd()) return;
-                const added = app.registerChat(new Chat(chat.id, chat.title ?? chat.first_name ?? 'Unknown', Chat.typeFromTelegram(chat.type)));
+                const added = app.data.registerChat(new Chat(chat.id, chat.title ?? chat.first_name ?? 'Unknown', Chat.typeFromTelegram(chat.type)));
                 if (added) {
                     app.log(`Chat registered via my_chat_member: ${chat.title ?? chat.first_name ?? chat.id} (${chat.type})`);
                 }
@@ -50,7 +50,7 @@ export default class HandleMyChatMember {
             }
 
             if (isOut) {
-                const removed = app.unregisterChat(chat.id);
+                const removed = app.data.unregisterChat(chat.id);
                 if (removed) {
                     app.log(`Chat unregistered via my_chat_member: ${chat.id}`);
                 }
@@ -59,7 +59,7 @@ export default class HandleMyChatMember {
 
             if (newStatus === "administrator") {
                 if (!shouldAutoAdd()) return;
-                const added = app.registerChat(new Chat(chat.id, chat.title ?? chat.first_name ?? 'Unknown', Chat.typeFromTelegram(chat.type)));
+                const added = app.data.registerChat(new Chat(chat.id, chat.title ?? chat.first_name ?? 'Unknown', Chat.typeFromTelegram(chat.type)));
                 if (added) {
                     app.log(`Chat registered via my_chat_member (promoted): ${chat.title ?? chat.first_name ?? chat.id} (${chat.type})`);
                 }

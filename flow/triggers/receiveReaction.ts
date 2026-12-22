@@ -11,10 +11,10 @@ export default class ReceiveReaction {
 
     app.botHandlers.on('message_reaction', (ctx, next) => {
       const {chat, message_id, user, old_reaction, new_reaction} = ctx.messageReaction;
-      if (!app.isRegisteredChat(chat.id)) {
+      if (!app.data.isRegisteredChat(chat.id)) {
         return next();
       }
-      const customId = app.customIdMessages.find(m => m.chat_id === chat.id && m.message_id === message_id)?.customId ?? '';
+      const customId = app.data.customIdMessages.find(m => m.chat_id === chat.id && m.message_id === message_id)?.customId ?? '';
       const oldEmojis = toEmojis(old_reaction);
       for (const emoji of toEmojis(new_reaction).filter(e => !oldEmojis.includes(e))) {
         card.trigger(

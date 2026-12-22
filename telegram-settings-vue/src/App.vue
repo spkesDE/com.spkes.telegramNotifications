@@ -4,6 +4,8 @@ import MainMenu from "./views/MainMenu.vue";
 import SettingsMenu from "./views/SettingsMenu.vue";
 import Loading from "./views/Loading.vue";
 import QuestionMenu from "./views/QuestionMenu.vue";
+import PollMenu from "./views/PollMenu.vue";
+import ChecklistMenu from "./views/ChecklistMenu.vue";
 import ChatMenu from "./views/ChatMenu.vue";
 import DiagnosisMenu from "./views/DiagnosisMenu.vue";
 import HelpMenu from "./views/HelpMenu.vue";
@@ -38,6 +40,14 @@ onMounted(() => {
   />
   <QuestionMenu
     v-else-if="currentView === Views.Questions"
+    :change-view="changeView"
+  />
+  <PollMenu
+    v-else-if="currentView === Views.Polls"
+    :change-view="changeView"
+  />
+  <ChecklistMenu
+    v-else-if="currentView === Views.Checklists"
     :change-view="changeView"
   />
   <ChatMenu

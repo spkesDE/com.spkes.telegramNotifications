@@ -1,30 +1,17 @@
 import {FlowCardAction} from 'homey';
-import {TelegramNotifications} from '../../app';
-import Utils from '../../utils';
 import {BL} from 'betterlogiclibrary';
+import {TelegramNotifications} from '../../app';
+import {addChatArgument, telegramRequest} from '../telegramRequest';
 
 export default class SendMessage {
-  constructor(app: TelegramNotifications, card: FlowCardAction) {
+  constructor(app: TelegramNotifications, card: FlowCardAction, disableNotification?: boolean) {
     card.registerRunListener(async (args) => {
-      if (app.bot != null) {
-        try {
-          await app.bot.api.sendMessage(args.user.id, await BL.decode(args.message),
-            app.createSendOptions({
-              topic: args.user.topic,
-              includeTextFormatting: true
-            })
-          );
-        } catch (err) {
-          if (app.handleTelegramError(err, args.user.id)) {
-            return;
-          }
-          app.error(err);
-          throw err;
-        }
-      }
+      await telegramRequest(app, async (api) => api.sendMessage(
+        args.user.id,
+        await BL.decode(args.message),
+        app.createSendOptions({topic: args.user.topic, disableNotification, includeTextFormatting: true})
+      ), args.user.id);
     });
-    card.registerArgumentAutocompleteListener(
-      'user', async (query) => Utils.chatAutocomplete(app.chats, query)
-    );
+    addChatArgument(app, card);
   }
 }

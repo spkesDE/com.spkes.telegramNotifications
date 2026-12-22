@@ -11,7 +11,7 @@ export default class ReceiveMessageFromTopic {
 
     card.registerArgumentAutocompleteListener(
       'chatWithTopic',
-      async (query) => Utils.topicAutocomplete(app.chats, query)
+      async (query) => Utils.topicAutocomplete(app.data.chats, query)
     );
 
     app.botHandlers.on('message:text', (ctx, next) => {
@@ -22,7 +22,7 @@ export default class ReceiveMessageFromTopic {
 
       let topic: Topic | undefined;
 
-      const chat = app.chats.find(chat => chat.chatId === ctx.chat.id);
+      const chat = app.data.chats.find(chat => chat.chatId === ctx.chat.id);
       const messageThreadId = ctx.message.message_thread_id;
 
       if (messageThreadId && chat) {

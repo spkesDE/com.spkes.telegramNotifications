@@ -7,7 +7,7 @@ export default class EditByCustomId {
     card.registerRunListener(async (args) => {
       // Later messages overwrite earlier ones, so only the latest message per chat stays.
       const latestPerChat = new Map(
-        app.customIdMessages.filter(m => m.customId == args.id).map(m => [m.chat_id, m])
+        app.data.customIdMessages.filter(m => m.customId == args.id).map(m => [m.chat_id, m])
       );
       if (latestPerChat.size === 0) {
         throw new Error(`No message with custom ID '${args.id}' found`);

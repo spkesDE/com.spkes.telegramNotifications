@@ -138,6 +138,37 @@
       "testSent": "Отправлено",
       "testHint": "Кнопки тестового сообщения не запускают Flow."
     },
+    "pollMenu": {
+      "polls": "Опросы",
+      "addPoll": "Добавить опрос",
+      "editPoll": "Изменить опрос",
+      "deletePoll": "Удалить опрос",
+      "options": "Варианты",
+      "option": "Вариант",
+      "addOption": "Добавить вариант",
+      "optionsHint": "От 2 до 12 вариантов.",
+      "multiple": "Разрешить несколько ответов",
+      "kind": "Опрос",
+      "kindMultiple": "Можно выбрать несколько ответов",
+      "flowHint": "Опросы отправляются карточкой Flow «Send a saved poll».",
+      "testHint": "Отправляет текущее содержимое, даже если оно не сохранено."
+    },
+    "checklistMenu": {
+      "checklists": "Чек-листы",
+      "addChecklist": "Добавить чек-лист",
+      "editChecklist": "Изменить чек-лист",
+      "deleteChecklist": "Удалить чек-лист",
+      "title": "Название",
+      "tasks": "Задачи",
+      "task": "Задача",
+      "addTask": "Добавить задачу",
+      "tasksHint": "От 1 до 30 задач.",
+      "kind": "Чек-лист",
+      "done": "Выполнено 0 из __count__",
+      "account": "Аккаунт Business",
+      "flowHint": "Чек-листы отправляются карточкой Flow «Send a saved checklist». Для них нужен аккаунт Business.",
+      "testHint": "Работает только в чатах с недавним сообщением. Отправитель: ваш аккаунт Business."
+    },
     "status": {
       "chats": "Чаты",
       "state": {

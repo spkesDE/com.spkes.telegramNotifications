@@ -11,7 +11,7 @@ export default class ReceivePhoto {
 
   constructor(private app: TelegramNotifications, card: FlowCardTrigger) {
     app.botHandlers.on('message:photo', async (ctx, next) => {
-      if (app.isRegisteredChat(ctx.chat.id)) {
+      if (app.data.isRegisteredChat(ctx.chat.id)) {
         // The last size is the largest one.
         const fileId = ctx.message.photo[ctx.message.photo.length - 1].file_id;
         const photo = await this.createImage(fileId);

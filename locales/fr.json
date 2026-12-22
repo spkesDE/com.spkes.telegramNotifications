@@ -138,6 +138,37 @@
       "testSent": "Envoyé",
       "testHint": "Les boutons du message de test ne lancent pas de Flows."
     },
+    "pollMenu": {
+      "polls": "Sondages",
+      "addPoll": "Ajouter un sondage",
+      "editPoll": "Modifier le sondage",
+      "deletePoll": "Supprimer le sondage",
+      "options": "Options",
+      "option": "Option",
+      "addOption": "Ajouter une option",
+      "optionsHint": "2 à 12 options.",
+      "multiple": "Autoriser plusieurs réponses",
+      "kind": "Sondage",
+      "kindMultiple": "Plusieurs réponses possibles",
+      "flowHint": "Vous envoyez les sondages avec la carte Flow « Send a saved poll ».",
+      "testHint": "Envoie le contenu actuel, même s'il n'est pas enregistré."
+    },
+    "checklistMenu": {
+      "checklists": "Listes de tâches",
+      "addChecklist": "Ajouter une liste",
+      "editChecklist": "Modifier la liste",
+      "deleteChecklist": "Supprimer la liste",
+      "title": "Titre",
+      "tasks": "Tâches",
+      "task": "Tâche",
+      "addTask": "Ajouter une tâche",
+      "tasksHint": "1 à 30 tâches.",
+      "kind": "Liste de tâches",
+      "done": "0 sur __count__ terminées",
+      "account": "Compte Business",
+      "flowHint": "Vous envoyez les listes avec la carte Flow « Send a saved checklist ». Elles nécessitent un compte Business.",
+      "testHint": "Fonctionne uniquement dans les chats avec un message récent. Votre compte Business est l'expéditeur."
+    },
     "status": {
       "chats": "Chats",
       "state": {

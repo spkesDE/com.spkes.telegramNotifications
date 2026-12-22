@@ -138,6 +138,37 @@
       "testSent": "Sendt",
       "testHint": "Knappene i testmeldingen starter ikke Flows."
     },
+    "pollMenu": {
+      "polls": "Avstemninger",
+      "addPoll": "Legg til avstemning",
+      "editPoll": "Rediger avstemning",
+      "deletePoll": "Slett avstemning",
+      "options": "Alternativer",
+      "option": "Alternativ",
+      "addOption": "Legg til alternativ",
+      "optionsHint": "2 til 12 alternativer.",
+      "multiple": "Tillat flere svar",
+      "kind": "Avstemning",
+      "kindMultiple": "Flere svar mulig",
+      "flowHint": "Du sender avstemninger med Flow-kortet \"Send a saved poll\".",
+      "testHint": "Sender det gjeldende innholdet, også når det ikke er lagret."
+    },
+    "checklistMenu": {
+      "checklists": "Sjekklister",
+      "addChecklist": "Legg til sjekkliste",
+      "editChecklist": "Rediger sjekkliste",
+      "deleteChecklist": "Slett sjekkliste",
+      "title": "Tittel",
+      "tasks": "Oppgaver",
+      "task": "Oppgave",
+      "addTask": "Legg til oppgave",
+      "tasksHint": "1 til 30 oppgaver.",
+      "kind": "Sjekkliste",
+      "done": "0 av __count__ fullført",
+      "account": "Business-konto",
+      "flowHint": "Du sender sjekklister med Flow-kortet \"Send a saved checklist\". De krever en Business-konto.",
+      "testHint": "Fungerer bare i chatter med en nylig melding. Business-kontoen din er avsender."
+    },
     "status": {
       "chats": "Chatter",
       "state": {

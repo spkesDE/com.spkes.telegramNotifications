@@ -30,6 +30,14 @@
     "sendTestQuestion": {
       "method": "POST",
       "path": "/test-question"
+    },
+    "sendTestPoll": {
+      "method": "POST",
+      "path": "/test-poll"
+    },
+    "sendTestChecklist": {
+      "method": "POST",
+      "path": "/test-checklist"
     }
   },
   "category": [

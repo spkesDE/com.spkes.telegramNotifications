@@ -1,7 +1,7 @@
 {
   "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
   "id": "com.spkes.telegramNotifications",
-  "version": "2.17.5",
+  "version": "3.0.0",
   "compatibility": ">=8.1.0",
   "sdk": 3,
   "brandColor": "#229ED9",
@@ -18,7 +18,28 @@
     "en": "Effortlessly control your smart home with Telegram",
     "it": "Controlla facilmente la tua casa intelligente con Telegram",
     "de": "Steuere mühelos dein Smart-Zuhause mit Telegram",
-    "nl": "Bedien uw slimme huis gemakkelijk met Telegram"
+    "nl": "Bedien uw slimme huis gemakkelijk met Telegram",
+    "fr": "Contrôlez facilement votre maison connectée avec Telegram",
+    "es": "Controla fácilmente tu casa inteligente con Telegram",
+    "sv": "Styr enkelt ditt smarta hem med Telegram",
+    "no": "Styr smarthjemmet ditt enkelt med Telegram",
+    "da": "Styr nemt dit smarte hjem med Telegram",
+    "pl": "Steruj swoim inteligentnym domem z łatwością przez Telegram",
+    "ru": "Легко управляйте умным домом через Telegram"
+  },
+  "api": {
+    "sendTestQuestion": {
+      "method": "POST",
+      "path": "/test-question"
+    },
+    "sendTestPoll": {
+      "method": "POST",
+      "path": "/test-poll"
+    },
+    "sendTestChecklist": {
+      "method": "POST",
+      "path": "/test-checklist"
+    }
   },
   "category": [
     "internet"
@@ -44,6 +65,12 @@
       "Notifications",
       "Topics",
       "Groups",
+      "Buttons",
+      "Polls",
+      "Reactions",
+      "Checklists",
+      "Images",
+      "Location",
       "better logic library",
       "BLL"
     ],
@@ -55,6 +82,12 @@
       "Benachrichtigungen",
       "Themen",
       "Gruppen",
+      "Buttons",
+      "Umfragen",
+      "Reaktionen",
+      "Checklisten",
+      "Bilder",
+      "Standort",
       "better logic library",
       "BLL"
     ],
@@ -66,6 +99,12 @@
       "Notifiche",
       "Argomenti",
       "Gruppi",
+      "Pulsanti",
+      "Sondaggi",
+      "Reazioni",
+      "Checklist",
+      "Immagini",
+      "Posizione",
       "better logic library",
       "BLL"
     ],
@@ -77,6 +116,131 @@
       "Notificaties",
       "Onderwerpen",
       "Groepen",
+      "Knoppen",
+      "Polls",
+      "Reacties",
+      "Checklists",
+      "Afbeeldingen",
+      "Locatie",
+      "better logic library",
+      "BLL"
+    ],
+    "fr": [
+      "Telegram",
+      "Messenger",
+      "Bot",
+      "Questions",
+      "Notifications",
+      "Sujets",
+      "Groupes",
+      "Boutons",
+      "Sondages",
+      "Réactions",
+      "Listes de tâches",
+      "Images",
+      "Position",
+      "better logic library",
+      "BLL"
+    ],
+    "es": [
+      "Telegram",
+      "Messenger",
+      "Bot",
+      "Preguntas",
+      "Notificaciones",
+      "Temas",
+      "Grupos",
+      "Botones",
+      "Encuestas",
+      "Reacciones",
+      "Listas de tareas",
+      "Imágenes",
+      "Ubicación",
+      "better logic library",
+      "BLL"
+    ],
+    "sv": [
+      "Telegram",
+      "Messenger",
+      "Bot",
+      "Frågor",
+      "Aviseringar",
+      "Ämnen",
+      "Grupper",
+      "Knappar",
+      "Omröstningar",
+      "Reaktioner",
+      "Checklistor",
+      "Bilder",
+      "Plats",
+      "better logic library",
+      "BLL"
+    ],
+    "no": [
+      "Telegram",
+      "Messenger",
+      "Bot",
+      "Spørsmål",
+      "Varsler",
+      "Emner",
+      "Grupper",
+      "Knapper",
+      "Avstemninger",
+      "Reaksjoner",
+      "Sjekklister",
+      "Bilder",
+      "Posisjon",
+      "better logic library",
+      "BLL"
+    ],
+    "da": [
+      "Telegram",
+      "Messenger",
+      "Bot",
+      "Spørgsmål",
+      "Notifikationer",
+      "Emner",
+      "Grupper",
+      "Knapper",
+      "Afstemninger",
+      "Reaktioner",
+      "Tjeklister",
+      "Billeder",
+      "Placering",
+      "better logic library",
+      "BLL"
+    ],
+    "pl": [
+      "Telegram",
+      "Messenger",
+      "Bot",
+      "Pytania",
+      "Powiadomienia",
+      "Tematy",
+      "Grupy",
+      "Przyciski",
+      "Ankiety",
+      "Reakcje",
+      "Listy zadań",
+      "Obrazy",
+      "Lokalizacja",
+      "better logic library",
+      "BLL"
+    ],
+    "ru": [
+      "Telegram",
+      "Messenger",
+      "Bot",
+      "Вопросы",
+      "Уведомления",
+      "Темы",
+      "Группы",
+      "Кнопки",
+      "Опросы",
+      "Реакции",
+      "Чек-листы",
+      "Изображения",
+      "Геопозиция",
       "better logic library",
       "BLL"
     ]
@@ -88,7 +252,7 @@
         "email": ""
       },
       {
-        "name": "grammy.dev - v1.17.1",
+        "name": "grammy.dev",
         "email": ""
       }
     ],
@@ -184,6 +348,436 @@
           }
         ],
         "id": "newUser"
+      },
+      {
+        "title": {
+          "en": "A checklist task is changed",
+          "it": "Un'attività della checklist viene modificata",
+          "de": "Eine Checklisten-Aufgabe wird geändert",
+          "nl": "Een checklisttaak is gewijzigd"
+        },
+        "hint": {
+          "en": "Needs a Telegram Business connection.",
+          "it": "Richiede una connessione Telegram Business.",
+          "de": "Braucht eine Telegram-Business-Verbindung.",
+          "nl": "Vereist een Telegram Business-verbinding."
+        },
+        "tokens": [
+          {
+            "name": "checklist",
+            "type": "string",
+            "title": {
+              "en": "Checklist",
+              "it": "Checklist",
+              "de": "Checkliste",
+              "nl": "Checklist"
+            },
+            "example": {
+              "en": "Shopping",
+              "it": "Shopping",
+              "de": "Shopping",
+              "nl": "Shopping"
+            }
+          },
+          {
+            "name": "task",
+            "type": "string",
+            "title": {
+              "en": "Task",
+              "it": "Attività",
+              "de": "Aufgabe",
+              "nl": "Taak"
+            },
+            "example": {
+              "en": "Milk",
+              "it": "Milk",
+              "de": "Milk",
+              "nl": "Milk"
+            }
+          },
+          {
+            "name": "done",
+            "type": "boolean",
+            "title": {
+              "en": "Done",
+              "it": "Completata",
+              "de": "Erledigt",
+              "nl": "Voltooid"
+            },
+            "example": true
+          },
+          {
+            "name": "from",
+            "type": "string",
+            "title": {
+              "en": "First Name",
+              "it": "Nome",
+              "de": "Vorname",
+              "nl": "Voornaam"
+            },
+            "example": {
+              "en": "Julian",
+              "it": "Julian",
+              "de": "Julian",
+              "nl": "Julian"
+            }
+          },
+          {
+            "name": "username",
+            "type": "string",
+            "title": {
+              "en": "Username",
+              "it": "Nome Utente",
+              "de": "Benutzername",
+              "nl": "Gebruikersnaam"
+            },
+            "example": {
+              "en": "spkesDE",
+              "it": "spkesDE",
+              "de": "spkesDE",
+              "nl": "spkesDE"
+            }
+          },
+          {
+            "name": "id",
+            "type": "number",
+            "title": {
+              "en": "ID",
+              "it": "ID",
+              "de": "ID",
+              "nl": "ID"
+            },
+            "example": {
+              "en": "79",
+              "it": "79",
+              "de": "79",
+              "nl": "79"
+            }
+          },
+          {
+            "name": "chatId",
+            "type": "number",
+            "title": {
+              "en": "Chat ID",
+              "it": "Chat ID",
+              "de": "Chat ID",
+              "nl": "Chat ID"
+            },
+            "example": {
+              "en": "-100183616945",
+              "it": "-100183616945",
+              "de": "-100183616945",
+              "nl": "-100183616945"
+            }
+          }
+        ],
+        "id": "receive-checklist-task"
+      },
+      {
+        "title": {
+          "en": "A command is received",
+          "it": "Viene ricevuto un comando",
+          "de": "Ein Befehl wird empfangen",
+          "nl": "Een commando is ontvangen"
+        },
+        "titleFormatted": {
+          "en": "The command [[command]] is received",
+          "it": "Viene ricevuto il comando [[command]]",
+          "de": "Der Befehl [[command]] wird empfangen",
+          "nl": "Het commando [[command]] is ontvangen"
+        },
+        "hint": {
+          "en": "Only registered chats start this Flow.",
+          "it": "Solo le chat registrate avviano questo Flow.",
+          "de": "Nur registrierte Chats starten diesen Flow.",
+          "nl": "Alleen geregistreerde chats starten deze Flow."
+        },
+        "args": [
+          {
+            "type": "text",
+            "name": "command",
+            "title": {
+              "en": "Command",
+              "it": "Comando",
+              "de": "Befehl",
+              "nl": "Commando"
+            },
+            "placeholder": {
+              "en": "/light"
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "name": "arguments",
+            "type": "string",
+            "title": {
+              "en": "Text after the command",
+              "it": "Testo dopo il comando",
+              "de": "Text nach dem Befehl",
+              "nl": "Tekst na het commando"
+            },
+            "example": {
+              "en": "livingroom on",
+              "it": "livingroom on",
+              "de": "livingroom on",
+              "nl": "livingroom on"
+            }
+          },
+          {
+            "name": "from",
+            "type": "string",
+            "title": {
+              "en": "First Name",
+              "it": "Nome",
+              "de": "Vorname",
+              "nl": "Voornaam"
+            },
+            "example": {
+              "en": "Julian",
+              "it": "Julian",
+              "de": "Julian",
+              "nl": "Julian"
+            }
+          },
+          {
+            "name": "username",
+            "type": "string",
+            "title": {
+              "en": "Username",
+              "it": "Nome Utente",
+              "de": "Benutzername",
+              "nl": "Gebruikersnaam"
+            },
+            "example": {
+              "en": "spkesDE",
+              "it": "spkesDE",
+              "de": "spkesDE",
+              "nl": "spkesDE"
+            }
+          },
+          {
+            "name": "chat",
+            "type": "string",
+            "title": {
+              "en": "Chatname",
+              "it": "Nome Chat",
+              "de": "Chatname",
+              "nl": "Chatnaam"
+            },
+            "example": {
+              "en": "Family Group",
+              "it": "Family Group",
+              "de": "Family Group",
+              "nl": "Family Group"
+            }
+          },
+          {
+            "name": "chatType",
+            "type": "string",
+            "title": {
+              "en": "Type",
+              "it": "Tipo",
+              "de": "Typ",
+              "nl": "Type"
+            },
+            "example": {
+              "en": "private",
+              "it": "private",
+              "de": "private",
+              "nl": "private"
+            }
+          },
+          {
+            "name": "id",
+            "type": "number",
+            "title": {
+              "en": "ID",
+              "it": "ID",
+              "de": "ID",
+              "nl": "ID"
+            },
+            "example": {
+              "en": "79",
+              "it": "79",
+              "de": "79",
+              "nl": "79"
+            }
+          },
+          {
+            "name": "chatId",
+            "type": "number",
+            "title": {
+              "en": "Chat ID",
+              "it": "Chat ID",
+              "de": "Chat ID",
+              "nl": "Chat ID"
+            },
+            "example": {
+              "en": "-100183616945",
+              "it": "-100183616945",
+              "de": "-100183616945",
+              "nl": "-100183616945"
+            }
+          }
+        ],
+        "id": "receive-command"
+      },
+      {
+        "title": {
+          "en": "A location is received",
+          "it": "Viene ricevuta una posizione",
+          "de": "Ein Standort wird empfangen",
+          "nl": "Een locatie is ontvangen"
+        },
+        "hint": {
+          "en": "Only registered chats start this Flow. A live location starts it again with each update.",
+          "it": "Solo le chat registrate avviano questo Flow. Una posizione in tempo reale lo riavvia a ogni aggiornamento.",
+          "de": "Nur registrierte Chats starten diesen Flow. Ein Live-Standort startet ihn bei jeder Aktualisierung erneut.",
+          "nl": "Alleen geregistreerde chats starten deze Flow. Een live locatie start deze opnieuw bij elke update."
+        },
+        "tokens": [
+          {
+            "name": "latitude",
+            "type": "number",
+            "title": {
+              "en": "Latitude",
+              "it": "Latitudine",
+              "de": "Breitengrad",
+              "nl": "Breedtegraad"
+            },
+            "example": {
+              "en": "52.52",
+              "it": "52.52",
+              "de": "52.52",
+              "nl": "52.52"
+            }
+          },
+          {
+            "name": "longitude",
+            "type": "number",
+            "title": {
+              "en": "Longitude",
+              "it": "Longitudine",
+              "de": "Längengrad",
+              "nl": "Lengtegraad"
+            },
+            "example": {
+              "en": "13.405",
+              "it": "13.405",
+              "de": "13.405",
+              "nl": "13.405"
+            }
+          },
+          {
+            "name": "live",
+            "type": "boolean",
+            "title": {
+              "en": "Live location",
+              "it": "Posizione in tempo reale",
+              "de": "Live-Standort",
+              "nl": "Live locatie"
+            },
+            "example": false
+          },
+          {
+            "name": "from",
+            "type": "string",
+            "title": {
+              "en": "First Name",
+              "it": "Nome",
+              "de": "Vorname",
+              "nl": "Voornaam"
+            },
+            "example": {
+              "en": "Julian",
+              "it": "Julian",
+              "de": "Julian",
+              "nl": "Julian"
+            }
+          },
+          {
+            "name": "username",
+            "type": "string",
+            "title": {
+              "en": "Username",
+              "it": "Nome Utente",
+              "de": "Benutzername",
+              "nl": "Gebruikersnaam"
+            },
+            "example": {
+              "en": "spkesDE",
+              "it": "spkesDE",
+              "de": "spkesDE",
+              "nl": "spkesDE"
+            }
+          },
+          {
+            "name": "chat",
+            "type": "string",
+            "title": {
+              "en": "Chatname",
+              "it": "Nome Chat",
+              "de": "Chatname",
+              "nl": "Chatnaam"
+            },
+            "example": {
+              "en": "Family Group",
+              "it": "Family Group",
+              "de": "Family Group",
+              "nl": "Family Group"
+            }
+          },
+          {
+            "name": "chatType",
+            "type": "string",
+            "title": {
+              "en": "Type",
+              "it": "Tipo",
+              "de": "Typ",
+              "nl": "Type"
+            },
+            "example": {
+              "en": "private",
+              "it": "private",
+              "de": "private",
+              "nl": "private"
+            }
+          },
+          {
+            "name": "id",
+            "type": "number",
+            "title": {
+              "en": "ID",
+              "it": "ID",
+              "de": "ID",
+              "nl": "ID"
+            },
+            "example": {
+              "en": "79",
+              "it": "79",
+              "de": "79",
+              "nl": "79"
+            }
+          },
+          {
+            "name": "chatId",
+            "type": "number",
+            "title": {
+              "en": "Chat ID",
+              "it": "Chat ID",
+              "de": "Chat ID",
+              "nl": "Chat ID"
+            },
+            "example": {
+              "en": "-100183616945",
+              "it": "-100183616945",
+              "de": "-100183616945",
+              "nl": "-100183616945"
+            }
+          }
+        ],
+        "id": "receive-location"
       },
       {
         "highlight": true,
@@ -328,6 +922,22 @@
               "it": "79",
               "de": "79",
               "nl": "79"
+            }
+          },
+          {
+            "name": "chatId",
+            "type": "number",
+            "title": {
+              "en": "Chat ID",
+              "it": "Chat ID",
+              "de": "Chat ID",
+              "nl": "Chat ID"
+            },
+            "example": {
+              "en": "-100183616945",
+              "it": "-100183616945",
+              "de": "-100183616945",
+              "nl": "-100183616945"
             }
           }
         ],
@@ -493,9 +1103,293 @@
               "de": "79",
               "nl": "79"
             }
+          },
+          {
+            "name": "chatId",
+            "type": "number",
+            "title": {
+              "en": "Chat ID",
+              "it": "Chat ID",
+              "de": "Chat ID",
+              "nl": "Chat ID"
+            },
+            "example": {
+              "en": "-100183616945",
+              "it": "-100183616945",
+              "de": "-100183616945",
+              "nl": "-100183616945"
+            }
           }
         ],
         "id": "receive-message-from-topic"
+      },
+      {
+        "title": {
+          "en": "A photo is received",
+          "it": "Viene ricevuta una foto",
+          "de": "Ein Foto wird empfangen",
+          "nl": "Een foto is ontvangen"
+        },
+        "hint": {
+          "en": "Only registered chats start this Flow.",
+          "it": "Solo le chat registrate avviano questo Flow.",
+          "de": "Nur registrierte Chats starten diesen Flow.",
+          "nl": "Alleen geregistreerde chats starten deze Flow."
+        },
+        "tokens": [
+          {
+            "name": "photo",
+            "type": "image",
+            "title": {
+              "en": "Photo",
+              "it": "Foto",
+              "de": "Foto",
+              "nl": "Foto"
+            }
+          },
+          {
+            "name": "caption",
+            "type": "string",
+            "title": {
+              "en": "Caption",
+              "it": "Didascalia",
+              "de": "Bildunterschrift",
+              "nl": "Bijschrift"
+            },
+            "example": {
+              "en": "Hello!",
+              "it": "Hello!",
+              "de": "Hello!",
+              "nl": "Hello!"
+            }
+          },
+          {
+            "name": "from",
+            "type": "string",
+            "title": {
+              "en": "First Name",
+              "it": "Nome",
+              "de": "Vorname",
+              "nl": "Voornaam"
+            },
+            "example": {
+              "en": "Julian",
+              "it": "Julian",
+              "de": "Julian",
+              "nl": "Julian"
+            }
+          },
+          {
+            "name": "username",
+            "type": "string",
+            "title": {
+              "en": "Username",
+              "it": "Nome Utente",
+              "de": "Benutzername",
+              "nl": "Gebruikersnaam"
+            },
+            "example": {
+              "en": "spkesDE",
+              "it": "spkesDE",
+              "de": "spkesDE",
+              "nl": "spkesDE"
+            }
+          },
+          {
+            "name": "chat",
+            "type": "string",
+            "title": {
+              "en": "Chatname",
+              "it": "Nome Chat",
+              "de": "Chatname",
+              "nl": "Chatnaam"
+            },
+            "example": {
+              "en": "Family Group",
+              "it": "Family Group",
+              "de": "Family Group",
+              "nl": "Family Group"
+            }
+          },
+          {
+            "name": "chatType",
+            "type": "string",
+            "title": {
+              "en": "Type",
+              "it": "Tipo",
+              "de": "Typ",
+              "nl": "Type"
+            },
+            "example": {
+              "en": "private",
+              "it": "private",
+              "de": "private",
+              "nl": "private"
+            }
+          },
+          {
+            "name": "id",
+            "type": "number",
+            "title": {
+              "en": "ID",
+              "it": "ID",
+              "de": "ID",
+              "nl": "ID"
+            },
+            "example": {
+              "en": "79",
+              "it": "79",
+              "de": "79",
+              "nl": "79"
+            }
+          },
+          {
+            "name": "chatId",
+            "type": "number",
+            "title": {
+              "en": "Chat ID",
+              "it": "Chat ID",
+              "de": "Chat ID",
+              "nl": "Chat ID"
+            },
+            "example": {
+              "en": "-100183616945",
+              "it": "-100183616945",
+              "de": "-100183616945",
+              "nl": "-100183616945"
+            }
+          }
+        ],
+        "id": "receive-photo"
+      },
+      {
+        "title": {
+          "en": "A poll is answered",
+          "it": "Un sondaggio riceve una risposta",
+          "de": "Eine Umfrage wird beantwortet",
+          "nl": "Een peiling is beantwoord"
+        },
+        "hint": {
+          "en": "Anonymous polls in channels do not start this Flow.",
+          "it": "I sondaggi anonimi nei canali non avviano questo Flow.",
+          "de": "Anonyme Umfragen in Kanälen starten diesen Flow nicht.",
+          "nl": "Anonieme peilingen in kanalen starten deze Flow niet."
+        },
+        "tokens": [
+          {
+            "name": "question",
+            "type": "string",
+            "title": {
+              "en": "Question",
+              "it": "Domanda",
+              "de": "Frage",
+              "nl": "Vraag"
+            },
+            "example": {
+              "en": "What do we eat?",
+              "it": "What do we eat?",
+              "de": "What do we eat?",
+              "nl": "What do we eat?"
+            }
+          },
+          {
+            "name": "answer",
+            "type": "string",
+            "title": {
+              "en": "Answer",
+              "it": "Risposta",
+              "de": "Antwort",
+              "nl": "Antwoord"
+            },
+            "example": {
+              "en": "Pizza",
+              "it": "Pizza",
+              "de": "Pizza",
+              "nl": "Pizza"
+            }
+          },
+          {
+            "name": "customId",
+            "type": "string",
+            "title": {
+              "en": "Custom ID",
+              "it": "Custom ID",
+              "de": "Custom ID",
+              "nl": "Custom ID"
+            },
+            "example": {
+              "en": "myCustomID",
+              "it": "myCustomID",
+              "de": "myCustomID",
+              "nl": "myCustomID"
+            }
+          },
+          {
+            "name": "from",
+            "type": "string",
+            "title": {
+              "en": "First Name",
+              "it": "Nome",
+              "de": "Vorname",
+              "nl": "Voornaam"
+            },
+            "example": {
+              "en": "Julian",
+              "it": "Julian",
+              "de": "Julian",
+              "nl": "Julian"
+            }
+          },
+          {
+            "name": "username",
+            "type": "string",
+            "title": {
+              "en": "Username",
+              "it": "Nome Utente",
+              "de": "Benutzername",
+              "nl": "Gebruikersnaam"
+            },
+            "example": {
+              "en": "spkesDE",
+              "it": "spkesDE",
+              "de": "spkesDE",
+              "nl": "spkesDE"
+            }
+          },
+          {
+            "name": "id",
+            "type": "number",
+            "title": {
+              "en": "ID",
+              "it": "ID",
+              "de": "ID",
+              "nl": "ID"
+            },
+            "example": {
+              "en": "79",
+              "it": "79",
+              "de": "79",
+              "nl": "79"
+            }
+          },
+          {
+            "name": "chatId",
+            "type": "number",
+            "title": {
+              "en": "Chat ID",
+              "it": "Chat ID",
+              "de": "Chat ID",
+              "nl": "Chat ID"
+            },
+            "example": {
+              "en": "-100183616945",
+              "it": "-100183616945",
+              "de": "-100183616945",
+              "nl": "-100183616945"
+            }
+          }
+        ],
+        "id": "receive-poll-answer"
       },
       {
         "title": {
@@ -1205,6 +2099,618 @@
       },
       {
         "title": {
+          "en": "A reaction is received",
+          "it": "Viene ricevuta una reazione",
+          "de": "Eine Reaktion wird empfangen",
+          "nl": "Een reactie is ontvangen"
+        },
+        "titleFormatted": {
+          "en": "Someone reacts with [[emoji]]",
+          "it": "Qualcuno reagisce con [[emoji]]",
+          "de": "Jemand reagiert mit [[emoji]]",
+          "nl": "Iemand reageert met [[emoji]]"
+        },
+        "hint": {
+          "en": "Only registered chats start this Flow. In groups and channels, the bot must be an administrator.",
+          "it": "Solo le chat registrate avviano questo Flow. Nei gruppi e nei canali il bot deve essere amministratore.",
+          "de": "Nur registrierte Chats starten diesen Flow. In Gruppen und Kanälen muss der Bot Administrator sein.",
+          "nl": "Alleen geregistreerde chats starten deze Flow. In groepen en kanalen moet de bot beheerder zijn."
+        },
+        "args": [
+          {
+            "type": "dropdown",
+            "name": "emoji",
+            "title": {
+              "en": "Reaction",
+              "it": "Reazione",
+              "de": "Reaktion",
+              "nl": "Reactie"
+            },
+            "values": [
+              {
+                "id": "any",
+                "label": {
+                  "en": "any reaction",
+                  "it": "qualsiasi reazione",
+                  "de": "beliebiger Reaktion",
+                  "nl": "een willekeurige reactie"
+                }
+              },
+              {
+                "id": "👍",
+                "label": {
+                  "en": "👍"
+                }
+              },
+              {
+                "id": "👎",
+                "label": {
+                  "en": "👎"
+                }
+              },
+              {
+                "id": "❤",
+                "label": {
+                  "en": "❤"
+                }
+              },
+              {
+                "id": "🔥",
+                "label": {
+                  "en": "🔥"
+                }
+              },
+              {
+                "id": "🥰",
+                "label": {
+                  "en": "🥰"
+                }
+              },
+              {
+                "id": "👏",
+                "label": {
+                  "en": "👏"
+                }
+              },
+              {
+                "id": "😁",
+                "label": {
+                  "en": "😁"
+                }
+              },
+              {
+                "id": "🤔",
+                "label": {
+                  "en": "🤔"
+                }
+              },
+              {
+                "id": "🤯",
+                "label": {
+                  "en": "🤯"
+                }
+              },
+              {
+                "id": "😱",
+                "label": {
+                  "en": "😱"
+                }
+              },
+              {
+                "id": "🤬",
+                "label": {
+                  "en": "🤬"
+                }
+              },
+              {
+                "id": "😢",
+                "label": {
+                  "en": "😢"
+                }
+              },
+              {
+                "id": "🎉",
+                "label": {
+                  "en": "🎉"
+                }
+              },
+              {
+                "id": "🤩",
+                "label": {
+                  "en": "🤩"
+                }
+              },
+              {
+                "id": "🤮",
+                "label": {
+                  "en": "🤮"
+                }
+              },
+              {
+                "id": "💩",
+                "label": {
+                  "en": "💩"
+                }
+              },
+              {
+                "id": "🙏",
+                "label": {
+                  "en": "🙏"
+                }
+              },
+              {
+                "id": "👌",
+                "label": {
+                  "en": "👌"
+                }
+              },
+              {
+                "id": "🕊",
+                "label": {
+                  "en": "🕊"
+                }
+              },
+              {
+                "id": "🤡",
+                "label": {
+                  "en": "🤡"
+                }
+              },
+              {
+                "id": "🥱",
+                "label": {
+                  "en": "🥱"
+                }
+              },
+              {
+                "id": "🥴",
+                "label": {
+                  "en": "🥴"
+                }
+              },
+              {
+                "id": "😍",
+                "label": {
+                  "en": "😍"
+                }
+              },
+              {
+                "id": "🐳",
+                "label": {
+                  "en": "🐳"
+                }
+              },
+              {
+                "id": "❤‍🔥",
+                "label": {
+                  "en": "❤‍🔥"
+                }
+              },
+              {
+                "id": "🌚",
+                "label": {
+                  "en": "🌚"
+                }
+              },
+              {
+                "id": "🌭",
+                "label": {
+                  "en": "🌭"
+                }
+              },
+              {
+                "id": "💯",
+                "label": {
+                  "en": "💯"
+                }
+              },
+              {
+                "id": "🤣",
+                "label": {
+                  "en": "🤣"
+                }
+              },
+              {
+                "id": "⚡",
+                "label": {
+                  "en": "⚡"
+                }
+              },
+              {
+                "id": "🍌",
+                "label": {
+                  "en": "🍌"
+                }
+              },
+              {
+                "id": "🏆",
+                "label": {
+                  "en": "🏆"
+                }
+              },
+              {
+                "id": "💔",
+                "label": {
+                  "en": "💔"
+                }
+              },
+              {
+                "id": "🤨",
+                "label": {
+                  "en": "🤨"
+                }
+              },
+              {
+                "id": "😐",
+                "label": {
+                  "en": "😐"
+                }
+              },
+              {
+                "id": "🍓",
+                "label": {
+                  "en": "🍓"
+                }
+              },
+              {
+                "id": "🍾",
+                "label": {
+                  "en": "🍾"
+                }
+              },
+              {
+                "id": "💋",
+                "label": {
+                  "en": "💋"
+                }
+              },
+              {
+                "id": "🖕",
+                "label": {
+                  "en": "🖕"
+                }
+              },
+              {
+                "id": "😈",
+                "label": {
+                  "en": "😈"
+                }
+              },
+              {
+                "id": "😴",
+                "label": {
+                  "en": "😴"
+                }
+              },
+              {
+                "id": "😭",
+                "label": {
+                  "en": "😭"
+                }
+              },
+              {
+                "id": "🤓",
+                "label": {
+                  "en": "🤓"
+                }
+              },
+              {
+                "id": "👻",
+                "label": {
+                  "en": "👻"
+                }
+              },
+              {
+                "id": "👨‍💻",
+                "label": {
+                  "en": "👨‍💻"
+                }
+              },
+              {
+                "id": "👀",
+                "label": {
+                  "en": "👀"
+                }
+              },
+              {
+                "id": "🎃",
+                "label": {
+                  "en": "🎃"
+                }
+              },
+              {
+                "id": "🙈",
+                "label": {
+                  "en": "🙈"
+                }
+              },
+              {
+                "id": "😇",
+                "label": {
+                  "en": "😇"
+                }
+              },
+              {
+                "id": "😨",
+                "label": {
+                  "en": "😨"
+                }
+              },
+              {
+                "id": "🤝",
+                "label": {
+                  "en": "🤝"
+                }
+              },
+              {
+                "id": "✍",
+                "label": {
+                  "en": "✍"
+                }
+              },
+              {
+                "id": "🤗",
+                "label": {
+                  "en": "🤗"
+                }
+              },
+              {
+                "id": "🫡",
+                "label": {
+                  "en": "🫡"
+                }
+              },
+              {
+                "id": "🎅",
+                "label": {
+                  "en": "🎅"
+                }
+              },
+              {
+                "id": "🎄",
+                "label": {
+                  "en": "🎄"
+                }
+              },
+              {
+                "id": "☃",
+                "label": {
+                  "en": "☃"
+                }
+              },
+              {
+                "id": "💅",
+                "label": {
+                  "en": "💅"
+                }
+              },
+              {
+                "id": "🤪",
+                "label": {
+                  "en": "🤪"
+                }
+              },
+              {
+                "id": "🗿",
+                "label": {
+                  "en": "🗿"
+                }
+              },
+              {
+                "id": "🆒",
+                "label": {
+                  "en": "🆒"
+                }
+              },
+              {
+                "id": "💘",
+                "label": {
+                  "en": "💘"
+                }
+              },
+              {
+                "id": "🙉",
+                "label": {
+                  "en": "🙉"
+                }
+              },
+              {
+                "id": "🦄",
+                "label": {
+                  "en": "🦄"
+                }
+              },
+              {
+                "id": "😘",
+                "label": {
+                  "en": "😘"
+                }
+              },
+              {
+                "id": "💊",
+                "label": {
+                  "en": "💊"
+                }
+              },
+              {
+                "id": "🙊",
+                "label": {
+                  "en": "🙊"
+                }
+              },
+              {
+                "id": "😎",
+                "label": {
+                  "en": "😎"
+                }
+              },
+              {
+                "id": "👾",
+                "label": {
+                  "en": "👾"
+                }
+              },
+              {
+                "id": "🤷‍♂",
+                "label": {
+                  "en": "🤷‍♂"
+                }
+              },
+              {
+                "id": "🤷",
+                "label": {
+                  "en": "🤷"
+                }
+              },
+              {
+                "id": "🤷‍♀",
+                "label": {
+                  "en": "🤷‍♀"
+                }
+              },
+              {
+                "id": "😡",
+                "label": {
+                  "en": "😡"
+                }
+              }
+            ]
+          }
+        ],
+        "tokens": [
+          {
+            "name": "emoji",
+            "type": "string",
+            "title": {
+              "en": "Reaction",
+              "it": "Reazione",
+              "de": "Reaktion",
+              "nl": "Reactie"
+            },
+            "example": {
+              "en": "👍",
+              "it": "👍",
+              "de": "👍",
+              "nl": "👍"
+            }
+          },
+          {
+            "name": "customId",
+            "type": "string",
+            "title": {
+              "en": "Custom ID",
+              "it": "Custom ID",
+              "de": "Custom ID",
+              "nl": "Custom ID"
+            },
+            "example": {
+              "en": "myCustomID",
+              "it": "myCustomID",
+              "de": "myCustomID",
+              "nl": "myCustomID"
+            }
+          },
+          {
+            "name": "from",
+            "type": "string",
+            "title": {
+              "en": "First Name",
+              "it": "Nome",
+              "de": "Vorname",
+              "nl": "Voornaam"
+            },
+            "example": {
+              "en": "Julian",
+              "it": "Julian",
+              "de": "Julian",
+              "nl": "Julian"
+            }
+          },
+          {
+            "name": "username",
+            "type": "string",
+            "title": {
+              "en": "Username",
+              "it": "Nome Utente",
+              "de": "Benutzername",
+              "nl": "Gebruikersnaam"
+            },
+            "example": {
+              "en": "spkesDE",
+              "it": "spkesDE",
+              "de": "spkesDE",
+              "nl": "spkesDE"
+            }
+          },
+          {
+            "name": "chat",
+            "type": "string",
+            "title": {
+              "en": "Chatname",
+              "it": "Nome Chat",
+              "de": "Chatname",
+              "nl": "Chatnaam"
+            },
+            "example": {
+              "en": "Family Group",
+              "it": "Family Group",
+              "de": "Family Group",
+              "nl": "Family Group"
+            }
+          },
+          {
+            "name": "chatType",
+            "type": "string",
+            "title": {
+              "en": "Type",
+              "it": "Tipo",
+              "de": "Typ",
+              "nl": "Type"
+            },
+            "example": {
+              "en": "private",
+              "it": "private",
+              "de": "private",
+              "nl": "private"
+            }
+          },
+          {
+            "name": "id",
+            "type": "number",
+            "title": {
+              "en": "ID",
+              "it": "ID",
+              "de": "ID",
+              "nl": "ID"
+            },
+            "example": {
+              "en": "79",
+              "it": "79",
+              "de": "79",
+              "nl": "79"
+            }
+          },
+          {
+            "name": "chatId",
+            "type": "number",
+            "title": {
+              "en": "Chat ID",
+              "it": "Chat ID",
+              "de": "Chat ID",
+              "nl": "Chat ID"
+            },
+            "example": {
+              "en": "-100183616945",
+              "it": "-100183616945",
+              "de": "-100183616945",
+              "nl": "-100183616945"
+            }
+          }
+        ],
+        "id": "receive-reaction"
+      },
+      {
+        "title": {
           "en": "When a message is received",
           "it": "Quando un messaggio è stato ricevuto",
           "de": "Eine Nachricht wird empfangen",
@@ -1328,12 +2834,167 @@
               "de": "79",
               "nl": "79"
             }
+          },
+          {
+            "name": "chatId",
+            "type": "number",
+            "title": {
+              "en": "Chat ID",
+              "it": "Chat ID",
+              "de": "Chat ID",
+              "nl": "Chat ID"
+            },
+            "example": {
+              "en": "-100183616945",
+              "it": "-100183616945",
+              "de": "-100183616945",
+              "nl": "-100183616945"
+            }
           }
         ],
         "id": "receiveMessage"
       }
     ],
     "actions": [
+      {
+        "title": {
+          "en": "Ask a question and wait for the answer",
+          "it": "Fai una domanda e attendi la risposta",
+          "de": "Frage stellen und auf Antwort warten",
+          "nl": "Stel een vraag en wacht op het antwoord"
+        },
+        "titleFormatted": {
+          "en": "Ask [[question]] to [[user]] and wait up to [[seconds]] seconds",
+          "it": "Chiedi [[question]] a [[user]] e attendi fino a [[seconds]] secondi",
+          "de": "Frage [[question]] an [[user]] stellen und bis zu [[seconds]] Sekunden warten",
+          "nl": "Stel [[question]] aan [[user]] en wacht maximaal [[seconds]] seconden"
+        },
+        "hint": {
+          "en": "The card fails if there is no answer in time. For longer waits, use the card 'A question has been answered'.",
+          "it": "La scheda fallisce se non arriva una risposta in tempo. Per attese più lunghe usa la scheda 'Una domanda ha ricevuto risposta'.",
+          "de": "Die Karte schlägt fehl, wenn keine Antwort rechtzeitig kommt. Für längere Wartezeiten gibt es die Karte „Eine Frage wurde beantwortet“.",
+          "nl": "De kaart mislukt als er niet op tijd een antwoord is. Gebruik voor langer wachten de kaart 'Een vraag is beantwoord'."
+        },
+        "args": [
+          {
+            "type": "autocomplete",
+            "name": "question",
+            "title": {
+              "en": "Question",
+              "it": "Domanda",
+              "de": "Frage",
+              "nl": "Vraag"
+            }
+          },
+          {
+            "type": "autocomplete",
+            "name": "user",
+            "title": {
+              "en": "Chat / Topic",
+              "it": "Chat / Argomento",
+              "de": "Chat / Topic",
+              "nl": "Chat / Onderwerp"
+            }
+          },
+          {
+            "type": "number",
+            "name": "seconds",
+            "title": {
+              "en": "Seconds",
+              "it": "Secondi",
+              "de": "Sekunden",
+              "nl": "Seconden"
+            },
+            "min": 5,
+            "max": 50,
+            "step": 1,
+            "value": 45
+          }
+        ],
+        "tokens": [
+          {
+            "name": "answer",
+            "type": "string",
+            "title": {
+              "en": "Answer",
+              "it": "Risposta",
+              "de": "Antwort",
+              "nl": "Antwoord"
+            },
+            "example": {
+              "en": "Yes",
+              "it": "Yes",
+              "de": "Yes",
+              "nl": "Yes"
+            }
+          },
+          {
+            "name": "from",
+            "type": "string",
+            "title": {
+              "en": "First Name",
+              "it": "Nome",
+              "de": "Vorname",
+              "nl": "Voornaam"
+            },
+            "example": {
+              "en": "Julian",
+              "it": "Julian",
+              "de": "Julian",
+              "nl": "Julian"
+            }
+          },
+          {
+            "name": "username",
+            "type": "string",
+            "title": {
+              "en": "Username",
+              "it": "Nome Utente",
+              "de": "Benutzername",
+              "nl": "Gebruikersnaam"
+            },
+            "example": {
+              "en": "spkesDE",
+              "it": "spkesDE",
+              "de": "spkesDE",
+              "nl": "spkesDE"
+            }
+          },
+          {
+            "name": "id",
+            "type": "number",
+            "title": {
+              "en": "ID",
+              "it": "ID",
+              "de": "ID",
+              "nl": "ID"
+            },
+            "example": {
+              "en": "79",
+              "it": "79",
+              "de": "79",
+              "nl": "79"
+            }
+          },
+          {
+            "name": "chatId",
+            "type": "number",
+            "title": {
+              "en": "Chat ID",
+              "it": "Chat ID",
+              "de": "Chat ID",
+              "nl": "Chat ID"
+            },
+            "example": {
+              "en": "-100183616945",
+              "it": "-100183616945",
+              "de": "-100183616945",
+              "nl": "-100183616945"
+            }
+          }
+        ],
+        "id": "ask-question"
+      },
       {
         "title": {
           "en": "Delete message with custom Id",
@@ -1458,6 +3119,124 @@
           }
         ],
         "id": "delete-message-with-id-and-chatId"
+      },
+      {
+        "title": {
+          "en": "Edit message with custom ID",
+          "it": "Modifica messaggio con ID personalizzato",
+          "de": "Nachricht mit angepasster ID bearbeiten",
+          "nl": "Bewerk bericht met aangepaste ID"
+        },
+        "titleFormatted": {
+          "en": "Change message with custom ID [[id]] to [[message]]",
+          "it": "Cambia il messaggio con ID personalizzato [[id]] in [[message]]",
+          "de": "Nachricht mit angepasster ID [[id]] ändern zu [[message]]",
+          "nl": "Wijzig bericht met aangepaste ID [[id]] in [[message]]"
+        },
+        "hint": {
+          "en": "Buttons of a question are removed when it is edited. Only the latest message per chat is edited.",
+          "it": "I pulsanti di una domanda vengono rimossi quando viene modificata. Viene modificato solo l'ultimo messaggio per chat.",
+          "de": "Die Buttons einer Frage werden beim Bearbeiten entfernt. Pro Chat wird nur die neueste Nachricht bearbeitet.",
+          "nl": "De knoppen van een vraag worden verwijderd bij het bewerken. Per chat wordt alleen het nieuwste bericht bewerkt."
+        },
+        "args": [
+          {
+            "type": "text",
+            "name": "id",
+            "title": {
+              "en": "Custom ID",
+              "it": "Custom ID",
+              "de": "Custom ID",
+              "nl": "Custom ID"
+            },
+            "placeholder": {
+              "en": "myCustomID"
+            }
+          },
+          {
+            "type": "text",
+            "name": "message",
+            "title": {
+              "en": "Message",
+              "it": "Messaggio",
+              "de": "Nachricht",
+              "nl": "Bericht"
+            },
+            "placeholder": {
+              "en": "Hello from Homey!",
+              "it": "Ciao da Homey!",
+              "de": "Hallo von Homey!",
+              "nl": "Hallo van Homey!"
+            }
+          }
+        ],
+        "id": "edit-message-with-custom-id"
+      },
+      {
+        "title": {
+          "en": "Edit message",
+          "it": "Modifica messaggio",
+          "de": "Nachricht bearbeiten",
+          "nl": "Bewerk bericht"
+        },
+        "advanced": true,
+        "titleFormatted": {
+          "en": "Change message with [[id]] in [[chatId]] to [[message]]",
+          "it": "Cambia il messaggio [[id]] in [[chatId]] in [[message]]",
+          "de": "Nachricht mit [[id]] in [[chatId]] ändern zu [[message]]",
+          "nl": "Wijzig bericht met [[id]] in [[chatId]] in [[message]]"
+        },
+        "hint": {
+          "en": "Buttons of a question are removed when it is edited.",
+          "it": "I pulsanti di una domanda vengono rimossi quando viene modificata.",
+          "de": "Die Buttons einer Frage werden beim Bearbeiten entfernt.",
+          "nl": "De knoppen van een vraag worden verwijderd bij het bewerken."
+        },
+        "args": [
+          {
+            "type": "number",
+            "name": "id",
+            "title": {
+              "en": "ID",
+              "it": "ID",
+              "de": "ID",
+              "nl": "ID"
+            },
+            "placeholder": {
+              "en": "123"
+            }
+          },
+          {
+            "type": "number",
+            "name": "chatId",
+            "title": {
+              "en": "Chat ID",
+              "it": "Chat ID",
+              "de": "Chat ID",
+              "nl": "Chat ID"
+            },
+            "placeholder": {
+              "en": "-100183616945"
+            }
+          },
+          {
+            "type": "text",
+            "name": "message",
+            "title": {
+              "en": "Message",
+              "it": "Messaggio",
+              "de": "Nachricht",
+              "nl": "Bericht"
+            },
+            "placeholder": {
+              "en": "Hello from Homey!",
+              "it": "Ciao da Homey!",
+              "de": "Hallo von Homey!",
+              "nl": "Hallo van Homey!"
+            }
+          }
+        ],
+        "id": "edit-message-with-id-and-chatId"
       },
       {
         "title": {
@@ -2220,6 +3999,81 @@
       },
       {
         "title": {
+          "en": "Send a checklist",
+          "it": "Invia una checklist",
+          "de": "Eine Checkliste senden",
+          "nl": "Verstuur een checklist"
+        },
+        "titleFormatted": {
+          "en": "Send checklist [[title]] with [[tasks]] from [[account]] to [[user]]",
+          "it": "Invia la checklist [[title]] con [[tasks]] da [[account]] a [[user]]",
+          "de": "Checkliste [[title]] mit [[tasks]] von [[account]] an [[user]] senden",
+          "nl": "Verstuur checklist [[title]] met [[tasks]] van [[account]] naar [[user]]"
+        },
+        "hint": {
+          "en": "Separate the tasks with a semicolon. Needs a Telegram Business connection. Telegram only allows chats with a recent message.",
+          "it": "Separa le attività con un punto e virgola. Richiede una connessione Telegram Business. Telegram consente solo chat con un messaggio recente.",
+          "de": "Trenne die Aufgaben mit einem Semikolon. Braucht eine Telegram-Business-Verbindung. Telegram erlaubt nur Chats mit einer aktuellen Nachricht.",
+          "nl": "Scheid de taken met een puntkomma. Vereist een Telegram Business-verbinding. Telegram staat alleen chats met een recent bericht toe."
+        },
+        "args": [
+          {
+            "type": "text",
+            "name": "title",
+            "title": {
+              "en": "Title",
+              "it": "Titolo",
+              "de": "Titel",
+              "nl": "Titel"
+            },
+            "placeholder": {
+              "en": "Shopping",
+              "it": "Spesa",
+              "de": "Einkauf",
+              "nl": "Boodschappen"
+            }
+          },
+          {
+            "type": "text",
+            "name": "tasks",
+            "title": {
+              "en": "Tasks",
+              "it": "Attività",
+              "de": "Aufgaben",
+              "nl": "Taken"
+            },
+            "placeholder": {
+              "en": "Milk; Bread",
+              "it": "Latte; Pane",
+              "de": "Milch; Brot",
+              "nl": "Melk; Brood"
+            }
+          },
+          {
+            "type": "autocomplete",
+            "name": "account",
+            "title": {
+              "en": "Business account",
+              "it": "Account Business",
+              "de": "Business-Konto",
+              "nl": "Business-account"
+            }
+          },
+          {
+            "type": "autocomplete",
+            "name": "user",
+            "title": {
+              "en": "Chat",
+              "it": "Chat",
+              "de": "Chat",
+              "nl": "Chat"
+            }
+          }
+        ],
+        "id": "send-checklist"
+      },
+      {
+        "title": {
           "en": "Send Location",
           "it": "Invia Posizione",
           "de": "Lokation senden",
@@ -2520,6 +4374,83 @@
       },
       {
         "title": {
+          "en": "Send a message and get its ID",
+          "it": "Invia un messaggio e ottieni il suo ID",
+          "de": "Eine Nachricht senden und ID erhalten",
+          "nl": "Verstuur een bericht en ontvang de ID"
+        },
+        "titleFormatted": {
+          "en": "Send message [[message]] to [[user]] and get its ID",
+          "it": "Invia [[message]] a [[user]] e ottieni il suo ID",
+          "de": "Nachricht [[message]] an [[user]] senden und ID erhalten",
+          "nl": "Bericht [[message]] naar [[user]] versturen en ID ontvangen"
+        },
+        "args": [
+          {
+            "type": "text",
+            "name": "message",
+            "title": {
+              "en": "Message",
+              "it": "Messaggio",
+              "de": "Nachricht",
+              "nl": "Bericht"
+            },
+            "placeholder": {
+              "en": "Hello from Homey!",
+              "it": "Ciao da Homey!",
+              "de": "Hallo von Homey!",
+              "nl": "Hallo van Homey!"
+            }
+          },
+          {
+            "type": "autocomplete",
+            "name": "user",
+            "title": {
+              "en": "Chat / Topic",
+              "it": "Chat / Argomento",
+              "de": "Chat / Topic",
+              "nl": "Chat / Onderwerp"
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "name": "id",
+            "type": "number",
+            "title": {
+              "en": "ID",
+              "it": "ID",
+              "de": "ID",
+              "nl": "ID"
+            },
+            "example": {
+              "en": "79",
+              "it": "79",
+              "de": "79",
+              "nl": "79"
+            }
+          },
+          {
+            "name": "chatId",
+            "type": "number",
+            "title": {
+              "en": "Chat ID",
+              "it": "Chat ID",
+              "de": "Chat ID",
+              "nl": "Chat ID"
+            },
+            "example": {
+              "en": "-100183616945",
+              "it": "-100183616945",
+              "de": "-100183616945",
+              "nl": "-100183616945"
+            }
+          }
+        ],
+        "id": "send-message-return-id"
+      },
+      {
+        "title": {
           "en": "Send a silent message",
           "it": "Invia un messaggio silenzioso",
           "de": "Eine Leise Nachricht versenden",
@@ -2566,6 +4497,62 @@
           }
         ],
         "id": "send-message-silent"
+      },
+      {
+        "title": {
+          "en": "Send a message with custom ID",
+          "it": "Invia un messaggio con ID personalizzato",
+          "de": "Eine Nachricht mit angepasster ID senden",
+          "nl": "Verstuur een bericht met aangepaste ID"
+        },
+        "titleFormatted": {
+          "en": "Send message [[message]] to [[user]] with custom ID [[id]]",
+          "it": "Invia [[message]] a [[user]] con ID personalizzato [[id]]",
+          "de": "Nachricht [[message]] an [[user]] mit angepasster ID [[id]] senden",
+          "nl": "Bericht [[message]] naar [[user]] versturen met aangepaste ID [[id]]"
+        },
+        "args": [
+          {
+            "type": "text",
+            "name": "message",
+            "title": {
+              "en": "Message",
+              "it": "Messaggio",
+              "de": "Nachricht",
+              "nl": "Bericht"
+            },
+            "placeholder": {
+              "en": "Hello from Homey!",
+              "it": "Ciao da Homey!",
+              "de": "Hallo von Homey!",
+              "nl": "Hallo van Homey!"
+            }
+          },
+          {
+            "type": "autocomplete",
+            "name": "user",
+            "title": {
+              "en": "Chat / Topic",
+              "it": "Chat / Argomento",
+              "de": "Chat / Topic",
+              "nl": "Chat / Onderwerp"
+            }
+          },
+          {
+            "type": "text",
+            "name": "id",
+            "title": {
+              "en": "Custom ID",
+              "it": "Custom ID",
+              "de": "Custom ID",
+              "nl": "Custom ID"
+            },
+            "placeholder": {
+              "en": "myCustomID"
+            }
+          }
+        ],
+        "id": "send-message-with-custom-id"
       },
       {
         "title": {
@@ -2617,6 +4604,202 @@
         "id": "send-notification-with-chat-id"
       },
       {
+        "title": {
+          "en": "Send a poll",
+          "it": "Invia un sondaggio",
+          "de": "Eine Umfrage senden",
+          "nl": "Verstuur een peiling"
+        },
+        "titleFormatted": {
+          "en": "Send poll [[question]] with [[options]] to [[user]], multiple answers [[multiple]], custom ID [[id]]",
+          "it": "Invia il sondaggio [[question]] con [[options]] a [[user]], più risposte [[multiple]], ID personalizzato [[id]]",
+          "de": "Umfrage [[question]] mit [[options]] an [[user]] senden, Mehrfachauswahl [[multiple]], angepasste ID [[id]]",
+          "nl": "Verstuur peiling [[question]] met [[options]] naar [[user]], meerdere antwoorden [[multiple]], aangepaste ID [[id]]"
+        },
+        "hint": {
+          "en": "Separate the options with a semicolon. You need the custom ID to stop the poll. Polls in channels are anonymous.",
+          "it": "Separa le opzioni con un punto e virgola. L'ID personalizzato serve per chiudere il sondaggio. I sondaggi nei canali sono anonimi.",
+          "de": "Trenne die Optionen mit einem Semikolon. Die angepasste ID brauchst du, um die Umfrage zu beenden. Umfragen in Kanälen sind anonym.",
+          "nl": "Scheid de opties met een puntkomma. Je hebt de aangepaste ID nodig om de peiling te stoppen. Peilingen in kanalen zijn anoniem."
+        },
+        "args": [
+          {
+            "type": "text",
+            "name": "question",
+            "title": {
+              "en": "Question",
+              "it": "Domanda",
+              "de": "Frage",
+              "nl": "Vraag"
+            },
+            "placeholder": {
+              "en": "What do we eat?",
+              "it": "Cosa mangiamo?",
+              "de": "Was essen wir?",
+              "nl": "Wat eten we?"
+            }
+          },
+          {
+            "type": "text",
+            "name": "options",
+            "title": {
+              "en": "Options",
+              "it": "Opzioni",
+              "de": "Optionen",
+              "nl": "Opties"
+            },
+            "placeholder": {
+              "en": "Pizza; Pasta"
+            }
+          },
+          {
+            "type": "autocomplete",
+            "name": "user",
+            "title": {
+              "en": "Chat / Topic",
+              "it": "Chat / Argomento",
+              "de": "Chat / Topic",
+              "nl": "Chat / Onderwerp"
+            }
+          },
+          {
+            "type": "checkbox",
+            "name": "multiple",
+            "title": {
+              "en": "Multiple answers",
+              "it": "Più risposte",
+              "de": "Mehrfachauswahl",
+              "nl": "Meerdere antwoorden"
+            }
+          },
+          {
+            "type": "text",
+            "name": "id",
+            "title": {
+              "en": "Custom ID",
+              "it": "Custom ID",
+              "de": "Custom ID",
+              "nl": "Custom ID"
+            },
+            "placeholder": {
+              "en": "myCustomID"
+            },
+            "required": false
+          }
+        ],
+        "id": "send-poll"
+      },
+      {
+        "title": {
+          "en": "Send a saved checklist",
+          "it": "Invia una checklist salvata",
+          "de": "Gespeicherte Checkliste senden",
+          "nl": "Verstuur een opgeslagen checklist"
+        },
+        "titleFormatted": {
+          "en": "Send saved checklist [[checklist]] from [[account]] to [[user]]",
+          "it": "Invia la checklist salvata [[checklist]] da [[account]] a [[user]]",
+          "de": "Gespeicherte Checkliste [[checklist]] von [[account]] an [[user]] senden",
+          "nl": "Verstuur opgeslagen checklist [[checklist]] van [[account]] naar [[user]]"
+        },
+        "hint": {
+          "en": "Create the checklists in the app settings. Needs a Telegram Business connection. Telegram only allows chats with a recent message.",
+          "it": "Crea le checklist nelle impostazioni dell'app. Richiede una connessione Telegram Business. Telegram consente solo chat con un messaggio recente.",
+          "de": "Checklisten erstellst du in den App-Einstellungen. Braucht eine Telegram-Business-Verbindung. Telegram erlaubt nur Chats mit einer aktuellen Nachricht.",
+          "nl": "Maak de checklists in de app-instellingen. Vereist een Telegram Business-verbinding. Telegram staat alleen chats met een recent bericht toe."
+        },
+        "args": [
+          {
+            "type": "autocomplete",
+            "name": "checklist",
+            "title": {
+              "en": "Checklist",
+              "it": "Checklist",
+              "de": "Checkliste",
+              "nl": "Checklist"
+            }
+          },
+          {
+            "type": "autocomplete",
+            "name": "account",
+            "title": {
+              "en": "Business account",
+              "it": "Account Business",
+              "de": "Business-Konto",
+              "nl": "Business-account"
+            }
+          },
+          {
+            "type": "autocomplete",
+            "name": "user",
+            "title": {
+              "en": "Chat",
+              "it": "Chat",
+              "de": "Chat",
+              "nl": "Chat"
+            }
+          }
+        ],
+        "id": "send-saved-checklist"
+      },
+      {
+        "title": {
+          "en": "Send a saved poll",
+          "it": "Invia un sondaggio salvato",
+          "de": "Gespeicherte Umfrage senden",
+          "nl": "Verstuur een opgeslagen peiling"
+        },
+        "titleFormatted": {
+          "en": "Send saved poll [[poll]] to [[user]], custom ID [[id]]",
+          "it": "Invia il sondaggio salvato [[poll]] a [[user]], ID personalizzato [[id]]",
+          "de": "Gespeicherte Umfrage [[poll]] an [[user]] senden, angepasste ID [[id]]",
+          "nl": "Verstuur opgeslagen peiling [[poll]] naar [[user]], aangepaste ID [[id]]"
+        },
+        "hint": {
+          "en": "Create the polls in the app settings. You need the custom ID to stop the poll. Polls in channels are anonymous.",
+          "it": "Crea i sondaggi nelle impostazioni dell'app. L'ID personalizzato serve per chiudere il sondaggio. I sondaggi nei canali sono anonimi.",
+          "de": "Umfragen erstellst du in den App-Einstellungen. Die angepasste ID brauchst du, um die Umfrage zu beenden. Umfragen in Kanälen sind anonym.",
+          "nl": "Maak de peilingen in de app-instellingen. Je hebt de aangepaste ID nodig om de peiling te stoppen. Peilingen in kanalen zijn anoniem."
+        },
+        "args": [
+          {
+            "type": "autocomplete",
+            "name": "poll",
+            "title": {
+              "en": "Poll",
+              "it": "Sondaggio",
+              "de": "Umfrage",
+              "nl": "Peiling"
+            }
+          },
+          {
+            "type": "autocomplete",
+            "name": "user",
+            "title": {
+              "en": "Chat / Topic",
+              "it": "Chat / Argomento",
+              "de": "Chat / Topic",
+              "nl": "Chat / Onderwerp"
+            }
+          },
+          {
+            "type": "text",
+            "name": "id",
+            "title": {
+              "en": "Custom ID",
+              "it": "Custom ID",
+              "de": "Custom ID",
+              "nl": "Custom ID"
+            },
+            "placeholder": {
+              "en": "myCustomID"
+            },
+            "required": false
+          }
+        ],
+        "id": "send-saved-poll"
+      },
+      {
         "highlight": true,
         "title": {
           "en": "Send a message",
@@ -2665,6 +4848,579 @@
           }
         ],
         "id": "sendNotification"
+      },
+      {
+        "title": {
+          "en": "React to a message",
+          "it": "Reagisci a un messaggio",
+          "de": "Auf eine Nachricht reagieren",
+          "nl": "Reageer op een bericht"
+        },
+        "titleFormatted": {
+          "en": "React with [[emoji]] to message [[id]] in [[chatId]]",
+          "it": "Reagisci con [[emoji]] al messaggio [[id]] in [[chatId]]",
+          "de": "Mit [[emoji]] auf Nachricht [[id]] in [[chatId]] reagieren",
+          "nl": "Reageer met [[emoji]] op bericht [[id]] in [[chatId]]"
+        },
+        "args": [
+          {
+            "type": "dropdown",
+            "name": "emoji",
+            "title": {
+              "en": "Reaction",
+              "it": "Reazione",
+              "de": "Reaktion",
+              "nl": "Reactie"
+            },
+            "values": [
+              {
+                "id": "👍",
+                "label": {
+                  "en": "👍"
+                }
+              },
+              {
+                "id": "👎",
+                "label": {
+                  "en": "👎"
+                }
+              },
+              {
+                "id": "❤",
+                "label": {
+                  "en": "❤"
+                }
+              },
+              {
+                "id": "🔥",
+                "label": {
+                  "en": "🔥"
+                }
+              },
+              {
+                "id": "🥰",
+                "label": {
+                  "en": "🥰"
+                }
+              },
+              {
+                "id": "👏",
+                "label": {
+                  "en": "👏"
+                }
+              },
+              {
+                "id": "😁",
+                "label": {
+                  "en": "😁"
+                }
+              },
+              {
+                "id": "🤔",
+                "label": {
+                  "en": "🤔"
+                }
+              },
+              {
+                "id": "🤯",
+                "label": {
+                  "en": "🤯"
+                }
+              },
+              {
+                "id": "😱",
+                "label": {
+                  "en": "😱"
+                }
+              },
+              {
+                "id": "🤬",
+                "label": {
+                  "en": "🤬"
+                }
+              },
+              {
+                "id": "😢",
+                "label": {
+                  "en": "😢"
+                }
+              },
+              {
+                "id": "🎉",
+                "label": {
+                  "en": "🎉"
+                }
+              },
+              {
+                "id": "🤩",
+                "label": {
+                  "en": "🤩"
+                }
+              },
+              {
+                "id": "🤮",
+                "label": {
+                  "en": "🤮"
+                }
+              },
+              {
+                "id": "💩",
+                "label": {
+                  "en": "💩"
+                }
+              },
+              {
+                "id": "🙏",
+                "label": {
+                  "en": "🙏"
+                }
+              },
+              {
+                "id": "👌",
+                "label": {
+                  "en": "👌"
+                }
+              },
+              {
+                "id": "🕊",
+                "label": {
+                  "en": "🕊"
+                }
+              },
+              {
+                "id": "🤡",
+                "label": {
+                  "en": "🤡"
+                }
+              },
+              {
+                "id": "🥱",
+                "label": {
+                  "en": "🥱"
+                }
+              },
+              {
+                "id": "🥴",
+                "label": {
+                  "en": "🥴"
+                }
+              },
+              {
+                "id": "😍",
+                "label": {
+                  "en": "😍"
+                }
+              },
+              {
+                "id": "🐳",
+                "label": {
+                  "en": "🐳"
+                }
+              },
+              {
+                "id": "❤‍🔥",
+                "label": {
+                  "en": "❤‍🔥"
+                }
+              },
+              {
+                "id": "🌚",
+                "label": {
+                  "en": "🌚"
+                }
+              },
+              {
+                "id": "🌭",
+                "label": {
+                  "en": "🌭"
+                }
+              },
+              {
+                "id": "💯",
+                "label": {
+                  "en": "💯"
+                }
+              },
+              {
+                "id": "🤣",
+                "label": {
+                  "en": "🤣"
+                }
+              },
+              {
+                "id": "⚡",
+                "label": {
+                  "en": "⚡"
+                }
+              },
+              {
+                "id": "🍌",
+                "label": {
+                  "en": "🍌"
+                }
+              },
+              {
+                "id": "🏆",
+                "label": {
+                  "en": "🏆"
+                }
+              },
+              {
+                "id": "💔",
+                "label": {
+                  "en": "💔"
+                }
+              },
+              {
+                "id": "🤨",
+                "label": {
+                  "en": "🤨"
+                }
+              },
+              {
+                "id": "😐",
+                "label": {
+                  "en": "😐"
+                }
+              },
+              {
+                "id": "🍓",
+                "label": {
+                  "en": "🍓"
+                }
+              },
+              {
+                "id": "🍾",
+                "label": {
+                  "en": "🍾"
+                }
+              },
+              {
+                "id": "💋",
+                "label": {
+                  "en": "💋"
+                }
+              },
+              {
+                "id": "🖕",
+                "label": {
+                  "en": "🖕"
+                }
+              },
+              {
+                "id": "😈",
+                "label": {
+                  "en": "😈"
+                }
+              },
+              {
+                "id": "😴",
+                "label": {
+                  "en": "😴"
+                }
+              },
+              {
+                "id": "😭",
+                "label": {
+                  "en": "😭"
+                }
+              },
+              {
+                "id": "🤓",
+                "label": {
+                  "en": "🤓"
+                }
+              },
+              {
+                "id": "👻",
+                "label": {
+                  "en": "👻"
+                }
+              },
+              {
+                "id": "👨‍💻",
+                "label": {
+                  "en": "👨‍💻"
+                }
+              },
+              {
+                "id": "👀",
+                "label": {
+                  "en": "👀"
+                }
+              },
+              {
+                "id": "🎃",
+                "label": {
+                  "en": "🎃"
+                }
+              },
+              {
+                "id": "🙈",
+                "label": {
+                  "en": "🙈"
+                }
+              },
+              {
+                "id": "😇",
+                "label": {
+                  "en": "😇"
+                }
+              },
+              {
+                "id": "😨",
+                "label": {
+                  "en": "😨"
+                }
+              },
+              {
+                "id": "🤝",
+                "label": {
+                  "en": "🤝"
+                }
+              },
+              {
+                "id": "✍",
+                "label": {
+                  "en": "✍"
+                }
+              },
+              {
+                "id": "🤗",
+                "label": {
+                  "en": "🤗"
+                }
+              },
+              {
+                "id": "🫡",
+                "label": {
+                  "en": "🫡"
+                }
+              },
+              {
+                "id": "🎅",
+                "label": {
+                  "en": "🎅"
+                }
+              },
+              {
+                "id": "🎄",
+                "label": {
+                  "en": "🎄"
+                }
+              },
+              {
+                "id": "☃",
+                "label": {
+                  "en": "☃"
+                }
+              },
+              {
+                "id": "💅",
+                "label": {
+                  "en": "💅"
+                }
+              },
+              {
+                "id": "🤪",
+                "label": {
+                  "en": "🤪"
+                }
+              },
+              {
+                "id": "🗿",
+                "label": {
+                  "en": "🗿"
+                }
+              },
+              {
+                "id": "🆒",
+                "label": {
+                  "en": "🆒"
+                }
+              },
+              {
+                "id": "💘",
+                "label": {
+                  "en": "💘"
+                }
+              },
+              {
+                "id": "🙉",
+                "label": {
+                  "en": "🙉"
+                }
+              },
+              {
+                "id": "🦄",
+                "label": {
+                  "en": "🦄"
+                }
+              },
+              {
+                "id": "😘",
+                "label": {
+                  "en": "😘"
+                }
+              },
+              {
+                "id": "💊",
+                "label": {
+                  "en": "💊"
+                }
+              },
+              {
+                "id": "🙊",
+                "label": {
+                  "en": "🙊"
+                }
+              },
+              {
+                "id": "😎",
+                "label": {
+                  "en": "😎"
+                }
+              },
+              {
+                "id": "👾",
+                "label": {
+                  "en": "👾"
+                }
+              },
+              {
+                "id": "🤷‍♂",
+                "label": {
+                  "en": "🤷‍♂"
+                }
+              },
+              {
+                "id": "🤷",
+                "label": {
+                  "en": "🤷"
+                }
+              },
+              {
+                "id": "🤷‍♀",
+                "label": {
+                  "en": "🤷‍♀"
+                }
+              },
+              {
+                "id": "😡",
+                "label": {
+                  "en": "😡"
+                }
+              }
+            ]
+          },
+          {
+            "type": "number",
+            "name": "id",
+            "title": {
+              "en": "ID",
+              "it": "ID",
+              "de": "ID",
+              "nl": "ID"
+            },
+            "placeholder": {
+              "en": "123"
+            }
+          },
+          {
+            "type": "number",
+            "name": "chatId",
+            "title": {
+              "en": "Chat ID",
+              "it": "Chat ID",
+              "de": "Chat ID",
+              "nl": "Chat ID"
+            },
+            "placeholder": {
+              "en": "-100183616945"
+            }
+          }
+        ],
+        "id": "set-reaction"
+      },
+      {
+        "title": {
+          "en": "Stop a poll and get the result",
+          "it": "Chiudi un sondaggio e ottieni il risultato",
+          "de": "Umfrage beenden und Ergebnis erhalten",
+          "nl": "Stop een peiling en ontvang het resultaat"
+        },
+        "titleFormatted": {
+          "en": "Stop the poll with custom ID [[id]]",
+          "it": "Chiudi il sondaggio con ID personalizzato [[id]]",
+          "de": "Umfrage mit angepasster ID [[id]] beenden",
+          "nl": "Stop de peiling met aangepaste ID [[id]]"
+        },
+        "args": [
+          {
+            "type": "text",
+            "name": "id",
+            "title": {
+              "en": "Custom ID",
+              "it": "Custom ID",
+              "de": "Custom ID",
+              "nl": "Custom ID"
+            },
+            "placeholder": {
+              "en": "myCustomID"
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "name": "winner",
+            "type": "string",
+            "title": {
+              "en": "Winner",
+              "it": "Vincitore",
+              "de": "Gewinner",
+              "nl": "Winnaar"
+            },
+            "example": {
+              "en": "Pizza",
+              "it": "Pizza",
+              "de": "Pizza",
+              "nl": "Pizza"
+            }
+          },
+          {
+            "name": "votes",
+            "type": "number",
+            "title": {
+              "en": "Voters",
+              "it": "Votanti",
+              "de": "Teilnehmer",
+              "nl": "Stemmers"
+            },
+            "example": {
+              "en": "4",
+              "it": "4",
+              "de": "4",
+              "nl": "4"
+            }
+          },
+          {
+            "name": "result",
+            "type": "string",
+            "title": {
+              "en": "Result",
+              "it": "Risultato",
+              "de": "Ergebnis",
+              "nl": "Resultaat"
+            },
+            "example": {
+              "en": "Pizza: 3, Pasta: 1",
+              "it": "Pizza: 3, Pasta: 1",
+              "de": "Pizza: 3, Pasta: 1",
+              "nl": "Pizza: 3, Pasta: 1"
+            }
+          }
+        ],
+        "id": "stop-poll"
       }
     ]
   }

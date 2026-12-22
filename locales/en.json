@@ -138,6 +138,37 @@
       "testSent": "Sent",
       "testHint": "The buttons of the test message do not start Flows."
     },
+    "pollMenu": {
+      "polls": "Polls",
+      "addPoll": "Add a poll",
+      "editPoll": "Edit the poll",
+      "deletePoll": "Delete the poll",
+      "options": "Options",
+      "option": "Option",
+      "addOption": "Add option",
+      "optionsHint": "2 to 12 options.",
+      "multiple": "Allow multiple answers",
+      "kind": "Poll",
+      "kindMultiple": "Multiple answers possible",
+      "flowHint": "You send the polls with the Flow card \"Send a saved poll\".",
+      "testHint": "Sends the current content, also if it is not saved."
+    },
+    "checklistMenu": {
+      "checklists": "Checklists",
+      "addChecklist": "Add a checklist",
+      "editChecklist": "Edit the checklist",
+      "deleteChecklist": "Delete the checklist",
+      "title": "Title",
+      "tasks": "Tasks",
+      "task": "Task",
+      "addTask": "Add task",
+      "tasksHint": "1 to 30 tasks.",
+      "kind": "Checklist",
+      "done": "0 of __count__ done",
+      "account": "Business account",
+      "flowHint": "You send the checklists with the Flow card \"Send a saved checklist\". They need a Business account.",
+      "testHint": "Only works in chats with a recent message. Your Business account is the sender."
+    },
     "status": {
       "chats": "Chats",
       "state": {

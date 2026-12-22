@@ -3,6 +3,8 @@ export enum Views {
   MainMenu,
   Settings,
   Questions,
+  Polls,
+  Checklists,
   Chats,
   Diagnosis,
   Help
