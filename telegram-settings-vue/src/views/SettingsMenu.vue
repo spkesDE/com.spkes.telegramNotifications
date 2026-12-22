@@ -7,6 +7,7 @@ import {getJsonSetting} from "../utils/settings";
 import Loading from "./Loading.vue";
 import MenuWrapper from "../components/UIComps/MenuWrapper.vue";
 import MenuItemGroup from "../components/UIComps/MenuItemGroup.vue";
+import SelectField from "../components/UIComps/SelectField.vue";
 import SwitchRow from "../components/UIComps/SwitchRow.vue";
 
 const props = defineProps<{
@@ -29,6 +30,12 @@ const businessConnections = ref<BusinessConnection[]>([]);
 const showBusinessHelp = ref(false);
 const gotData = ref(import.meta.env.DEV);
 let savedToken = "";
+
+const markdownOptions = [
+  {value: "none", text: Homey.__("settings.botSettings.markdown.none")},
+  {value: "MarkdownV2", text: Homey.__("settings.botSettings.markdown.markdownV2")},
+  {value: "HTML", text: Homey.__("settings.botSettings.markdown.html")}
+];
 
 onMounted(async () => {
   savedToken = (await Homey.get<string>("bot-token")) ?? "";
@@ -154,17 +161,14 @@ async function save() {
       :title="Homey.__('settings.botSettings.messages')"
       :hint="Homey.__('settings.botSettings.privacyCommandHint')"
     >
-      <label class="row hy-nostyle">
+      <div class="row">
         {{ Homey.__("settings.botSettings.formatting") }}
-        <select
+        <SelectField
           v-model="form.markdown"
-          class="hy-nostyle"
-        >
-          <option value="none">{{ Homey.__("settings.botSettings.markdown.none") }}</option>
-          <option value="MarkdownV2">{{ Homey.__("settings.botSettings.markdown.markdownV2") }}</option>
-          <option value="HTML">{{ Homey.__("settings.botSettings.markdown.html") }}</option>
-        </select>
-      </label>
+          :label="Homey.__('settings.botSettings.formatting')"
+          :options="markdownOptions"
+        />
+      </div>
       <SwitchRow
         v-model="form.linkPreview"
         :title="Homey.__('settings.botSettings.linkPreview')"

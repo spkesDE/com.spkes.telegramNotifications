@@ -6,6 +6,7 @@ import type {ButtonStyle, Chat, QuestionModel} from "../types/models";
 import {getJsonSetting} from "../utils/settings";
 import MenuWrapper from "../components/UIComps/MenuWrapper.vue";
 import MenuItemGroup from "../components/UIComps/MenuItemGroup.vue";
+import SelectField from "../components/UIComps/SelectField.vue";
 import SwitchRow from "../components/UIComps/SwitchRow.vue";
 import ConfirmPopup from "../components/UIComps/ConfirmPopup.vue";
 
@@ -38,6 +39,7 @@ const filledAnswers = computed(() => form.answers.filter(({text}) => text.trim()
 const canSave = computed(() => form.question.trim() !== "" && filledAnswers.value.length > 0);
 
 const chats = ref<Chat[]>([]);
+const chatOptions = computed(() => chats.value.map(({chatId, chatName}) => ({value: chatId, text: chatName})));
 const testChatId = ref<number>();
 const testState = ref<"ready" | "sending" | "sent">("ready");
 
@@ -106,18 +108,12 @@ async function sendTest() {
       :hint="Homey.__('settings.questionMenu.testHint')"
     >
       <div class="row">
-        <select
+        <SelectField
           v-model="testChatId"
-          class="grow hy-nostyle"
-          :aria-label="Homey.__('settings.status.chats')"
-          @change="testState = 'ready'"
-        >
-          <option
-            v-for="chat in chats"
-            :key="chat.chatId"
-            :value="chat.chatId"
-          >{{ chat.chatName }}</option>
-        </select>
+          :label="Homey.__('settings.status.chats')"
+          :options="chatOptions"
+          @update:model-value="testState = 'ready'"
+        />
         <button
           class="textButton strong hy-nostyle"
           :disabled="!canSave || testState === 'sending'"
